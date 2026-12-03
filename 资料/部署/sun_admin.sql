@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50744
 File Encoding         : 65001
 
-Date: 2026-11-27 09:26:33
+Date: 2026-12-03 15:51:28
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -24,14 +24,15 @@ CREATE TABLE `config` (
   `system_name` varchar(127) NOT NULL DEFAULT '' COMMENT '系统名称',
   `system_logo` varchar(255) NOT NULL DEFAULT '' COMMENT '系统Logo路径',
   `system_favicon` varchar(255) NOT NULL DEFAULT '' COMMENT '系统浏览器图标路径',
-  `system_description` text NOT NULL COMMENT '系统简介',
-  `denied_ips_string` text NOT NULL COMMENT '拒绝登录ip串',
+  `system_description` text COMMENT '系统简介',
+  `denied_ips_string` text COMMENT '拒绝登录ip串',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='系统配置';
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='系统配置';
 
 -- ----------------------------
 -- Records of config
 -- ----------------------------
+INSERT INTO `config` VALUES ('1', 'sun admin', '', '', 'sun admin 是一个前后端分离的管理系统开发基座，包含 ThinkPHP 后端、Vue 桌面端和 Vue 移动端。项目提供用户、单位、角色、功能权限、数据权限、菜单路由、会话、日志和消息等基础能力，开发新系统时可以在此基础上增加业务模块，达到快速开发系统的目的。', '');
 
 -- ----------------------------
 -- Table structure for data_scope
@@ -652,12 +653,12 @@ CREATE TABLE `user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `account` (`account`),
   KEY `department_id` (`department_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COMMENT='管理用户';
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='管理用户';
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', '', '', '1684989244', '1716183018', '1795687089', '127.0.0.1');
+INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796284083', '127.0.0.1');
 INSERT INTO `user` VALUES ('2', '1', 'user', '$2y$10$UgRQ5ZbLVVqALwcUTvboGeSMn8OCIG7B9DCMBmm.Rlj0rbfrinR1K', '1', '李四', '15111111111', '', '', '1684992552', '1703148627', '0', '');
 
 -- ----------------------------
