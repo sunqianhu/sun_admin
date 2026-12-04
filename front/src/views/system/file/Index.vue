@@ -198,7 +198,6 @@ onMounted(() => {
     }
   }
   .list {
-    margin-top: var(--margin);
     .table {
       width: 100%;
     }
