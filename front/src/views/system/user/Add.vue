@@ -69,7 +69,15 @@ const user = ref({
 const userRef = ref();
 const rules = {
   account: [{ required: true, message: "请输入账号", trigger: "blur" }],
-  password: [{ required: true, message: "请输入密码", trigger: "blur" }],
+  password: [
+    { required: true, message: "请输入密码", trigger: "blur" },
+    { min: 10, message: "密码长度不能小于10位", trigger: "blur" },
+    {
+      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$/,
+      message: "密码必须包含大小写字母、数字和特殊符号",
+      trigger: "blur",
+    },
+  ],
   name: [{ required: true, message: "请输入姓名", trigger: "blur" }],
   phone: [{ required: true, message: "请输入手机号码", trigger: "blur" }],
   department_id: [

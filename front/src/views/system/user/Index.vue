@@ -268,13 +268,13 @@ const openEdit = (id) => {
 
 /**
  * 修改状态
- * @param {number} id 记录id
+ * @param {object} row 用户记录
  */
 const editStatus = async (row) => {
-  row.status = row.status == 1 ? 0 : 1;
+  const status = row.status == 1 ? 0 : 1;
   const response = await axios.post("desktop/system.user.Index/editStatus", {
     id: row.id,
-    status: row.status,
+    status: status,
   });
   if (response.code != 0) {
     ElMessage({
@@ -283,6 +283,7 @@ const editStatus = async (row) => {
     });
     return;
   }
+  row.status = status;
   ElMessage({
     message: response.message,
     type: "success",
@@ -398,8 +399,6 @@ onMounted(() => {
     .table {
       width: 100%;
       .account {
-        display: flex;
-        align-items: center;
         .account__account {
           margin-left: var(--margin-sm);
         }

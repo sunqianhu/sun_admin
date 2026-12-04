@@ -19,7 +19,7 @@ class UserPasswordEditValidate extends Validate
         'old_password.require' => '原密码不能为空',
         'new_password1.require' => '新密码不能为空',
         'new_password1.min' => '密码长度不能小于10位',
-        'new_password1.passwordStrength' => '密码必须包含字母数字，长度大于10位',
+        'new_password1.passwordStrength' => '密码必须包含大小写字母、数字和特殊符号',
         'new_password2.require' => '确认新密码不能为空',
         'new_password2.confirm' => '两次输入密码不相同'
     ];
@@ -37,13 +37,7 @@ class UserPasswordEditValidate extends Validate
      */
     protected function passwordStrength($value, $rule, $data)
     {
-        $pattern = '/^(?=.*[a-zA-Z])(?=.*\d).+$/';
-        if (!preg_match($pattern, $value)) {
-            return false;
-        }
-        if(strlen($value) < 10){
-            return false;
-        }
-        return true;
+        $pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$/';
+        return is_string($value) && preg_match($pattern, $value) === 1;
     }
 }

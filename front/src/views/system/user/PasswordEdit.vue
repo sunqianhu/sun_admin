@@ -50,7 +50,15 @@ const UserPassword = ref({
 });
 const UserPasswordRef = ref();
 const rules = {
-  new_password1: [{ required: true, message: "请输入新密码", trigger: "blur" }],
+  new_password1: [
+    { required: true, message: "请输入新密码", trigger: "blur" },
+    { min: 10, message: "密码长度不能小于10位", trigger: "blur" },
+    {
+      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$/,
+      message: "密码必须包含大小写字母、数字和特殊符号",
+      trigger: "blur",
+    },
+  ],
   new_password2: [
     { required: true, message: "请输入确认新密码", trigger: "blur" },
   ],

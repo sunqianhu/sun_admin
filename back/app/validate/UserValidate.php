@@ -45,13 +45,7 @@ class UserValidate extends Validate
      */
     protected function passwordStrength($value, $rule, $data)
     {
-        $pattern = '/^(?=.*[a-zA-Z])(?=.*\d).+$/';
-        if (!preg_match($pattern, $value)) {
-            return false;
-        }
-        if(strlen($value) < 10){
-            return false;
-        }
-        return true;
+        $pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s]).+$/';
+        return is_string($value) && preg_match($pattern, $value) === 1;
     }
 }
