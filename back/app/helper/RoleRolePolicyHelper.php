@@ -1,6 +1,6 @@
 <?php
 
-namespace app\helper\role;
+namespace app\helper;
 
 use app\model\data_scope\PolicyModel;
 use app\model\RolePolicyModel;
@@ -11,7 +11,7 @@ use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\facade\Db;
 
-class RolePolicyHelper
+class RoleRolePolicyHelper
 {
     /**
      * 添加角色与策略绑定

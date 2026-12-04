@@ -7,8 +7,8 @@ use app\helper\RoleHelper;
 use app\helper\RoleDesktopMenuHelper;
 use app\helper\RoleDesktopRouteHelper;
 use app\helper\RolePermissionHelper;
-use app\helper\role\RolePolicyHelper;
-use app\helper\role\UserHelper;
+use app\helper\RoleRolePolicyHelper;
+use app\helper\RoleUserHelper;
 use app\helper\user\DataScopeHelper;
 use app\model\RoleModel;
 use app\validate\PaginationValidate;
@@ -70,11 +70,11 @@ class Index extends Base
             $roleDesktopRouteHelper = new RoleDesktopRouteHelper();
             $roleDesktopRouteHelper->deleteByRoleId($id);
 
-            $rolePolicyHelper = new RolePolicyHelper();
-            $rolePolicyHelper->deleteByRoleId($id);
+            $roleRolePolicyHelper = new RoleRolePolicyHelper();
+            $roleRolePolicyHelper->deleteByRoleId($id);
 
-            $userHelper = new UserHelper();
-            $userHelper->deleteByRoleId($id);
+            $roleUserHelper = new RoleUserHelper();
+            $roleUserHelper->deleteByRoleId($id);
 
             Db::commit();
         }catch (Exception $exception){

@@ -6,7 +6,7 @@ use app\desktop\controller\Base;
 use app\helper\DataScopeHelper;
 use app\helper\data_scope\PolicyDepartmentHelper;
 use app\helper\data_scope\PolicyHelper;
-use app\helper\role\RolePolicyHelper;
+use app\helper\RoleRolePolicyHelper;
 use app\helper\user\DataScopeHelper as UserDataScopeHelper;
 use app\model\DataScopeModel;
 use app\validate\PaginationValidate;
@@ -63,11 +63,11 @@ class Index extends Base
 
             $policyIds = $dataScopeHelper->getPolicyIds($id);
             $policyHelper = new PolicyHelper();
-            $rolePolicyHelper = new RolePolicyHelper();
+            $roleRolePolicyHelper = new RoleRolePolicyHelper();
             $policyDepartmentHelper = new PolicyDepartmentHelper();
             foreach ($policyIds as $policyId) {
                 $policyHelper->delete($policyId);
-                $rolePolicyHelper->deleteByPolicyId($policyId);
+                $roleRolePolicyHelper->deleteByPolicyId($policyId);
                 $policyDepartmentHelper->deleteByPolicyId($policyId);
             }
 

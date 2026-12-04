@@ -5,7 +5,7 @@ namespace app\desktop\controller\system\data_scope\policy;
 use app\desktop\controller\Base;
 use app\helper\data_scope\PolicyDepartmentHelper;
 use app\helper\data_scope\PolicyHelper;
-use app\helper\role\RolePolicyHelper;
+use app\helper\RoleRolePolicyHelper;
 use app\helper\user\DataScopeHelper;
 use app\model\data_scope\PolicyModel;
 use Exception;
@@ -47,8 +47,8 @@ class Index extends Base
             $policyHelper = new PolicyHelper();
             $policyHelper->delete($id);
 
-            $rolePolicyHelper = new RolePolicyHelper();
-            $rolePolicyHelper->deleteByPolicyId($id);
+            $roleRolePolicyHelper = new RoleRolePolicyHelper();
+            $roleRolePolicyHelper->deleteByPolicyId($id);
 
             $policyDepartmentHelper = new PolicyDepartmentHelper();
             $policyDepartmentHelper->deleteByPolicyId($id);

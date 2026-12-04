@@ -1,13 +1,13 @@
 <?php
 
-namespace app\helper\role;
+namespace app\helper;
 
 use app\model\UserRoleModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 
-class UserHelper
+class RoleUserHelper
 {
     /**
      * 通过角色删除用户绑定
