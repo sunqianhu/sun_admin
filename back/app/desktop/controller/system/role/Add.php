@@ -8,7 +8,7 @@ use app\helper\RoleHelper;
 use app\helper\desktop\MenuHelper;
 use app\helper\PermissionHelper;
 use app\helper\desktop\RouteHelper;
-use app\helper\role\DesktopMenuHelper;
+use app\helper\RoleDesktopMenuHelper;
 use app\helper\role\PermissionHelper as RolePermissionHelper;
 use app\helper\role\DesktopRouteHelper;
 use app\helper\role\RolePolicyHelper;
@@ -77,8 +77,8 @@ class Add extends Base
             $rolePermissionHelper = new RolePermissionHelper();
             $rolePermissionHelper->updateRelateByPermissionIds($id, $post['permission_ids']);
 
-            $desktopMenuHelper = new DesktopMenuHelper();
-            $desktopMenuHelper->updateRelateByMenuIds($id, $post['desktop_menu_ids']);
+            $roleDesktopMenuHelper = new RoleDesktopMenuHelper();
+            $roleDesktopMenuHelper->updateRelateByMenuIds($id, $post['desktop_menu_ids']);
 
             $desktopRouteHelper = new DesktopRouteHelper();
             $desktopRouteHelper->updateRelateByRouteIds($id, $post['desktop_route_ids']);

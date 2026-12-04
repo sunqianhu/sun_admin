@@ -1,6 +1,6 @@
 <?php
 
-namespace app\helper\role;
+namespace app\helper;
 
 use app\model\RoleDesktopMenuModel;
 use Exception;
@@ -9,7 +9,7 @@ use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\facade\Db;
 
-class DesktopMenuHelper
+class RoleDesktopMenuHelper
 {
     /**
      * 设置关系
