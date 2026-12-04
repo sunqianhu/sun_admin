@@ -5,6 +5,7 @@ import { onMounted, onBeforeUnmount } from "vue";
 import axios from "@/helper/axios";
 import audioPath from "@/assets/message.mp3";
 import createWebsocketClient from "sunqianhu_websocket_client";
+import { h } from "vue";
 
 let messageInstances = []; //消息实例
 let websocketClient = null;
@@ -90,18 +91,35 @@ const removeFirstMessageIfOverLimit = () => {
  * 显示消息
  */
 const showMessage = async (data) => {
-  let content = data.content;
+  const content = [data.content];
+
   if (data.url) {
-    content += ` <a href="${data.url}" target="_blank" style="white-space: nowrap;">【详情】</a>`;
+    try {
+      const url = new URL(data.url, window.location.href);
+      if (["http:", "https:"].includes(url.protocol)) {
+        content.push(
+          " ",
+          h(
+            "a",
+            {
+              href: url.href,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              style: { whiteSpace: "nowrap" },
+            },
+            "【详情】",
+          ),
+        );
+      }
+    } catch {}
   }
-  let messageInstance = ElNotification({
+
+  const messageInstance = ElNotification({
     title: data.title,
-    dangerouslyUseHTMLString: true,
     duration: 0,
-    message: content,
+    message: h("span", content),
     position: "bottom-right",
   });
-
   messageInstances.unshift(messageInstance);
 };
 
