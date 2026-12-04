@@ -4,6 +4,7 @@ namespace app\helper\user;
 
 use app\helper\department\PathHelper;
 use app\helper\DepartmentUserHelper;
+use app\helper\RoleUserHelper;
 use app\model\data_scope\PolicyDepartmentModel;
 use app\model\data_scope\PolicyModel;
 use app\model\DepartmentModel;
@@ -41,8 +42,8 @@ class DataScopeHelper
             'all'=>false,
             'rules'=>[]
         ];
-        $roleHelper = new RoleHelper();
-        $roleIds = $roleHelper->getRoleIds($userId);
+        $roleUserHelper = new RoleUserHelper();
+        $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
             Cache::tag('data_scope')->set($cacheKey, $access, $cacheTtl);
             return $access;

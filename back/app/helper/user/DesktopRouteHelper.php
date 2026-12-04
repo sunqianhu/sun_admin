@@ -2,6 +2,7 @@
 
 namespace app\helper\user;
 
+use app\helper\RoleUserHelper;
 use app\model\desktop\RouteModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
@@ -18,8 +19,8 @@ class DesktopRouteHelper
      * @throws ModelNotFoundException
      */
     public function getRoutes($userId){
-        $roleHelper = new RoleHelper();
-        $roleIds = $roleHelper->getRoleIds($userId);
+        $roleUserHelper = new RoleUserHelper();
+        $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
             return [];
         }

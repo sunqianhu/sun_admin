@@ -59,7 +59,7 @@ class Base extends BaseController
                 $this->request->userId = $sessionHelper->getUserId($this->request->sessionId);
                 $departmentUserHelper = new DepartmentUserHelper();
                 $this->request->departmentId = $departmentUserHelper->getDepartmentId($this->request->userId);
-                $sessionHelper->renewExpireTime($this->request->sessionId, time() + 30 * 60, true);
+                $sessionHelper->renewExpireTime($this->request->sessionId, time() + 60 * 60 * 8, true);
             } catch (Exception $exception) {
                 throw new HttpResponseException(
                     $this->getErrorResponse('身份认证失败，' . $exception->getMessage(), null, 2)

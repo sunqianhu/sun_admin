@@ -2,6 +2,7 @@
 
 namespace app\helper\user;
 
+use app\helper\RoleUserHelper;
 use app\model\desktop\MenuModel;
 use Sunqianhu\Helper\Arr;
 use think\db\exception\DataNotFoundException;
@@ -19,8 +20,8 @@ class DesktopMenuHelper
      * @throws ModelNotFoundException
      */
     public function getTreeMenu($userId){
-        $roleHelper = new RoleHelper();
-        $roleIds = $roleHelper->getRoleIds($userId);
+        $roleUserHelper = new RoleUserHelper();
+        $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
             return [];
         }

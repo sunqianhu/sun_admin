@@ -52,7 +52,7 @@ class SessionHelper
 
     /**
      * 删除过期会话
-     * @return int
+     * @return bool
      * @throws Exception
      */
     public function deleteExpired()

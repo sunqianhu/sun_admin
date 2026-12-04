@@ -2,6 +2,7 @@
 
 namespace app\helper\user;
 
+use app\helper\RoleUserHelper;
 use app\model\PermissionModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
@@ -18,8 +19,8 @@ class PermissionHelper
      * @throws ModelNotFoundException
      */
     public function getApis($userId){
-        $roleHelper = new RoleHelper();
-        $roleIds = $roleHelper->getRoleIds($userId);
+        $roleUserHelper = new RoleUserHelper();
+        $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
             return [];
         }
@@ -72,8 +73,8 @@ class PermissionHelper
      * @return array
      */
     public function getPermissionKeys($userId){
-        $roleHelper = new RoleHelper();
-        $roleIds = $roleHelper->getRoleIds($userId);
+        $roleUserHelper = new RoleUserHelper();
+        $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
             return [];
         }
