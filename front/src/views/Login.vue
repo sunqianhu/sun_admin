@@ -6,7 +6,7 @@
           <img :src="systemLogoUrl" alt="系统Logo" />
         </div>
         <h1 class="system-name">{{ systemName }}</h1>
-        <div class="version" v-if="version !== ''">版本 {{ version }}</div>
+        <div class="version" v-if="version !== ''">版本：{{ version }}</div>
       </div>
 
       <div class="main__right">
