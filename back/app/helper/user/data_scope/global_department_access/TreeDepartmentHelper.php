@@ -33,7 +33,7 @@ class TreeDepartmentHelper
             });
 
         $dataScopeHelper = new DataScopeHelper();
-        $query = $dataScopeHelper->buildQueryConstraint($userId, 'global_department_access', $query, 'id', '');
+        $query = $dataScopeHelper->buildQuery($userId, 'global_department_access', $query, 'id', '');
 
         $query->order('sort', 'asc');
         $departmentModels = $query->select();

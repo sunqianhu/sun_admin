@@ -36,7 +36,7 @@ class UsersSelectDialog extends Base
                 $query->withField('id,name');
             }]);
         $dataScopeHelper = new DataScopeHelper();
-        $query = $dataScopeHelper->buildQueryConstraint($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
+        $query = $dataScopeHelper->buildQuery($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
         if (!empty($get['department_ids'])) {
             $query->whereIn('department_id', $get['department_ids']);
         }
@@ -67,7 +67,7 @@ class UsersSelectDialog extends Base
         $query = UserModel::field('id,name')
             ->whereIn('id', $get['user_ids']);
         $dataScopeHelper = new DataScopeHelper();
-        $query = $dataScopeHelper->buildQueryConstraint($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
+        $query = $dataScopeHelper->buildQuery($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
         $userModels = $query->select();
         $users = $userModels->toArray();
         return $this->getSuccessResponse('获取成功', $users);

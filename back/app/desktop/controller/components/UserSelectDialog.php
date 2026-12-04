@@ -34,7 +34,7 @@ class UserSelectDialog extends Base
                 $query->withField('id,name');
             }]);
         $dataScopeHelper = new DataScopeHelper();
-        $query = $dataScopeHelper->buildQueryConstraint($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
+        $query = $dataScopeHelper->buildQuery($this->request->userId, 'global_user_access', $query, 'department_id', 'id');
         if (!empty($get['department_ids'])) {
             $query->whereIn('department_id', $get['department_ids']);
         }

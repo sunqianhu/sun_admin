@@ -150,7 +150,7 @@ class DataScopeHelper
     }
 
     /**
-     * 构建查询限制
+     * 构建查询
      * @param $userId
      * @param $dataScopeKey
      * @param $query
@@ -161,7 +161,7 @@ class DataScopeHelper
      * @throws DbException
      * @throws ModelNotFoundException
      */
-    public function buildQueryConstraint($userId, $dataScopeKey, $query, $departmentField, $userField = 'id')
+    public function buildQuery($userId, $dataScopeKey, $query, $departmentField, $userField = 'id')
     {
         $access = $this->getAccess($userId, $dataScopeKey);
 
@@ -221,7 +221,7 @@ class DataScopeHelper
     {
         $query = DepartmentModel::field('id')
             ->where('id', $departmentId);
-        $query = $this->buildQueryConstraint($userId, $dataScopeKey, $query, 'id', '');
+        $query = $this->buildQuery($userId, $dataScopeKey, $query, 'id', '');
         $departmentModel = $query->find();
         if(!empty($departmentModel)){
             return true;
@@ -243,7 +243,7 @@ class DataScopeHelper
     {
         $query = UserModel::field('id')
             ->where('id', $targetUserId);
-        $query = $this->buildQueryConstraint($userId, $dataScopeKey, $query, 'department_id', 'id');
+        $query = $this->buildQuery($userId, $dataScopeKey, $query, 'department_id', 'id');
         $userModel = $query->find();
         if(!empty($userModel)){
             return true;
