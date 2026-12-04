@@ -8,6 +8,10 @@ use PHPUnit\Framework\TestCase;
 
 class UserTest extends TestCase
 {
+    /**
+     * 测试姓名获取
+     * @return void
+     */
     public function testNameGet()
     {
         $userHelper = new UserHelper();

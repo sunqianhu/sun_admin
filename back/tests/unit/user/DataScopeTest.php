@@ -4,9 +4,19 @@ namespace unit\user;
 
 use app\helper\user\DataScopeHelper;
 use PHPUnit\Framework\TestCase;
+use think\db\exception\DataNotFoundException;
+use think\db\exception\DbException;
+use think\db\exception\ModelNotFoundException;
 
-class UserDataScopeTest extends TestCase
+class DataScopeTest extends TestCase
 {
+    /**
+     * 测试访问用户
+     * @return void
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
     public function testAccessUser()
     {
         $dataScopeHelper = new DataScopeHelper();
