@@ -33,43 +33,48 @@
       </el-form>
     </div>
 
-    <div class="list">
-      <div v-for="message in messages" class="message">
-        <div class="message__header">
-          <span class="message__title">{{ message.title }}</span>
-          <span v-if="!message.is_read" class="message__no-read">【未读】</span>
-          <span class="message__time">
-            {{ dayjs.unix(message.add_time).format("YYYY-MM-DD HH:mm:ss") }}
-          </span>
-        </div>
-        <div class="message__content">
-          {{ message.content }}
-          <span>
-            <a
-              :href="message.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              v-if="message.url"
+    <template v-if="messages.length > 0">
+      <div class="list">
+        <div v-for="message in messages" class="message">
+          <div class="message__header">
+            <span class="message__title">{{ message.title }}</span>
+            <span v-if="!message.is_read" class="message__no-read"
+              >【未读】</span
             >
-              【详情】
-            </a>
-          </span>
+            <span class="message__time">
+              {{ dayjs.unix(message.add_time).format("YYYY-MM-DD HH:mm:ss") }}
+            </span>
+          </div>
+          <div class="message__content">
+            {{ message.content }}
+            <span>
+              <a
+                :href="message.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                v-if="message.url"
+              >
+                【详情】
+              </a>
+            </span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="pagination">
-      <el-pagination
-        background
-        layout="total,->,sizes,jumper,prev, pager, next"
-        :page-sizes="[10, 30, 50, 100, 200, 300]"
-        :page-size="query.size"
-        :current-page="query.page"
-        :total="total"
-        @size-change="changePaginationSize"
-        @current-change="changePaginationCurrent"
-      />
-    </div>
+      <div class="pagination">
+        <el-pagination
+          background
+          layout="total,->,sizes,jumper,prev, pager, next"
+          :page-sizes="[10, 30, 50, 100, 200, 300]"
+          :page-size="query.size"
+          :current-page="query.page"
+          :total="total"
+          @size-change="changePaginationSize"
+          @current-change="changePaginationCurrent"
+        />
+      </div>
+    </template>
+    <el-empty description="暂无数据" v-else />
   </div>
 </template>
 
