@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50744
 File Encoding         : 65001
 
-Date: 2026-12-03 15:51:28
+Date: 2026-12-04 14:06:03
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -44,7 +44,7 @@ CREATE TABLE `data_scope` (
   `key` varchar(63) NOT NULL DEFAULT '' COMMENT '权限标识',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='数据权限';
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COMMENT='数据权限';
 
 -- ----------------------------
 -- Records of data_scope
@@ -64,7 +64,7 @@ CREATE TABLE `data_scope_policy` (
   `type` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '策略类型',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COMMENT='策略';
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COMMENT='策略';
 
 -- ----------------------------
 -- Records of data_scope_policy
@@ -93,7 +93,7 @@ CREATE TABLE `data_scope_policy_department` (
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '规则ID',
   `department_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '部门ID',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COMMENT='策略的单位';
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COMMENT='策略的单位';
 
 -- ----------------------------
 -- Records of data_scope_policy_department
@@ -114,7 +114,7 @@ CREATE TABLE `department` (
   `sort` int(255) NOT NULL DEFAULT '0' COMMENT '排序',
   `path` varchar(255) NOT NULL DEFAULT '' COMMENT '部门路径',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='部门';
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COMMENT='部门';
 
 -- ----------------------------
 -- Records of department
@@ -136,7 +136,7 @@ CREATE TABLE `desktop_menu` (
   `target` tinyint(3) unsigned NOT NULL DEFAULT '0' COMMENT '打开方式',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COMMENT='菜单';
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COMMENT='菜单';
 
 -- ----------------------------
 -- Records of desktop_menu
@@ -160,6 +160,7 @@ INSERT INTO `desktop_menu` VALUES ('19', '0', '外部链接', 'https://www.baidu
 INSERT INTO `desktop_menu` VALUES ('20', '1', '数据权限', '/system/data-scope', 'CopyDocument', '1', '10');
 INSERT INTO `desktop_menu` VALUES ('21', '1', '会话管理', '/system/session', 'Key', '1', '14');
 INSERT INTO `desktop_menu` VALUES ('22', '0', '流式请求', '/stream-fetch', 'MoonNight', '1', '805');
+INSERT INTO `desktop_menu` VALUES ('33', '1', '文件管理', '/system/file', 'FolderOpened', '1', '14');
 
 -- ----------------------------
 -- Table structure for desktop_route
@@ -175,7 +176,7 @@ CREATE TABLE `desktop_route` (
   `keep_alive` tinyint(3) unsigned NOT NULL DEFAULT '0' COMMENT '路由保活',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COMMENT='路由';
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COMMENT='路由';
 
 -- ----------------------------
 -- Records of desktop_route
@@ -196,6 +197,7 @@ INSERT INTO `desktop_route` VALUES ('13', '订单趋势统计', 'statistic_trend
 INSERT INTO `desktop_route` VALUES ('16', '数据权限', 'system_data_scope', '/system/data-scope', 'system/data_scope/Index.vue', 'main', '0', '918');
 INSERT INTO `desktop_route` VALUES ('17', '会话管理', 'session', '/system/session', 'system/session/Index.vue', 'main', '0', '920');
 INSERT INTO `desktop_route` VALUES ('18', '流式提取', 'stream_fetch', '/stream-fetch', 'stream_fetch/Index.vue', 'main', '0', '803');
+INSERT INTO `desktop_route` VALUES ('26', '文件管理', 'system_file', '/system/file', 'system/file/Index.vue', 'main', '0', '920');
 
 -- ----------------------------
 -- Table structure for dictionary
@@ -249,6 +251,30 @@ CREATE TABLE `failed_jobs` (
 
 -- ----------------------------
 -- Records of failed_jobs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for file
+-- ----------------------------
+DROP TABLE IF EXISTS `file`;
+CREATE TABLE `file` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '文件ID',
+  `user_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '上传用户ID',
+  `name` varchar(255) NOT NULL DEFAULT '' COMMENT '文件名称',
+  `module` varchar(63) NOT NULL DEFAULT '' COMMENT '所属模块',
+  `size` bigint(20) unsigned NOT NULL DEFAULT '0' COMMENT '文件大小，字节',
+  `ext` varchar(31) NOT NULL DEFAULT '' COMMENT '扩展名',
+  `type` varchar(127) NOT NULL DEFAULT '' COMMENT '文件MIME类型',
+  `path` varchar(512) NOT NULL DEFAULT '' COMMENT '相对保存路径',
+  `add_time` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '上传时间',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `module` (`module`),
+  KEY `add_time` (`add_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='文件';
+
+-- ----------------------------
+-- Records of file
 -- ----------------------------
 
 -- ----------------------------
@@ -353,7 +379,7 @@ CREATE TABLE `permission` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `permission_key` (`key`),
   KEY `permission_id` (`permission_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf8mb4 COMMENT='全站权限';
+) ENGINE=InnoDB AUTO_INCREMENT=70 DEFAULT CHARSET=utf8mb4 COMMENT='全站权限';
 
 -- ----------------------------
 -- Records of permission
@@ -405,6 +431,7 @@ INSERT INTO `permission` VALUES ('52', '2', '踢API端下线', 'system_user_api_
 INSERT INTO `permission` VALUES ('53', '46', '添加会话', 'session_add', '/desktop/system.session.Add/save', '1');
 INSERT INTO `permission` VALUES ('55', '46', '会话续期', 'session_renew', '/desktop/system.session.Renew/init\n/desktop/system.session.Renew/save', '3');
 INSERT INTO `permission` VALUES ('56', '46', '删除会话', 'session_delete', '/desktop/system.session.Index/delete\n/desktop/system.session.Index/deleteExpired', '5');
+INSERT INTO `permission` VALUES ('69', '1', '文件管理', 'system_file', '/desktop/system.file.Index/getPaginate', '19');
 
 -- ----------------------------
 -- Table structure for role
@@ -414,7 +441,7 @@ CREATE TABLE `role` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '角色id',
   `name` varchar(63) NOT NULL DEFAULT '' COMMENT '名称',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 COMMENT='角色';
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8 COMMENT='角色';
 
 -- ----------------------------
 -- Records of role
@@ -433,7 +460,7 @@ CREATE TABLE `role_desktop_menu` (
   `menu_id` int(10) unsigned NOT NULL COMMENT '菜单id',
   PRIMARY KEY (`id`),
   KEY `role_id` (`role_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=719 DEFAULT CHARSET=utf8 COMMENT='角色桌面端菜单关系';
+) ENGINE=InnoDB AUTO_INCREMENT=740 DEFAULT CHARSET=utf8 COMMENT='角色桌面端菜单关系';
 
 -- ----------------------------
 -- Records of role_desktop_menu
@@ -465,6 +492,7 @@ INSERT INTO `role_desktop_menu` VALUES ('715', '3', '14');
 INSERT INTO `role_desktop_menu` VALUES ('716', '5', '13');
 INSERT INTO `role_desktop_menu` VALUES ('717', '5', '14');
 INSERT INTO `role_desktop_menu` VALUES ('718', '5', '1');
+INSERT INTO `role_desktop_menu` VALUES ('739', '3', '33');
 
 -- ----------------------------
 -- Table structure for role_desktop_route
@@ -476,7 +504,7 @@ CREATE TABLE `role_desktop_route` (
   `route_id` int(10) unsigned NOT NULL COMMENT '路由id',
   PRIMARY KEY (`id`),
   KEY `role_id` (`role_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=453 DEFAULT CHARSET=utf8 COMMENT='角色桌面端路由关系';
+) ENGINE=InnoDB AUTO_INCREMENT=468 DEFAULT CHARSET=utf8 COMMENT='角色桌面端路由关系';
 
 -- ----------------------------
 -- Records of role_desktop_route
@@ -502,6 +530,7 @@ INSERT INTO `role_desktop_route` VALUES ('449', '3', '2');
 INSERT INTO `role_desktop_route` VALUES ('450', '3', '1');
 INSERT INTO `role_desktop_route` VALUES ('451', '5', '10');
 INSERT INTO `role_desktop_route` VALUES ('452', '5', '9');
+INSERT INTO `role_desktop_route` VALUES ('467', '3', '26');
 
 -- ----------------------------
 -- Table structure for role_permission
@@ -514,7 +543,7 @@ CREATE TABLE `role_permission` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `role_permission` (`role_id`,`permission_id`),
   KEY `permission_id` (`permission_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=220 DEFAULT CHARSET=utf8mb4 COMMENT='角色权限关系';
+) ENGINE=InnoDB AUTO_INCREMENT=235 DEFAULT CHARSET=utf8mb4 COMMENT='角色权限关系';
 
 -- ----------------------------
 -- Records of role_permission
@@ -566,6 +595,7 @@ INSERT INTO `role_permission` VALUES ('183', '3', '52');
 INSERT INTO `role_permission` VALUES ('212', '3', '53');
 INSERT INTO `role_permission` VALUES ('213', '3', '55');
 INSERT INTO `role_permission` VALUES ('214', '3', '56');
+INSERT INTO `role_permission` VALUES ('234', '3', '69');
 INSERT INTO `role_permission` VALUES ('219', '5', '1');
 INSERT INTO `role_permission` VALUES ('217', '5', '18');
 INSERT INTO `role_permission` VALUES ('218', '5', '19');
@@ -583,7 +613,7 @@ CREATE TABLE `role_policy` (
   `role_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '角色ID',
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '策略ID',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COMMENT='角色与策略关系表';
+) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb4 COMMENT='角色与策略关系表';
 
 -- ----------------------------
 -- Records of role_policy
@@ -653,12 +683,12 @@ CREATE TABLE `user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `account` (`account`),
   KEY `department_id` (`department_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='管理用户';
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8 COMMENT='管理用户';
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796284083', '127.0.0.1');
+INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796363837', '127.0.0.1');
 INSERT INTO `user` VALUES ('2', '1', 'user', '$2y$10$UgRQ5ZbLVVqALwcUTvboGeSMn8OCIG7B9DCMBmm.Rlj0rbfrinR1K', '1', '李四', '15111111111', '', '', '1684992552', '1703148627', '0', '');
 
 -- ----------------------------
@@ -671,7 +701,7 @@ CREATE TABLE `user_role` (
   `role_id` int(10) unsigned NOT NULL COMMENT '角色id',
   PRIMARY KEY (`id`),
   KEY `role_id` (`user_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8 COMMENT='用户角色';
+) ENGINE=InnoDB AUTO_INCREMENT=102 DEFAULT CHARSET=utf8 COMMENT='用户角色';
 
 -- ----------------------------
 -- Records of user_role
