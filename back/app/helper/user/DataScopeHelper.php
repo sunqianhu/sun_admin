@@ -3,6 +3,7 @@
 namespace app\helper\user;
 
 use app\helper\department\PathHelper;
+use app\helper\DepartmentUserHelper;
 use app\model\data_scope\PolicyDepartmentModel;
 use app\model\data_scope\PolicyModel;
 use app\model\DepartmentModel;
@@ -59,8 +60,8 @@ class DataScopeHelper
             ->toArray();
 
         //部门
-        $departmentHelper = new DepartmentHelper();
-        $departmentId = $departmentHelper->getDepartmentId($userId);
+        $departmentUserHelper = new DepartmentUserHelper();
+        $departmentId = $departmentUserHelper->getDepartmentId($userId);
 
         //规则
         $rules = [];

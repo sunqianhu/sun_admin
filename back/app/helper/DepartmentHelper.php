@@ -3,7 +3,6 @@
 namespace app\helper;
 
 use app\model\DepartmentModel;
-use app\helper\department\UserHelper;
 use Exception;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
@@ -110,8 +109,8 @@ class DepartmentHelper
      */
     public function isExistDepartmentsOrUsers($id)
     {
-        $userHelper = new UserHelper();
-        if($this->isExistDepartments($id) || $userHelper->isExistUsers($id)){
+        $departmentUserHelper = new DepartmentUserHelper();
+        if($this->isExistDepartments($id) || $departmentUserHelper->isExistUsers($id)){
             return true;
         }
         return false;
