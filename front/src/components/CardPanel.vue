@@ -53,7 +53,7 @@ const props = defineProps({
           display: inline-block;
           vertical-align: -3px;
           width: 4px;
-          height: 18px;
+          height: 20px;
           background-color: var(--color-primary);
           margin-right: var(--margin-sm);
           border-radius: 2px;
@@ -72,7 +72,7 @@ const props = defineProps({
     }
   }
   .card-panel__body {
-    margin-top: var(--margin);
+    margin-top: var(--margin-sm);
   }
 }
 </style>

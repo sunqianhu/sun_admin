@@ -62,9 +62,9 @@
         <el-table-column prop="terminal_name" label="终端" />
         <el-table-column prop="department_name" label="所属部门" />
         <el-table-column v-slot="{ row }" prop="user_name" label="用户姓名">
-          <a :href="'/system/user/detail-' + row.user_id" target="_blank">
+          <el-link type="primary" :underline="false" @click="openUserDetail(row.user_id)">
             {{ row.user_name }}
-          </a>
+          </el-link>
         </el-table-column>
         <el-table-column prop="ip" label="登录ip" />
         <el-table-column label="登录时间" v-slot="{ row }">
@@ -85,6 +85,11 @@
         @current-change="changePaginationCurrent"
       />
     </div>
+    <user-detail
+      :id="userId"
+      @close="userDetailFlag = false"
+      v-if="userDetailFlag"
+    />
   </div>
 </template>
 
@@ -93,6 +98,7 @@ import { ref, onMounted } from "vue";
 import dayjs from "dayjs";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
 import axios from "@/helper/axios";
+import UserDetail from "@/views/system/user/Detail.vue";
 
 const queryRef = ref();
 const query = ref({
@@ -108,6 +114,8 @@ const query = ref({
 const loginLogs = ref([]);
 const paginateLoading = ref(true);
 const total = ref(0);
+const userId = ref(0);
+const userDetailFlag = ref(false);
 
 /**
  * 得到分页
@@ -167,6 +175,14 @@ const changePaginationSize = (size) => {
 const changePaginationCurrent = (page) => {
   query.value.page = page;
   getPaginate();
+};
+
+/**
+ * 打开用户详情
+ */
+const openUserDetail = (id) => {
+  userId.value = id;
+  userDetailFlag.value = true;
 };
 
 onMounted(() => {

@@ -35,11 +35,7 @@
         table-layout="auto"
         class="table"
       >
-        <el-table-column v-slot="{ row }" prop="account" label="账号">
-          <a :href="'/system/user/detail-' + row.id" target="_blank">
-            {{ row.account }}
-          </a>
-        </el-table-column>
+        <el-table-column prop="type" label="类型" />
         <el-table-column prop="sort" label="排序" width="100" />
         <el-table-column
           v-slot="{ row }"

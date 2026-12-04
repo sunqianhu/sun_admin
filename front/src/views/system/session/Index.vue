@@ -68,13 +68,14 @@
           show-overflow-tooltip
         />
         <el-table-column v-slot="{ row }" label="所属用户" width="120">
-          <a
-            :href="'/system/user/detail-' + row.user_id"
-            target="_blank"
+          <el-link
+            type="primary"
+            :underline="false"
             v-if="row.user_name"
+            @click="openUserDetail(row.user_id)"
           >
             {{ row.user_name }}
-          </a>
+          </el-link>
           <span v-else>已删除（ID：{{ row.user_id }}）</span>
         </el-table-column>
         <el-table-column v-slot="{ row }" prop="token" label="令牌">
@@ -135,6 +136,11 @@
       />
     </div>
 
+    <user-detail
+      :id="userId"
+      @close="userDetailFlag = false"
+      v-if="userDetailFlag"
+    />
     <add
       @close="addFlag = false"
       @submited="
@@ -164,6 +170,7 @@ import dayjs from "dayjs";
 import Add from "./Add.vue";
 import Renew from "./Renew.vue";
 import DictionarySelect from "@/components/DictionarySelect.vue";
+import UserDetail from "@/views/system/user/Detail.vue";
 
 const queryRef = ref();
 const query = ref({
@@ -181,6 +188,8 @@ const rowId = ref(0);
 const addFlag = ref(false);
 const renewFlag = ref(false);
 const deleteExpiredLoading = ref(false);
+const userId = ref(0);
+const userDetailFlag = ref(false);
 
 /**
  * 获取分页
@@ -236,6 +245,14 @@ const changePaginationSize = (size) => {
 const changePaginationCurrent = (page) => {
   query.value.page = page;
   getPaginate();
+};
+
+/**
+ * 打开用户详情
+ */
+const openUserDetail = (id) => {
+  userId.value = id;
+  userDetailFlag.value = true;
 };
 
 /**

@@ -52,14 +52,15 @@
         class="table"
       >
         <el-table-column v-slot="{ row }" prop="account" label="账号">
-          <a
-            :href="'/system/user/detail-' + row.id"
-            target="_blank"
+          <el-link
+            type="primary"
+            :underline="false"
             class="account"
+            @click="openDetail(row.id)"
           >
             <el-avatar :size="30" :src="row.avatar_url" />
             <span class="account__account">{{ row.account }} </span>
-          </a>
+          </el-link>
         </el-table-column>
         <el-table-column prop="name" label="姓名" />
         <el-table-column v-slot="{ row }" prop="department_name" label="部门">
@@ -130,6 +131,7 @@
       />
     </div>
 
+    <detail :id="rowId" @close="detailFlag = false" v-if="detailFlag" />
     <add
       @close="addFlag = false"
       @submited="
@@ -166,6 +168,7 @@ import { Search, RefreshLeft, ArrowDown, Plus } from "@element-plus/icons-vue";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 import PasswordEdit from "./PasswordEdit.vue";
+import Detail from "./Detail.vue";
 
 const queryRef = ref();
 const query = ref({
@@ -179,6 +182,7 @@ const rowId = ref(0);
 const addFlag = ref(false);
 const editFlag = ref(false);
 const passwordEditFlag = ref(false);
+const detailFlag = ref(false);
 
 /**
  * 得到分页
@@ -237,6 +241,14 @@ const changePaginationSize = (size) => {
 const changePaginationCurrent = (page) => {
   query.value.page = page;
   getPaginate();
+};
+
+/**
+ * 打开详情
+ */
+const openDetail = (id) => {
+  rowId.value = id;
+  detailFlag.value = true;
 };
 
 /**

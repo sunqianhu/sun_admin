@@ -85,13 +85,14 @@
           width="100"
           show-overflow-tooltip
         >
-          <a
-            :href="'/system/user/detail-' + row.user_id"
-            target="_blank"
+          <el-link
+            type="primary"
+            :underline="false"
             v-if="row.user_name"
+            @click="openUserDetail(row.user_id)"
           >
             {{ row.user_name }}
-          </a>
+          </el-link>
           <span v-else>未登录</span>
         </el-table-column>
         <el-table-column label="操作时间" v-slot="{ row }" width="180">
@@ -138,6 +139,11 @@
       />
     </div>
 
+    <user-detail
+      :id="userId"
+      @close="userDetailFlag = false"
+      v-if="userDetailFlag"
+    />
     <detail :id="rowId" @close="detailFlag = false" v-if="detailFlag"></detail>
     <time-range-delete
       @close="timeRangeDeleteFlag = false"
@@ -158,6 +164,7 @@ import { Search, RefreshLeft } from "@element-plus/icons-vue";
 import axios from "@/helper/axios";
 import Detail from "./Detail.vue";
 import TimeRangeDelete from "./TimeRangeDelete.vue";
+import UserDetail from "@/views/system/user/Detail.vue";
 
 const queryRef = ref();
 const query = ref({
@@ -177,6 +184,8 @@ const total = ref(0);
 const rowId = ref(0);
 const detailFlag = ref(false);
 const timeRangeDeleteFlag = ref(false);
+const userId = ref(0);
+const userDetailFlag = ref(false);
 
 /**
  * 得到分页
@@ -239,6 +248,14 @@ const changePaginationSize = (size) => {
 const changePaginationCurrent = (page) => {
   query.value.page = page;
   getPaginate();
+};
+
+/**
+ * 打开用户详情
+ */
+const openUserDetail = (id) => {
+  userId.value = id;
+  userDetailFlag.value = true;
 };
 
 /**
