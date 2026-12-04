@@ -1,6 +1,6 @@
 <?php
 
-namespace app\helper\role;
+namespace app\helper;
 
 use app\model\RolePermissionModel;
 use app\model\PermissionModel;
@@ -10,7 +10,7 @@ use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\facade\Db;
 
-class PermissionHelper
+class RolePermissionHelper
 {
     /**
      * 设置关系
