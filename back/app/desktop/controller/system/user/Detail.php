@@ -42,16 +42,18 @@ class Detail extends Base
             ->where('u.id', $userModel->id)
             ->order('ll.id', 'desc')
             ->limit(5)
+            ->append(['terminal_name'])
             ->select();
         $loginLogs = $loginLogModels->toArray();
 
         //操作日志
         $operationLogModels = OperationLogModel::alias('ol')
-            ->field('ol.id,ol.department_id,ol.user_id,ol.terminal,ol.api,ol.request_method,ol.ip,ol.time,u.name')
+            ->field('ol.id,ol.department_id,ol.user_id,ol.terminal,ol.api,ol.request_method,ol.response_business_code,ol.duration,ol.ip,ol.time,u.name')
             ->leftJoin("user u", "ol.user_id = u.id")
             ->where('u.id', $userModel->id)
             ->order('ol.id', 'desc')
             ->limit(5)
+            ->append(['response_business_code_name'])
             ->select();
         $operationLogs = $operationLogModels->toArray();
 

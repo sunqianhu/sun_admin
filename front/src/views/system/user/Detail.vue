@@ -5,9 +5,10 @@
     direction="rtl"
     size="min(1100px, 100%)"
     append-to-body
-    @closed="close"
+    class="detail"
+    @close="close"
   >
-    <div class="detail" v-loading="loading">
+    <div v-loading="initLoading">
       <panel title="用户信息" class="panel">
         <attribute-list>
           <attribute label="用户ID" :md="8">
@@ -59,6 +60,7 @@
           <el-table-column label="登录时间" v-slot="{ row }">
             {{ dayjs.unix(row.time).format("YYYY-MM-DD HH:mm:ss") }}
           </el-table-column>
+          <el-table-column prop="terminal_name" label="终端" />
           <el-table-column prop="ip" label="登录ip" />
         </el-table>
       </panel>
@@ -70,14 +72,55 @@
           </el-link>
         </template>
         <el-table :data="operationLogs" row-key="id" style="width: 100%">
-          <el-table-column label="操作时间" v-slot="{ row }">
+          <el-table-column label="操作时间" v-slot="{ row }" width="180">
             {{ dayjs.unix(row.time).format("YYYY-MM-DD HH:mm:ss") }}
           </el-table-column>
-          <el-table-column prop="api" label="请求接口" width="450" />
-          <el-table-column prop="ip" label="操作ip" />
+          <el-table-column
+            v-slot="{ row }"
+            label="业务码"
+            width="110"
+            show-overflow-tooltip
+          >
+            <el-tag
+              :type="row.response_business_code == 0 ? 'success' : 'danger'"
+            >
+              {{ row.response_business_code_name }}
+            </el-tag>
+          </el-table-column>
+          <el-table-column v-slot="{ row }" label="耗时" width="90">
+            {{ row.duration + "ms" }}
+          </el-table-column>
+          <el-table-column prop="request_method" label="请求方法" width="90" />
+          <el-table-column
+            prop="api"
+            label="请求接口"
+            min-width="200"
+            show-overflow-tooltip
+          />
+          <el-table-column
+            prop="ip"
+            label="操作ip"
+            min-width="130"
+            show-overflow-tooltip
+          />
+          <el-table-column v-slot="{ row }" label="操作" fixed="right" width="90">
+            <el-button size="small" @click="openOperationLogDetail(row.id)">
+              详情
+            </el-button>
+          </el-table-column>
         </el-table>
       </panel>
     </div>
+    <template #footer>
+      <el-button @click="close">关闭</el-button>
+    </template>
+
+    <operation-log-detail
+      :id="operationLogId"
+      append-to-body
+      @close="operationLogDetailFlag = false"
+      v-if="operationLogDetailFlag"
+    ></operation-log-detail>
   </el-drawer>
 </template>
 
@@ -87,6 +130,7 @@ import { useRoute, useRouter } from "vue-router";
 import axios from "@/helper/axios";
 import AttributeList from "@/components/AttributeList.vue";
 import Attribute from "@/components/Attribute.vue";
+import OperationLogDetail from "@/views/system/operation_log/Detail.vue";
 import dayjs from "dayjs";
 
 const props = defineProps(["id"]);
@@ -96,20 +140,22 @@ const router = useRouter();
 const user = ref({});
 const loginLogs = ref([]);
 const operationLogs = ref([]);
-const loading = ref(true);
+const initLoading = ref(true);
+const operationLogId = ref(0);
+const operationLogDetailFlag = ref(false);
 
 /**
  * 初始化
  */
 const init = async () => {
-  loading.value = true;
+  initLoading.value = true;
   let response;
   try {
     response = await axios.get("desktop/system.user.Detail/init", {
       params: { id: props.id ?? route.params.id },
     });
   } finally {
-    loading.value = false;
+    initLoading.value = false;
   }
   if (response.code != 0) {
     ElMessage({
@@ -121,6 +167,15 @@ const init = async () => {
   user.value = response.data.user;
   loginLogs.value = response.data.login_logs;
   operationLogs.value = response.data.operation_logs;
+};
+
+/**
+ * 打开操作日志详情
+ * @param {number} id
+ */
+const openOperationLogDetail = (id) => {
+  operationLogId.value = id;
+  operationLogDetailFlag.value = true;
 };
 
 /**
