@@ -57,7 +57,7 @@ class DepartmentUserHelper
      */
     public function getDepartmentId($userId)
     {
-        $cacheKey = 'user_department_id_'.$userId;
+        $cacheKey = 'department_user_department_id_get_'.$userId;
         $cacheTtl = 600;
         $departmentId = Cache::get($cacheKey);
         if ($departmentId !== null) {
@@ -87,5 +87,15 @@ class DepartmentUserHelper
         $departmentId = $this->getDepartmentId($userId);
         $departmentHelper = new DepartmentHelper();
         return $departmentHelper->getBaseDepartment($departmentId);
+    }
+
+    /**
+     * 清除用户部门缓存
+     * @param $userId
+     * @return void
+     */
+    public function clearCache($userId)
+    {
+        Cache::delete('department_user_department_id_get_'.$userId);
     }
 }

@@ -21,11 +21,14 @@ class WebsocketHelper
         if(empty($config['websocket_request_ip']) || empty($config['websocket_port'])){
             throw new Exception('还没有配置websocket服务ip和端口');
         }
+        if($config['websocket_token'] === ''){
+            throw new Exception('还没有配置websocket发送消息认证令牌');
+        }
         $url = 'ws://' . $config['websocket_request_ip'] . ':' . $config['websocket_port'];
 
         $assembleData = [
             'type' => 'send',
-            'key'=>md5('sun_admin_999'),
+            'token'=>$config['websocket_token'],
             'user_ids' => $userIds,
             'data' => $data
         ];

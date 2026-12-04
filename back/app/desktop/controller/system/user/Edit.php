@@ -3,6 +3,8 @@
 namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
+use app\helper\DepartmentUserHelper;
+use app\helper\user\DataScopeHelper;
 use app\model\UserModel;
 use app\model\UserRoleModel;
 use app\helper\UserHelper;
@@ -78,6 +80,12 @@ class Edit extends Base
             Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
+
+        $departmentUserHelper = new DepartmentUserHelper();
+        $departmentUserHelper->clearCache($id);
+
+        $dataScopeHelper = new DataScopeHelper();
+        $dataScopeHelper->clearCache();
 
         return $this->getSuccessResponse('修改成功');
     }

@@ -190,7 +190,12 @@ class WebsocketMessage extends Command
      */
     public function send($decodeData)
     {
-        if($decodeData['key'] !== md5('sun_admin_999')){
+        $token = Config::get('message.websocket_token', '');
+        if(
+            !isset($decodeData['token']) ||
+            $token === '' ||
+            $token !== $decodeData['token']
+        ){
             throw new Exception('发送消息认证失败');
         }
         $userIds = $decodeData['user_ids'];
