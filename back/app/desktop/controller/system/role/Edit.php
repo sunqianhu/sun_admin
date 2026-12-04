@@ -10,8 +10,8 @@ use app\helper\desktop\MenuHelper;
 use app\helper\PermissionHelper;
 use app\helper\desktop\RouteHelper;
 use app\helper\RoleDesktopMenuHelper;
-use app\helper\role\PermissionHelper as RolePermissionHelper;
-use app\helper\role\DesktopRouteHelper;
+use app\helper\RolePermissionHelper;
+use app\helper\RoleDesktopRouteHelper;
 use app\helper\role\RolePolicyHelper;
 use app\helper\user\DataScopeHelper as UserDataScopeHelper;
 use app\validate\IdValidate;
@@ -110,8 +110,8 @@ class Edit extends Base
             $roleDesktopMenuHelper = new RoleDesktopMenuHelper();
             $roleDesktopMenuHelper->updateRelateByMenuIds($id, $post['desktop_menu_ids']);
 
-            $desktopRouteHelper = new DesktopRouteHelper();
-            $desktopRouteHelper->updateRelateByRouteIds($id, $post['desktop_route_ids']);
+            $roleDesktopRouteHelper = new RoleDesktopRouteHelper();
+            $roleDesktopRouteHelper->updateRelateByRouteIds($id, $post['desktop_route_ids']);
 
             $rolePolicyHelper = new RolePolicyHelper();
             $rolePolicyHelper->updateRelateByPolicyIds($id, $post['policy_ids']);

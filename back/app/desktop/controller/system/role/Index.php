@@ -5,8 +5,8 @@ namespace app\desktop\controller\system\role;
 use app\desktop\controller\Base;
 use app\helper\RoleHelper;
 use app\helper\RoleDesktopMenuHelper;
-use app\helper\role\DesktopRouteHelper;
-use app\helper\role\PermissionHelper;
+use app\helper\RoleDesktopRouteHelper;
+use app\helper\RolePermissionHelper;
 use app\helper\role\RolePolicyHelper;
 use app\helper\role\UserHelper;
 use app\helper\user\DataScopeHelper;
@@ -61,14 +61,14 @@ class Index extends Base
             $roleHelper = new RoleHelper();
             $roleHelper->delete($id);
 
-            $permissionHelper = new PermissionHelper();
-            $permissionHelper->deleteByRoleId($id);
+            $rolePermissionHelper = new RolePermissionHelper();
+            $rolePermissionHelper->deleteByRoleId($id);
 
             $roleDesktopMenuHelper = new RoleDesktopMenuHelper();
             $roleDesktopMenuHelper->deleteByRoleId($id);
 
-            $desktopRouteHelper = new DesktopRouteHelper();
-            $desktopRouteHelper->deleteByRoleId($id);
+            $roleDesktopRouteHelper = new RoleDesktopRouteHelper();
+            $roleDesktopRouteHelper->deleteByRoleId($id);
 
             $rolePolicyHelper = new RolePolicyHelper();
             $rolePolicyHelper->deleteByRoleId($id);
