@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "89f8a1ff7d357c37a155e99caa36bfa5",
+    "content-hash": "687a7f4802e60fdaa6a041dc0f4a8aa8",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -1333,16 +1333,16 @@
         },
         {
             "name": "sunqianhu/helper",
-            "version": "1.8.5",
+            "version": "1.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sunqianhu/helper.git",
-                "reference": "c41df344554f21ff93fa789008470c246a88b4ce"
+                "reference": "28a55bfc45387b78fa75e659b6a7f891da0b4ab3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sunqianhu/helper/zipball/c41df344554f21ff93fa789008470c246a88b4ce",
-                "reference": "c41df344554f21ff93fa789008470c246a88b4ce",
+                "url": "https://api.github.com/repos/sunqianhu/helper/zipball/28a55bfc45387b78fa75e659b6a7f891da0b4ab3",
+                "reference": "28a55bfc45387b78fa75e659b6a7f891da0b4ab3",
                 "shasum": ""
             },
             "require": {
@@ -1386,7 +1386,7 @@
                 "issues": "https://github.com/sunqianhu/helper/issues",
                 "source": "https://github.com/sunqianhu/helper"
             },
-            "time": "2026-11-20T11:29:56+00:00"
+            "time": "2026-12-04T05:44:03+00:00"
         },
         {
             "name": "symfony/clock",

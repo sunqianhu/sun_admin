@@ -6,7 +6,7 @@
     size="min(1100px, 100%)"
     append-to-body
     class="detail"
-    @close="close"
+    @closed="close"
   >
     <div v-loading="initLoading">
       <panel title="用户信息" class="panel">
@@ -111,9 +111,6 @@
         </el-table>
       </panel>
     </div>
-    <template #footer>
-      <el-button @click="close">关闭</el-button>
-    </template>
 
     <operation-log-detail
       :id="operationLogId"

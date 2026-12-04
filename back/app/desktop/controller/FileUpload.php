@@ -4,6 +4,7 @@ namespace app\desktop\controller;
 
 use Exception;
 use Sunqianhu\Helper\File;
+use app\helper\FileHelper;
 use app\validate\FileUploadValidate;
 use think\exception\ValidateException;
 use think\facade\Filesystem;
@@ -52,6 +53,22 @@ class FileUpload extends Base
             'path' => $path,
             'url' => $url
         ];
+        try{
+            $fileHelper = new FileHelper();
+            $fileHelper->add([
+                'user_id' => $this->request->userId,
+                'name' => $data['name'],
+                'module' => $module,
+                'size' => $data['size'],
+                'ext' => $data['ext'],
+                'type' => $data['type'],
+                'path' => $path,
+                'add_time'=>time()
+            ]);
+        }catch (Exception $exception){
+            Filesystem::delete($path);
+            return $this->getErrorResponse($exception->getMessage());
+        }
         return $this->getSuccessResponse("上传成功", $data);
     }
 }
