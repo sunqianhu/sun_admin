@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\desktop\route;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\desktop\RouteModel;
 use Exception;
 use think\db\exception\DataNotFoundException;
@@ -43,13 +44,9 @@ class Index extends Base
             return $this->getErrorResponse('id参数错误');
         }
 
-        $routeModel = RouteModel::find($id);
-        if(empty($routeModel)){
-            return $this->getErrorResponse('没有找到记录');
-        }
-
         try{
-            $routeModel->delete();
+            $routeCrudHelper = new CrudHelper(RouteModel::class);
+            $routeCrudHelper->deleteById($id);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

@@ -3,14 +3,14 @@
 namespace app\desktop\controller\system\role;
 
 use app\desktop\controller\Base;
-use app\helper\RoleHelper;
-use app\helper\RoleDesktopMenuHelper;
-use app\helper\RoleDesktopRouteHelper;
-use app\helper\RolePermissionHelper;
-use app\helper\RoleRolePolicyHelper;
-use app\helper\RoleUserHelper;
+use app\helper\CrudHelper;
 use app\helper\user\DataScopeHelper;
+use app\model\RoleDesktopMenuModel;
+use app\model\RoleDesktopRouteModel;
 use app\model\RoleModel;
+use app\model\RolePermissionModel;
+use app\model\RolePolicyModel;
+use app\model\UserRoleModel;
 use app\validate\PaginationValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -58,23 +58,23 @@ class Index extends Base
 
         Db::startTrans();
         try{
-            $roleHelper = new RoleHelper();
-            $roleHelper->delete($id);
+            $roleCrudHelper = new CrudHelper(RoleModel::class);
+            $roleCrudHelper->deleteById($id);
 
-            $rolePermissionHelper = new RolePermissionHelper();
-            $rolePermissionHelper->deleteByRoleId($id);
+            $rolePermissionCrudHelper = new CrudHelper(RolePermissionModel::class);
+            $rolePermissionCrudHelper->delete(['role_id' => $id]);
 
-            $roleDesktopMenuHelper = new RoleDesktopMenuHelper();
-            $roleDesktopMenuHelper->deleteByRoleId($id);
+            $roleDesktopMenuCrudHelper = new CrudHelper(RoleDesktopMenuModel::class);
+            $roleDesktopMenuCrudHelper->delete(['role_id' => $id]);
 
-            $roleDesktopRouteHelper = new RoleDesktopRouteHelper();
-            $roleDesktopRouteHelper->deleteByRoleId($id);
+            $roleDesktopRouteCrudHelper = new CrudHelper(RoleDesktopRouteModel::class);
+            $roleDesktopRouteCrudHelper->delete(['role_id' => $id]);
 
-            $roleRolePolicyHelper = new RoleRolePolicyHelper();
-            $roleRolePolicyHelper->deleteByRoleId($id);
+            $rolePolicyCrudHelper = new CrudHelper(RolePolicyModel::class);
+            $rolePolicyCrudHelper->delete(['role_id' => $id]);
 
-            $roleUserHelper = new RoleUserHelper();
-            $roleUserHelper->deleteByRoleId($id);
+            $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
+            $userRoleCrudHelper->delete(['role_id' => $id]);
 
             Db::commit();
         }catch (Exception $exception){

@@ -3,7 +3,6 @@
 namespace app\helper;
 
 use app\model\RolePermissionModel;
-use app\model\PermissionModel;
 use Exception;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
@@ -25,13 +24,13 @@ class RolePermissionHelper
     {
         Db::startTrans();
         try {
-            $this->deleteByRoleId($roleId);
+            $rolePermissionCrudHelper = new CrudHelper(RolePermissionModel::class);
+            $rolePermissionCrudHelper->delete(['role_id' => $roleId]);
 
             $permissionIds = array_values(array_unique($permissionIds));
             if (!empty($permissionIds)) {
                 foreach ($permissionIds as $permissionId) {
-                    $rolePermissionModel = new RolePermissionModel();
-                    $rolePermissionModel->save([
+                    $rolePermissionCrudHelper->insert([
                         'role_id' => $roleId,
                         'permission_id' => $permissionId
                     ]);
@@ -44,31 +43,4 @@ class RolePermissionHelper
         }
     }
 
-    /**
-     * 通过角色删除权限绑定
-     * @param $roleId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByRoleId($roleId)
-    {
-        $rolePermissionModels = RolePermissionModel::where('role_id', $roleId)->select();
-        $rolePermissionModels->delete();
-    }
-
-    /**
-     * 通过权限删除
-     * @param $permissionId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByPermissionId($permissionId)
-    {
-        $rolePermissionModels = RolePermissionModel::where('permission_id', $permissionId)->select();
-        $rolePermissionModels->delete();
-    }
 }

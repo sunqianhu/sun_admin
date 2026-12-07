@@ -3,7 +3,7 @@
 namespace app\desktop\controller\system\data_scope;
 
 use app\desktop\controller\Base;
-use app\helper\DataScopeHelper;
+use app\helper\CrudHelper;
 use app\helper\user\DataScopeHelper as UserDataScopeHelper;
 use app\model\DataScopeModel;
 use app\validate\DataScopeValidate;
@@ -57,8 +57,8 @@ class Edit extends Base
         }
 
         try{
-            $dataScopeHelper = new DataScopeHelper();
-            $dataScopeHelper->edit($post['id'], $post);
+            $dataScopeCrudHelper = new CrudHelper(DataScopeModel::class);
+            $dataScopeCrudHelper->updateById($post['id'], $post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

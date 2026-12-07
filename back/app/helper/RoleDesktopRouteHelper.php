@@ -24,12 +24,12 @@ class RoleDesktopRouteHelper
     {
         Db::startTrans();
         try{
-            $this->deleteByRoleId($roleId);
+            $roleDesktopRouteCrudHelper = new CrudHelper(RoleDesktopRouteModel::class);
+            $roleDesktopRouteCrudHelper->delete(['role_id' => $roleId]);
 
             if (!empty($routeIds)) {
                 foreach ($routeIds as $routeId) {
-                    $roleDesktopRouteModel = new RoleDesktopRouteModel();
-                    $roleDesktopRouteModel->save([
+                    $roleDesktopRouteCrudHelper->insert([
                         'role_id' => $roleId,
                         'route_id' => $routeId
                     ]);
@@ -42,17 +42,4 @@ class RoleDesktopRouteHelper
         }
     }
 
-    /**
-     * 通过角色删除桌面端路由绑定
-     * @param $roleId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByRoleId($roleId)
-    {
-        $roleDesktopRouteModels = RoleDesktopRouteModel::where('role_id', $roleId)->select();
-        $roleDesktopRouteModels->delete();
-    }
 }

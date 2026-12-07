@@ -37,20 +37,6 @@ class SessionHelper
     }
 
     /**
-     * 删除会话记录
-     * @param $id
-     * @throws Exception
-     */
-    public function delete($id)
-    {
-        $sessionModel = SessionModel::find($id);
-        if (empty($sessionModel)) {
-            throw new Exception('没有找到会话记录');
-        }
-        $sessionModel->delete();
-    }
-
-    /**
      * 删除过期会话
      * @return bool
      * @throws Exception

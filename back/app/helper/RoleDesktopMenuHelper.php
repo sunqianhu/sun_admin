@@ -24,12 +24,12 @@ class RoleDesktopMenuHelper
     {
         Db::startTrans();
         try{
-            $this->deleteByRoleId($roleId);
+            $roleDesktopMenuCrudHelper = new CrudHelper(RoleDesktopMenuModel::class);
+            $roleDesktopMenuCrudHelper->delete(['role_id' => $roleId]);
 
             if (!empty($menuIds)) {
                 foreach ($menuIds as $menuId) {
-                    $roleDesktopMenuModel = new RoleDesktopMenuModel();
-                    $roleDesktopMenuModel->save([
+                    $roleDesktopMenuCrudHelper->insert([
                         'role_id' => $roleId,
                         'menu_id' => $menuId
                     ]);
@@ -42,17 +42,4 @@ class RoleDesktopMenuHelper
         }
     }
 
-    /**
-     * 通过角色删除桌面端菜单绑定
-     * @param $roleId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByRoleId($roleId)
-    {
-        $roleDesktopMenuModels = RoleDesktopMenuModel::where('role_id', $roleId)->select();
-        $roleDesktopMenuModels->delete();
-    }
 }

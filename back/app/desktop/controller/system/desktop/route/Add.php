@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\desktop\route;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\desktop\RouteModel;
 use app\validate\desktop\RouteValidate;
 use Exception;
@@ -24,8 +25,8 @@ class Add extends Base
         }
 
         try{
-            $routeModel = new RouteModel();
-            $routeModel->save($post);
+            $routeCrudHelper = new CrudHelper(RouteModel::class);
+            $routeCrudHelper->insert($post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

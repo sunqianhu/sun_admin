@@ -3,11 +3,11 @@
 namespace app\desktop\controller\system\data_scope\policy;
 
 use app\desktop\controller\Base;
-use app\helper\data_scope\PolicyDepartmentHelper;
-use app\helper\data_scope\PolicyHelper;
-use app\helper\RoleRolePolicyHelper;
+use app\helper\CrudHelper;
 use app\helper\user\DataScopeHelper;
+use app\model\data_scope\PolicyDepartmentModel;
 use app\model\data_scope\PolicyModel;
+use app\model\RolePolicyModel;
 use Exception;
 use think\facade\Db;
 use think\Response;
@@ -44,14 +44,14 @@ class Index extends Base
 
         Db::startTrans();
         try{
-            $policyHelper = new PolicyHelper();
-            $policyHelper->delete($id);
+            $policyCrudHelper = new CrudHelper(PolicyModel::class);
+            $policyCrudHelper->deleteById($id);
 
-            $roleRolePolicyHelper = new RoleRolePolicyHelper();
-            $roleRolePolicyHelper->deleteByPolicyId($id);
+            $rolePolicyCrudHelper = new CrudHelper(RolePolicyModel::class);
+            $rolePolicyCrudHelper->delete(['policy_id' => $id]);
 
-            $policyDepartmentHelper = new PolicyDepartmentHelper();
-            $policyDepartmentHelper->deleteByPolicyId($id);
+            $policyDepartmentCrudHelper = new CrudHelper(PolicyDepartmentModel::class);
+            $policyDepartmentCrudHelper->delete(['policy_id' => $id]);
 
             Db::commit();
         }catch (Exception $exception){

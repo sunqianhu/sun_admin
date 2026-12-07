@@ -3,12 +3,13 @@
 namespace app\desktop\controller\system\data_scope;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\DataScopeHelper;
-use app\helper\data_scope\PolicyDepartmentHelper;
-use app\helper\data_scope\PolicyHelper;
-use app\helper\RoleRolePolicyHelper;
 use app\helper\user\DataScopeHelper as UserDataScopeHelper;
+use app\model\data_scope\PolicyDepartmentModel;
+use app\model\data_scope\PolicyModel;
 use app\model\DataScopeModel;
+use app\model\RolePolicyModel;
 use app\validate\PaginationValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -58,17 +59,18 @@ class Index extends Base
 
         Db::startTrans();
         try{
-            $dataScopeHelper = new DataScopeHelper();
-            $dataScopeHelper->delete($id);
+            $dataScopeCrudHelper = new CrudHelper(DataScopeModel::class);
+            $dataScopeCrudHelper->deleteById($id);
 
+            $dataScopeHelper = new DataScopeHelper();
             $policyIds = $dataScopeHelper->getPolicyIds($id);
-            $policyHelper = new PolicyHelper();
-            $roleRolePolicyHelper = new RoleRolePolicyHelper();
-            $policyDepartmentHelper = new PolicyDepartmentHelper();
+            $policyCrudHelper = new CrudHelper(PolicyModel::class);
+            $rolePolicyCrudHelper = new CrudHelper(RolePolicyModel::class);
+            $policyDepartmentCrudHelper = new CrudHelper(PolicyDepartmentModel::class);
             foreach ($policyIds as $policyId) {
-                $policyHelper->delete($policyId);
-                $roleRolePolicyHelper->deleteByPolicyId($policyId);
-                $policyDepartmentHelper->deleteByPolicyId($policyId);
+                $policyCrudHelper->deleteById($policyId);
+                $rolePolicyCrudHelper->delete(['policy_id' => $policyId]);
+                $policyDepartmentCrudHelper->delete(['policy_id' => $policyId]);
             }
 
             Db::commit();

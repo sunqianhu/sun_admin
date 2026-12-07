@@ -2,29 +2,12 @@
 
 namespace app\helper;
 
-use app\model\data_scope\PolicyModel;
 use app\model\RolePolicyModel;
 use Exception;
-use Sunqianhu\Helper\IdsValidator;
-use think\db\exception\DataNotFoundException;
-use think\db\exception\DbException;
-use think\db\exception\ModelNotFoundException;
 use think\facade\Db;
 
 class RoleRolePolicyHelper
 {
-    /**
-     * 添加角色与策略绑定
-     * @param array $data
-     * @return int
-     */
-    public function add($data)
-    {
-        $rolePolicyModel = new RolePolicyModel();
-        $rolePolicyModel->save($data);
-        return $rolePolicyModel->id;
-    }
-
     /**
      * 通过策略id列表添加
      * @param $roleId
@@ -36,9 +19,10 @@ class RoleRolePolicyHelper
     {
         Db::startTrans();
         try {
-            $this->deleteByRoleId($roleId);
+            $rolePolicyCrudHelper = new CrudHelper(RolePolicyModel::class);
+            $rolePolicyCrudHelper->delete(['role_id' => $roleId]);
             foreach ($policyIds as $policyId) {
-                $this->add([
+                $rolePolicyCrudHelper->insert([
                     'role_id' => $roleId,
                     'policy_id' => $policyId
                 ]);
@@ -51,31 +35,4 @@ class RoleRolePolicyHelper
         }
     }
 
-    /**
-     * 通过角色删除策略绑定
-     * @param $roleId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByRoleId($roleId)
-    {
-        $rolePolicyModels = RolePolicyModel::where('role_id', $roleId)->select();
-        $rolePolicyModels->delete();
-    }
-
-    /**
-     * 通过策略删除角色绑定
-     * @param $policyId
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     */
-    public function deleteByPolicyId($policyId)
-    {
-        $rolePolicyModels = RolePolicyModel::where('policy_id', $policyId)->select();
-        $rolePolicyModels->delete();
-    }
 }

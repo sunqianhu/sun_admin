@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\desktop\route;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\desktop\RouteModel;
 use app\validate\desktop\RouteValidate;
 use app\validate\IdValidate;
@@ -46,13 +47,9 @@ class Edit extends Base
             return $this->getErrorResponse($exception->getError());
         }
 
-        $routeModel = RouteModel::find($post['id']);
-        if(empty($routeModel)){
-            return $this->getErrorResponse('没有找到记录');
-        }
-
         try{
-            $routeModel->save($post);
+            $routeCrudHelper = new CrudHelper(RouteModel::class);
+            $routeCrudHelper->updateById($post['id'], $post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

@@ -4,7 +4,8 @@ namespace app\desktop\controller\system\role;
 
 use app\desktop\controller\Base;
 use app\helper\DataScopeHelper;
-use app\helper\RoleHelper;
+use app\helper\CrudHelper;
+use app\model\RoleModel;
 use app\helper\desktop\MenuHelper;
 use app\helper\PermissionHelper;
 use app\helper\desktop\RouteHelper;
@@ -71,8 +72,8 @@ class Add extends Base
 
         Db::startTrans();
         try {
-            $roleHelper = new RoleHelper();
-            $id = $roleHelper->add(['name' => $post['name']]);
+            $roleCrudHelper = new CrudHelper(RoleModel::class);
+            $id = $roleCrudHelper->insert(['name' => $post['name']]);
 
             $rolePermissionHelper = new RolePermissionHelper();
             $rolePermissionHelper->updateRelateByPermissionIds($id, $post['permission_ids']);

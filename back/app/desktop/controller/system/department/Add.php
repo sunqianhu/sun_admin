@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\department;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\department\PathHelper;
 use app\model\DepartmentModel;
 use app\validate\DepartmentValidate;
@@ -27,9 +28,8 @@ class Add extends Base
 
         Db::startTrans();
         try{
-            $departmentModel = new DepartmentModel();
-            $departmentModel->save($post);
-            $id = $departmentModel->id;
+            $departmentCrudHelper = new CrudHelper(DepartmentModel::class);
+            $id = $departmentCrudHelper->insert($post);
 
             $pathHelper = new PathHelper();
             $pathHelper->updatePath($id);

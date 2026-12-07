@@ -3,9 +3,9 @@
 namespace app\desktop\controller\system\data_scope\policy;
 
 use app\desktop\controller\Base;
-use app\helper\data_scope\PolicyDepartmentHelper;
-use app\helper\data_scope\PolicyHelper;
+use app\helper\CrudHelper;
 use app\helper\user\DataScopeHelper;
+use app\model\data_scope\PolicyDepartmentModel;
 use app\model\data_scope\PolicyModel;
 use app\validate\data_scope\PolicyValidate;
 use app\validate\IdValidate;
@@ -74,17 +74,17 @@ class Edit extends Base
         try{
             $data = $post;
             unset($data['department_ids']);
-            $policyHelper = new PolicyHelper();
-            $policyHelper->edit($id, $data);
+            $policyCrudHelper = new CrudHelper(PolicyModel::class);
+            $policyCrudHelper->updateById($id, $data);
 
-            $policyDepartmentHelper = new PolicyDepartmentHelper();
-            $policyDepartmentHelper->deleteByPolicyId($id);
+            $policyDepartmentCrudHelper = new CrudHelper(PolicyDepartmentModel::class);
+            $policyDepartmentCrudHelper->delete(['policy_id' => $id]);
             foreach($post['department_ids'] as $departmentId){
                 $data = [
                     'policy_id'=>$id,
                     'department_id'=>$departmentId
                 ];
-                $policyDepartmentHelper->add($data);
+                $policyDepartmentCrudHelper->insert($data);
             }
             Db::commit();
         } catch (Exception $exception) {

@@ -3,7 +3,6 @@
     :model-value="true"
     title="删除操作日志"
     width="550"
-    align-center
     :draggable="true"
     class="time-range-delete"
     @close="close"

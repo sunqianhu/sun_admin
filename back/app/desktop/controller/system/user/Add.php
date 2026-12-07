@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\UserRoleModel;
 use app\helper\UserHelper;
 use Sunqianhu\Helper\IdsValidator;
@@ -33,9 +34,9 @@ class Add extends Base
             $id = $userHelper->add($post);
 
             if (!empty($post['role_ids'])) {
+                $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
                 foreach ($post['role_ids'] as $roleId){
-                    $userRoleModel = new UserRoleModel();
-                    $userRoleModel->save([
+                    $userRoleCrudHelper->insert([
                         'user_id' => $id,
                         'role_id' => $roleId
                     ]);

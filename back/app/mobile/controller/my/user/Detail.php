@@ -4,7 +4,8 @@ namespace app\mobile\controller\my\user;
 
 use app\mobile\controller\Base;
 use app\model\UserModel;
-use app\helper\SessionHelper;
+use app\helper\CrudHelper;
+use app\model\SessionModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
@@ -44,8 +45,8 @@ class Detail extends Base
      */
     public function logout()
     {
-        $sessionHelper = new SessionHelper();
-        $sessionHelper->delete($this->request->sessionId);
+        $sessionCrudHelper = new CrudHelper(SessionModel::class);
+        $sessionCrudHelper->deleteById($this->request->sessionId);
 
         return $this->getSuccessResponse("退出登录成功");
     }

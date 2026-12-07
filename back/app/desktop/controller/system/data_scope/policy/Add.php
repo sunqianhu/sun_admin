@@ -3,8 +3,9 @@
 namespace app\desktop\controller\system\data_scope\policy;
 
 use app\desktop\controller\Base;
-use app\helper\data_scope\PolicyDepartmentHelper;
-use app\helper\data_scope\PolicyHelper;
+use app\helper\CrudHelper;
+use app\model\data_scope\PolicyDepartmentModel;
+use app\model\data_scope\PolicyModel;
 use app\validate\data_scope\PolicyValidate;
 use Exception;
 use Sunqianhu\Helper\IdsValidator;
@@ -36,16 +37,16 @@ class Add extends Base
         try{
             $data = $post;
             unset($data['department_ids']);
-            $policyHelper = new PolicyHelper();
-            $id = $policyHelper->add($data);
+            $policyCrudHelper = new CrudHelper(PolicyModel::class);
+            $id = $policyCrudHelper->insert($data);
 
-            $policyDepartmentHelper = new PolicyDepartmentHelper();
+            $policyDepartmentCrudHelper = new CrudHelper(PolicyDepartmentModel::class);
             foreach($post['department_ids'] as $departmentId){
                 $data = [
                     'policy_id'=>$id,
                     'department_id'=>$departmentId
                 ];
-                $policyDepartmentHelper->add($data);
+                $policyDepartmentCrudHelper->insert($data);
             }
             Db::commit();
         }catch (Exception $exception){

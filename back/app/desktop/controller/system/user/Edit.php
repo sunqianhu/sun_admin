@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\DepartmentUserHelper;
 use app\helper\user\DataScopeHelper;
 use app\model\UserModel;
@@ -65,11 +66,10 @@ class Edit extends Base
             $userHelper->edit($post['id'], $post);
             $id = $post['id'];
 
-            $userRoleModels = UserRoleModel::where('user_id', $id)->select();
-            $userRoleModels->delete();
+            $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
+            $userRoleCrudHelper->delete(['user_id' => $id]);
             foreach ($post['role_ids'] as $roleId){
-                $userRoleModel = new UserRoleModel();
-                $userRoleModel->save([
+                $userRoleCrudHelper->insert([
                     'user_id' => $id,
                     'role_id' => $roleId
                 ]);

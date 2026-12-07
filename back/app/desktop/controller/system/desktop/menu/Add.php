@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\desktop\menu;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\desktop\MenuModel;
 use app\validate\desktop\MenuValidate;
 use Exception;
@@ -24,8 +25,8 @@ class Add extends Base
         }
 
         try {
-            $menuModel = new MenuModel();
-            $menuModel->save($post);
+            $menuCrudHelper = new CrudHelper(MenuModel::class);
+            $menuCrudHelper->insert($post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

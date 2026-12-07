@@ -3,9 +3,9 @@
 namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\model\UserModel;
 use app\helper\SessionHelper;
-use app\helper\user\StatusHelper;
 use app\validate\PaginationValidate;
 use app\validate\UserValidate;
 use Exception;
@@ -71,9 +71,9 @@ class Index extends Base
         }
 
         $status = $post['status'] == 1 ? 1 : 0;
-        $statusHelper = new StatusHelper();
         try{
-            $statusHelper->editStatus($post['id'], $status);
+            $userCrudHelper = new CrudHelper(UserModel::class);
+            $userCrudHelper->updateById($post['id'], ['status' => $status]);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

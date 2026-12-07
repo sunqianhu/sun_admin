@@ -4,7 +4,8 @@ namespace app\desktop\controller\layouts\main;
 
 use app\desktop\controller\Base;
 use app\model\UserModel;
-use app\helper\SessionHelper;
+use app\helper\CrudHelper;
+use app\model\SessionModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
@@ -38,8 +39,8 @@ class Avatar extends Base
      */
     public function logout()
     {
-        $sessionHelper = new SessionHelper();
-        $sessionHelper->delete($this->request->sessionId);
+        $sessionCrudHelper = new CrudHelper(SessionModel::class);
+        $sessionCrudHelper->deleteById($this->request->sessionId);
 
         return $this->getSuccessResponse("退出成功");
     }

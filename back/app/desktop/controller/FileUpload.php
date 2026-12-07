@@ -4,7 +4,8 @@ namespace app\desktop\controller;
 
 use Exception;
 use Sunqianhu\Helper\File;
-use app\helper\FileHelper;
+use app\helper\CrudHelper;
+use app\model\FileModel;
 use app\validate\FileUploadValidate;
 use think\exception\ValidateException;
 use think\facade\Filesystem;
@@ -47,6 +48,7 @@ class FileUpload extends Base
 
         $data = [
             'name' => $requestFile->getOriginalName(),
+            'module' => $module,
             'type' => $requestFile->getOriginalMime(),
             'ext' => $requestFile->getOriginalExtension(),
             'size' => $requestFile->getSize(),
@@ -54,11 +56,11 @@ class FileUpload extends Base
             'url' => $url
         ];
         try{
-            $fileHelper = new FileHelper();
-            $fileHelper->add([
+            $fileCrudHelper = new CrudHelper(FileModel::class);
+            $data['id'] = $fileCrudHelper->insert([
                 'user_id' => $this->request->userId,
                 'name' => $data['name'],
-                'module' => $module,
+                'module' => $data['module'],
                 'size' => $data['size'],
                 'ext' => $data['ext'],
                 'type' => $data['type'],

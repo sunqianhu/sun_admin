@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\department;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\department\PathHelper;
 use app\helper\department\TreeDepartmentHelper;
 use app\model\DepartmentModel;
@@ -55,17 +56,13 @@ class Edit extends Base
             return $this->getErrorResponse('上级部门不能是本部门或本部门的子孙部门');
         }
 
-        $departmentModel = DepartmentModel::find($post['id']);
-        if(empty($departmentModel)){
-            return $this->getErrorResponse('没有找到记录');
-        }
-
         Db::startTrans();
         try{
-            $departmentModel->save($post);
+            $departmentCrudHelper = new CrudHelper(DepartmentModel::class);
+            $departmentCrudHelper->updateById($post['id'], $post);
 
             $pathHelper = new PathHelper();
-            $pathHelper->updatePath($departmentModel->id);
+            $pathHelper->updatePath($post['id']);
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();

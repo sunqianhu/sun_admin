@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\desktop\menu;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\desktop\MenuHelper;
 use app\model\desktop\MenuModel;
 use app\validate\desktop\MenuValidate;
@@ -53,13 +54,9 @@ class Edit extends Base
             return $this->getErrorResponse('上级菜单不能是本菜单或本菜单的子孙菜单');
         }
 
-        $menuModel = MenuModel::find($post['id']);
-        if(empty($menuModel)){
-            return $this->getErrorResponse('没有找到记录');
-        }
-
         try{
-            $menuModel->save($post);
+            $menuCrudHelper = new CrudHelper(MenuModel::class);
+            $menuCrudHelper->updateById($post['id'], $post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

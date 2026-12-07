@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\session;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\SessionHelper;
 use app\model\SessionModel;
 use app\validate\PaginationValidate;
@@ -70,8 +71,8 @@ class Index extends Base
             return $this->getErrorResponse($exception->getError());
         }
         try {
-            $sessionHelper = new SessionHelper();
-            $sessionHelper->delete($post['id']);
+            $sessionCrudHelper = new CrudHelper(SessionModel::class);
+            $sessionCrudHelper->deleteById($post['id']);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }
