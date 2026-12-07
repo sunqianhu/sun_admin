@@ -26,12 +26,13 @@ class Add extends Base
         }
 
         try {
-            $dictionaryHelper = new DictionaryHelper();
-            $terminalName = $dictionaryHelper->getValue('terminal', $post['terminal']);
-            $sessionName = $terminalName . '登录';
-
             $data = $post;
-            $data['name'] = $sessionName;
+            $data['name'] = trim($data['name']);
+            if ($data['name'] === '') {
+                $dictionaryHelper = new DictionaryHelper();
+                $terminalName = $dictionaryHelper->getValue('terminal', $post['terminal']);
+                $data['name'] = $terminalName . '登录';
+            }
             $data['add_time'] = time();
             $jwtHelper = new JwtHelper();
             $data['token'] = $jwtHelper->generateToken($post['user_id']);
