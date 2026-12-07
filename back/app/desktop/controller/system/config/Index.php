@@ -4,7 +4,6 @@ namespace app\desktop\controller\system\config;
 
 use app\desktop\controller\Base;
 use app\helper\ConfigHelper;
-use app\model\ConfigModel;
 use app\validate\ConfigValidate;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;

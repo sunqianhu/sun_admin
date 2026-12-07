@@ -8,9 +8,6 @@ use app\helper\DictionaryHelper;
 use app\model\DictionaryModel;
 use app\validate\PaginationValidate;
 use Exception;
-use think\db\exception\DataNotFoundException;
-use think\db\exception\DbException;
-use think\db\exception\ModelNotFoundException;
 use think\exception\ValidateException;
 use think\Response;
 

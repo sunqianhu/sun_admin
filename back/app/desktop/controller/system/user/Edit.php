@@ -8,7 +8,6 @@ use app\helper\DepartmentUserHelper;
 use app\helper\user\DataScopeHelper;
 use app\model\UserModel;
 use app\model\UserRoleModel;
-use app\helper\UserHelper;
 use app\validate\UserValidate;
 use Exception;
 use Sunqianhu\Helper\IdsValidator;

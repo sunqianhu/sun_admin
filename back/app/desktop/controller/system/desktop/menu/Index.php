@@ -8,12 +8,9 @@ use app\helper\desktop\MenuHelper;
 use app\model\desktop\MenuModel;
 use app\model\RoleDesktopMenuModel;
 use Sunqianhu\Helper\Arr;
-use think\db\exception\DataNotFoundException;
-use think\db\exception\DbException;
-use think\db\exception\ModelNotFoundException;
 use think\Response;
 use think\facade\Db;
-use Throwable;
+use Exception;
 
 class Index extends Base
 {
@@ -60,7 +57,7 @@ class Index extends Base
             $roleDesktopMenuCrudHelper->delete(['menu_id' => $id]);
 
             Db::commit();
-        }catch (Throwable $exception){
+        }catch (Exception $exception){
             Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }

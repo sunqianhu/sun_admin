@@ -22,7 +22,7 @@
 <script setup>
 import "github-markdown-css/github-markdown-light.css";
 
-import { ref, onMounted, computed } from "vue";
+import { ref, computed } from "vue";
 import streamFetch from "@/helper/stream_fetch";
 import markdownit from "markdown-it";
 

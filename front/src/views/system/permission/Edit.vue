@@ -50,7 +50,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from "vue";
+import { ref, onMounted } from "vue";
 import axios from "@/helper/axios";
 import TreePermissionSelect from "@/components/TreePermissionSelect.vue";
 

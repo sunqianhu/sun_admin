@@ -24,7 +24,6 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
 import * as icons from "@element-plus/icons-vue";
 import { useRouter } from "vue-router";
 

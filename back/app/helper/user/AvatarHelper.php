@@ -101,19 +101,6 @@ class AvatarHelper
         $fullSmallPath = $file->getFullPath($smallPath);
         $image->generateThumbnail($fullBigPath, $fullSmallPath, 100);
 
-        $this->edit($userId, $smallPath, $bigPath);
-    }
-
-    /**
-     * 修改
-     * @param $userId
-     * @param $smallPath
-     * @param $bigPath
-     * @return void
-     * @throws Exception
-     */
-    public function edit($userId, $smallPath, $bigPath)
-    {
         $userCrudHelper = new CrudHelper(UserModel::class);
         $data = [
             'avatar' => $smallPath,

@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted } from "vue";
 import axios from "@/helper/axios";
 import LightDark from "./LightDark.vue";
 import MessageNavigation from "./MessageNavigation.vue";

@@ -3,7 +3,6 @@
 namespace app\model\desktop;
 
 use app\model\BaseModel;
-use app\helper\desktop\RouteHelper;
 use app\helper\DictionaryHelper;
 use Exception;
 use Sunqianhu\Helper\SingletonFactory;

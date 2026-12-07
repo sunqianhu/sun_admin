@@ -6,10 +6,8 @@ use app\desktop\controller\Base;
 use app\helper\CrudHelper;
 use app\model\UserModel;
 use app\model\UserRoleModel;
-use app\helper\UserHelper;
 use Sunqianhu\Helper\IdsValidator;
 use app\validate\UserValidate;
-use Exception;
 use Exception;
 use think\facade\Db;
 

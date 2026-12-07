@@ -45,7 +45,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, nextTick } from "vue";
+import { ref, onMounted } from "vue";
 import axios from "@/helper/axios";
 import TypeSelect from "@/components/department/TypeSelect.vue";
 

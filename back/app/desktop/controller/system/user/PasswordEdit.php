@@ -4,7 +4,6 @@ namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
 use app\helper\user\PasswordHelper;
-use app\validate\IdValidate;
 use app\validate\user\UserPasswordEditValidate;
 use Exception;
 use think\exception\ValidateException;
