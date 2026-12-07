@@ -8,7 +8,6 @@ use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\facade\Db;
 use think\Model;
-use Throwable;
 
 /**
  * 增删改查助手类
@@ -20,7 +19,7 @@ class CrudHelper
 
     /**
      * 构造方法
-     * @param class-string<Model> $modelClass
+     * @param class-string<Model> $modelClass 模型类
      * @throws Exception
      */
     public function __construct(string $modelClass)
@@ -39,7 +38,7 @@ class CrudHelper
 
     /**
      * 插入
-     * @param array $data
+     * @param array $data 数据
      * @return int 自增ID
      * @throws Exception
      */
@@ -54,11 +53,11 @@ class CrudHelper
         Db::startTrans();
         try{
             if(!$model->save($data)){
-                throw new Exception('添加失败');
+                throw new Exception('插入失败');
             }
             $id = (int) $model->id;
             if($id <= 0){
-                throw new Exception('添加失败，自增ID小于等于0');
+                throw new Exception('插入失败，自增ID小于等于0');
             }
             Db::commit();
         }catch (Exception $exception){
@@ -70,8 +69,8 @@ class CrudHelper
 
     /**
      * 通过ID删除
-     * @param int $id
-     * @return void
+     * @param int $id 主键ID
+     * @return void 无
      * @throws Exception
      */
     public function deleteById(int $id): void
@@ -149,10 +148,10 @@ class CrudHelper
     }
 
     /**
-     * 通过ID更新
-     * @param int $id
-     * @param array $data
-     * @return void
+     * 通过ID更新记录
+     * @param int $id 主键ID
+     * @param array $data 更新的数据
+     * @return void 无返回值
      * @throws Exception
      */
     public function updateById(int $id, array $data): void
@@ -169,12 +168,12 @@ class CrudHelper
 
         unset($data['id']);
         if (!$model->save($data)) {
-            throw new Exception('修改失败');
+            throw new Exception('更新失败');
         }
     }
 
     /**
-     * 按条件更新所有匹配记录
+     * 按条件更新匹配记录
      * @param array $where 非空查询条件
      * @param array $data 更新数据
      * @return int 成功保存的匹配记录数，包含数据未变化的记录
@@ -197,7 +196,7 @@ class CrudHelper
             $count = 0;
             foreach ($models as $model) {
                 if (!$model->save($data)) {
-                    throw new Exception('修改失败');
+                    throw new Exception('更新失败');
                 }
                 $count++;
             }
@@ -210,10 +209,10 @@ class CrudHelper
     }
 
     /**
-     * 按唯一条件新增或修改，并返回ID
+     * 按唯一条件插入或更新记录
      * @param array $where 非空的字段和值，字段应对应主键或唯一索引
-     * @param array $data 修改为的数据
-     * @return int
+     * @param array $data 更新为的数据
+     * @return int 主键ID
      * @throws Exception
      */
     public function upsert(array $where, array $data): int
@@ -239,11 +238,11 @@ class CrudHelper
             return $this->insert($data);
         }
 
-        //修改
+        //更新
         $model = $models[0];
         unset($data['id']);
         if (!$model->save($data)) {
-            throw new Exception('修改失败');
+            throw new Exception('更新失败');
         }
 
         return (int) $model->id;
@@ -251,9 +250,9 @@ class CrudHelper
 
     /**
      * 通过ID查询一条记录
-     * @param int $id
+     * @param int $id 主键ID
      * @param string|array $fields 查询字段
-     * @return array|null
+     * @return array|null 记录
      * @throws Exception
      */
     public function selectById(int $id, string|array $fields = '*'): array|null
@@ -276,7 +275,7 @@ class CrudHelper
      * @param array $ids ID列表
      * @param string|array $fields 查询字段
      * @param string|array $order 排序
-     * @return array
+     * @return array 记录列表
      * @throws Exception
      */
     public function selectByIds(array $ids, string|array $fields = '*', string|array $order = 'id desc'): array
@@ -293,7 +292,7 @@ class CrudHelper
      * @param array $where 查询条件
      * @param string|array $fields 查询字段
      * @param string|array $order 排序
-     * @return array|null
+     * @return array|null 记录列表
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
@@ -318,7 +317,7 @@ class CrudHelper
      * @param string|array $fields 查询字段
      * @param int $limit 记录数，0代表无限制
      * @param string|array $order 排序
-     * @return array
+     * @return array 记录列表
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
@@ -339,7 +338,7 @@ class CrudHelper
     /**
      * 按条件查询数量
      * @param array $where 查询条件
-     * @return int
+     * @return int 记录总数
      */
     public function selectCount(array $where = []): int
     {
