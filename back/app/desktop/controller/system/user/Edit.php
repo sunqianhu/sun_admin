@@ -62,9 +62,10 @@ class Edit extends Base
 
         Db::startTrans();
         try{
-            $userHelper = new UserHelper();
-            $userHelper->edit($post['id'], $post);
             $id = $post['id'];
+
+            $userCrudHelper = new CrudHelper(UserModel::class);
+            $userCrudHelper->updateById($id, $post);
 
             $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
             $userRoleCrudHelper->delete(['user_id' => $id]);

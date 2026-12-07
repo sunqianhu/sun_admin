@@ -4,10 +4,12 @@ namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
 use app\helper\CrudHelper;
+use app\model\UserModel;
 use app\model\UserRoleModel;
 use app\helper\UserHelper;
 use Sunqianhu\Helper\IdsValidator;
 use app\validate\UserValidate;
+use Exception;
 use Exception;
 use think\facade\Db;
 
@@ -27,11 +29,16 @@ class Add extends Base
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }
+        $userModel = UserModel::where('account', $post['account'])->find();
+        if (!empty($userModel)) {
+            return $this->getErrorResponse('此账号已经存在');
+        }
 
         Db::startTrans();
         try{
-            $userHelper = new UserHelper();
-            $id = $userHelper->add($post);
+            $post['password'] = password_hash($post['password'], PASSWORD_DEFAULT);
+            $userCrudHelper = new CrudHelper(UserModel::class);
+            $id = $userCrudHelper->insert($post);
 
             if (!empty($post['role_ids'])) {
                 $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);

@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\dictionary;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\DictionaryHelper;
 use app\model\DictionaryModel;
 use app\validate\PaginationValidate;
@@ -61,8 +62,11 @@ class Index extends Base
         }
 
         try {
+            $dictionaryCrudHelper = new CrudHelper(DictionaryModel::class);
+            $dictionaryCrudHelper->deleteById($id);
+
             $dictionaryHelper = new DictionaryHelper();
-            $dictionaryHelper->delete($id);
+            $dictionaryHelper->clearCache();
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

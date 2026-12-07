@@ -3,7 +3,9 @@
 namespace app\desktop\controller\system\permission;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\PermissionHelper;
+use app\model\PermissionModel;
 use app\validate\PermissionValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -24,8 +26,8 @@ class Add extends Base
         }
 
         try {
-            $permissionHelper = new PermissionHelper();
-            $permissionHelper->add($post);
+            $permissionCrudHelper = new CrudHelper(PermissionModel::class);
+            $permissionCrudHelper->insert($post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

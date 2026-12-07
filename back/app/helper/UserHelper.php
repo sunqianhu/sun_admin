@@ -11,66 +11,6 @@ use think\db\exception\ModelNotFoundException;
 class UserHelper
 {
     /**
-     * 添加
-     * @param $data
-     * @return int
-     * @throws Exception
-     */
-    public function add($data)
-    {
-        //账号
-        $userModel = UserModel::where('account', $data['account'])->find();
-        if (!empty($userModel)) {
-            throw new Exception('此账号已经存在');
-        }
-
-        //手机号码
-        if(isset($data['phone'])){
-            $userModel = UserModel::where('phone', $data['phone'])->find();
-            if (!empty($userModel)) {
-                throw new Exception('手机号码已经存在');
-            }
-        }
-
-        $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
-        $userModel = new UserModel();
-        $userModel->save($data);
-
-        return $userModel->id;
-    }
-
-    /**
-     * 修改
-     * @param $id
-     * @param $data
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     * @throws Exception
-     */
-    public function edit($id, $data)
-    {
-        //账号
-        $userModel = UserModel::find($id);
-        if (empty($userModel)) {
-            throw new Exception('没有找到用户记录');
-        }
-
-        //手机号码
-        if (isset($data['phone'])) {
-            $phoneUserModel = UserModel::where('id', '<>', $id)
-                ->where('phone', $data['phone'])
-                ->find();
-            if (!empty($phoneUserModel)) {
-                throw new Exception('此手机号码已经存在');
-            }
-        }
-
-        $userModel->save($data);
-    }
-
-    /**
      * 得到id
      * @param $name
      * @return string

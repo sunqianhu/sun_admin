@@ -2,7 +2,9 @@
 
 namespace app\middleware;
 
+use app\helper\CrudHelper;
 use app\helper\OperationLogHelper;
+use app\model\OperationLogModel;
 use app\Request;
 use Closure;
 use JsonException;
@@ -51,9 +53,10 @@ class OperationLog
             $data['response_http_code'] = $responseHttpCode;
             $data['response_business_code'] = $this->getBusinessCode($responseHttpCode, $responseData);
             $data['response_content'] = $this->getResponseContent($response);
+            $data['time'] = time();
 
-            $operationLogHelper = new OperationLogHelper();
-            $operationLogHelper->add($data);
+            $operationLogCrudHelper = new CrudHelper(OperationLogModel::class);
+            $operationLogCrudHelper->insert($data);
         } catch (Throwable $exception) {
             $this->log('写入操作日志失败：' . $exception->getMessage());
         }

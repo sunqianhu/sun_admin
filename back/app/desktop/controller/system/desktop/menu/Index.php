@@ -3,14 +3,17 @@
 namespace app\desktop\controller\system\desktop\menu;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\desktop\MenuHelper;
 use app\model\desktop\MenuModel;
-use Exception;
+use app\model\RoleDesktopMenuModel;
 use Sunqianhu\Helper\Arr;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\Response;
+use think\facade\Db;
+use Throwable;
 
 class Index extends Base
 {
@@ -43,11 +46,22 @@ class Index extends Base
         if ($id <= 0 || !is_numeric($id)) {
             return $this->getErrorResponse('id参数错误');
         }
+        $menuHelper = new MenuHelper();
+        if($menuHelper->hasChildrenMenus($id)){
+            return $this->getErrorResponse('存在子菜单，不能删除');
+        }
 
+        Db::startTrans();
         try{
-            $menuHelper = new MenuHelper();
-            $menuHelper->delete($id);
-        }catch (Exception $exception){
+            $menuCrudHelper = new CrudHelper(MenuModel::class);
+            $menuCrudHelper->deleteById($id);
+
+            $roleDesktopMenuCrudHelper = new CrudHelper(RoleDesktopMenuModel::class);
+            $roleDesktopMenuCrudHelper->delete(['menu_id' => $id]);
+
+            Db::commit();
+        }catch (Throwable $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 

@@ -3,7 +3,8 @@
 namespace app\desktop\controller\dictionary;
 
 use app\desktop\controller\Base;
-use app\helper\DictionaryHelper;
+use app\helper\CrudHelper;
+use app\model\DictionaryModel;
 use app\validate\DictionaryValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -26,8 +27,8 @@ class Add extends Base
         }
 
         try{
-            $dictionaryHelper = new DictionaryHelper();
-            $dictionaryHelper->add($post);
+            $dictionaryCrudHelper = new CrudHelper(DictionaryModel::class);
+            $dictionaryCrudHelper->insert($post);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

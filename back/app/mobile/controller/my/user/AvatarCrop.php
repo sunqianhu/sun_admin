@@ -30,11 +30,11 @@ class AvatarCrop extends Base
 
         try {
             $avatarHelper = new AvatarHelper();
-            $avatarHelper->editAvatarByBase64Content($this->request->userId, $post['avatar_base64_image_content']);
+            $avatarHelper->editByBase64Content($this->request->userId, $post['avatar_base64_image_content']);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }
-        $url = $avatarHelper->getAvatarUrlByUserId($this->request->userId);
+        $url = $avatarHelper->getUrlByUserId($this->request->userId);
 
         return $this->getSuccessResponse('修改成功', $url);
     }

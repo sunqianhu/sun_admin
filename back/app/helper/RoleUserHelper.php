@@ -17,5 +17,4 @@ class RoleUserHelper
             ->group('role_id')
             ->column('role_id');
     }
-
 }

@@ -12,33 +12,8 @@ use think\facade\Cache;
 class SessionHelper
 {
     /**
-     * 添加会话
-     * @param array $data 会话数据，包含user_id、terminal、token、expire_time等字段
-     * @return int
-     * @throws Exception
-     */
-    public function add(array $data)
-    {
-        $data['name'] = trim($data['name'] ?? '');
-        if ($data['name'] === '') {
-            $defaultNames = [
-                0 => '桌面端登录',
-                1 => '移动端登录',
-                2 => 'API接口调用'
-            ];
-            $data['name'] = $defaultNames[(int) $data['terminal']] ?? '会话';
-        }
-        $data['add_time'] = $data['add_time'] ?? time();
-
-        $sessionModel = new SessionModel();
-        $sessionModel->save($data);
-
-        return $sessionModel->id;
-    }
-
-    /**
      * 删除过期会话
-     * @return bool
+     * @return bool 删除记录数
      * @throws Exception
      */
     public function deleteExpired()
@@ -50,7 +25,7 @@ class SessionHelper
      * 通过用户ID删除会话
      * @param $userId
      * @param int|null $terminal
-     * @return bool
+     * @return bool 删除记录数
      * @throws Exception
      */
     public function deleteByUserId($userId, $terminal = null)
@@ -100,14 +75,22 @@ class SessionHelper
             throw new Exception('账号未启用');
         }
 
+        $dictionaryHelper = new DictionaryHelper();
+        $terminalName = $dictionaryHelper->getValue('terminal', $terminal);
+        $sessionName = $terminalName . '登录';
+
         $jwtHelper = new JwtHelper();
         $data = [
+            'name' => $sessionName,
             'user_id' => $userModel->id,
             'terminal' => $terminal,
             'token' => $jwtHelper->generateToken($userModel->id),
-            'expire_time' => $expireTime
+            'expire_time' => $expireTime,
+            'add_time'=>time()
         ];
-        $sessionId = $this->add($data);
+
+        $sessionCrudHelper = new CrudHelper(SessionModel::class);
+        $sessionId = $sessionCrudHelper->insert($data);
 
         //登录日志
         $time = time();

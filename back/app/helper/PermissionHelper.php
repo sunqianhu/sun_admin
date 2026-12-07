@@ -3,7 +3,6 @@
 namespace app\helper;
 
 use app\model\PermissionModel;
-use Exception;
 use Sunqianhu\Helper\Arr;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
@@ -11,52 +10,6 @@ use think\db\exception\ModelNotFoundException;
 
 class PermissionHelper
 {
-    /**
-     * 添加权限
-     * @param array $data
-     * @return int
-     * @throws Exception
-     */
-    public function add(array $data)
-    {
-        $data['permission_id'] = (int) ($data['permission_id'] ?? 0);
-        $permissionModel = new PermissionModel();
-        $permissionModel->save($data);
-        return $permissionModel->id;
-    }
-
-    /**
-     * 修改权限
-     * @param array $data
-     * @throws Exception
-     */
-    public function edit(array $data)
-    {
-        $data['permission_id'] = (int) ($data['permission_id'] ?? 0);
-        $permissionModel = PermissionModel::find($data['id']);
-        if (empty($permissionModel)) {
-            throw new Exception('没有找到权限记录');
-        }
-        $permissionModel->save($data);
-    }
-
-    /**
-     * 删除权限及角色关联
-     * @param $id
-     * @throws Exception
-     */
-    public function delete($id)
-    {
-        $permissionModel = PermissionModel::find($id);
-        if (empty($permissionModel)) {
-            throw new Exception('没有找到权限记录');
-        }
-        if($this->hasChildrenPermissions($id)){
-            throw new Exception('存在子权限不能删除');
-        }
-        $permissionModel->delete();
-    }
-
     /**
      * 得到子权限id
      * @param $id

@@ -3,14 +3,12 @@
 namespace app\desktop\controller\dictionary;
 
 use app\desktop\controller\Base;
-use app\helper\DictionaryHelper;
+use app\helper\CrudHelper;
 use app\model\DictionaryModel;
 use app\validate\IdValidate;
 use app\validate\PaginationValidate;
 use Exception;
-use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
-use think\db\exception\ModelNotFoundException;
 use think\exception\ValidateException;
 use think\Response;
 
@@ -61,8 +59,8 @@ class Index extends Base
         }
 
         try{
-            $dictionaryHelper = new DictionaryHelper();
-            $dictionaryHelper->delete($post['id']);
+            $dictionaryCrudHelper = new CrudHelper(DictionaryModel::class);
+            $dictionaryCrudHelper->deleteById($post['id']);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

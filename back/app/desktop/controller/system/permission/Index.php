@@ -3,14 +3,17 @@
 namespace app\desktop\controller\system\permission;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\PermissionHelper;
 use app\model\PermissionModel;
-use Exception;
+use app\model\RolePermissionModel;
 use Sunqianhu\Helper\Arr;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\Response;
+use think\facade\Db;
+use Exception;
 
 class Index extends Base
 {
@@ -40,17 +43,30 @@ class Index extends Base
     /**
      * 删除
      * @return Response
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
      */
     public function delete(){
         $id = $this->request->post('id', 0);
         if ($id <= 0 || !is_numeric($id)) {
             return $this->getErrorResponse('id参数错误');
         }
+        $permissionHelper = new PermissionHelper();
+        if($permissionHelper->hasChildrenPermissions($id)){
+            return $this->getErrorResponse('存在子权限不能删除');
+        }
 
+        Db::startTrans();
         try{
-            $permissionHelper = new PermissionHelper();
-            $permissionHelper->delete($id);
+            $permissionCrudHelper = new CrudHelper(PermissionModel::class);
+            $permissionCrudHelper->deleteById($id);
+
+            $rolePermissionCrudHelper = new CrudHelper(RolePermissionModel::class);
+            $rolePermissionCrudHelper->delete(['permission_id' => $id]);
+            Db::commit();
         }catch (Exception $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 

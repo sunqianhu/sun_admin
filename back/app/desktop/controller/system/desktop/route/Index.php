@@ -5,11 +5,13 @@ namespace app\desktop\controller\system\desktop\route;
 use app\desktop\controller\Base;
 use app\helper\CrudHelper;
 use app\model\desktop\RouteModel;
-use Exception;
+use app\model\RoleDesktopRouteModel;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
 use think\Response;
+use think\facade\Db;
+use Exception;
 
 class Index extends Base
 {
@@ -44,10 +46,17 @@ class Index extends Base
             return $this->getErrorResponse('id参数错误');
         }
 
+        Db::startTrans();
         try{
             $routeCrudHelper = new CrudHelper(RouteModel::class);
             $routeCrudHelper->deleteById($id);
+
+            $roleDesktopRouteCrudHelper = new CrudHelper(RoleDesktopRouteModel::class);
+            $roleDesktopRouteCrudHelper->delete(['route_id' => $id]);
+
+            Db::commit();
         }catch (Exception $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 

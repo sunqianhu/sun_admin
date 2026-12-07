@@ -3,8 +3,11 @@
 namespace app\desktop\controller\system\session;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
+use app\helper\DictionaryHelper;
 use app\helper\JwtHelper;
 use app\helper\SessionHelper;
+use app\model\SessionModel;
 use app\validate\SessionValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -22,12 +25,20 @@ class Add extends Base
         } catch (ValidateException $exception) {
             return $this->getErrorResponse($exception->getError());
         }
+
         try {
+            $dictionaryHelper = new DictionaryHelper();
+            $terminalName = $dictionaryHelper->getValue('terminal', $post['terminal']);
+            $sessionName = $terminalName . '登录';
+
             $data = $post;
+            $data['name'] = $sessionName;
+            $data['add_time'] = time();
             $jwtHelper = new JwtHelper();
             $data['token'] = $jwtHelper->generateToken($post['user_id']);
-            $sessionHelper = new SessionHelper();
-            $sessionHelper->add($data);
+
+            $sessionCrudHelper = new CrudHelper(SessionModel::class);
+            $sessionCrudHelper->insert($data);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

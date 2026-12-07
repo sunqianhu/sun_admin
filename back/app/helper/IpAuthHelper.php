@@ -2,12 +2,7 @@
 
 namespace app\helper;
 
-use app\model\ConfigModel;
 use Exception;
-use think\db\exception\DataNotFoundException;
-use think\db\exception\DbException;
-use think\db\exception\ModelNotFoundException;
-use think\facade\Cache;
 
 class IpAuthHelper
 {

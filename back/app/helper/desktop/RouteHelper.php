@@ -3,9 +3,6 @@
 namespace app\helper\desktop;
 
 use app\model\desktop\RouteModel;
-use app\helper\DictionaryHelper;
-use Sunqianhu\Helper\SingletonFactory;
-use Exception;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;

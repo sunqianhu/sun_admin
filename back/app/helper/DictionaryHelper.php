@@ -17,62 +17,6 @@ class DictionaryHelper
     private int $expire = 60 * 60 * 7;
 
     /**
-     * 添加
-     * @param array $data
-     * @return int
-     * @throws Exception
-     */
-    public function add($data)
-    {
-        $dictionaryModel = new DictionaryModel();
-        $dictionaryModel->save($data);
-        $this->clearCache();
-
-        return $dictionaryModel->id;
-    }
-
-    /**
-     * 修改
-     * @param $id
-     * @param array $data
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     * @throws Exception
-     */
-    public function edit($id, $data)
-    {
-        $dictionaryModel = DictionaryModel::where('id', $id)->find();
-        if (empty($dictionaryModel)) {
-            throw new Exception('没有找到字典记录');
-        }
-
-        $dictionaryModel->save($data);
-        $this->clearCache();
-    }
-
-    /**
-     * 删除
-     * @param $id
-     * @return void
-     * @throws DataNotFoundException
-     * @throws DbException
-     * @throws ModelNotFoundException
-     * @throws Exception
-     */
-    public function delete($id)
-    {
-        $dictionaryModel = DictionaryModel::where('id', $id)->find();
-        if (empty($dictionaryModel)) {
-            throw new Exception('没有找到字典记录');
-        }
-
-        $dictionaryModel->delete();
-        $this->clearCache();
-    }
-
-    /**
      * 获取字典列表
      * @param $type
      * @return array

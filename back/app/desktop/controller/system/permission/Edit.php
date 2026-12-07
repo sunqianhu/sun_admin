@@ -3,6 +3,7 @@
 namespace app\desktop\controller\system\permission;
 
 use app\desktop\controller\Base;
+use app\helper\CrudHelper;
 use app\helper\PermissionHelper;
 use app\model\PermissionModel;
 use app\validate\PermissionValidate;
@@ -55,7 +56,8 @@ class Edit extends Base
         }
 
         try{
-            $permissionHelper->edit($post);
+            $permissionCrudHelper = new CrudHelper(PermissionModel::class);
+            $permissionCrudHelper->updateById($post['id'], $post);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

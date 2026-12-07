@@ -48,7 +48,7 @@ class AvatarEdit extends Base
 
         $avatarHelper = new AvatarHelper();
         try {
-            $avatarHelper->editAvatarByBase64Content($this->request->userId, $post['avatar_base64_image_content']);
+            $avatarHelper->editByBase64Content($this->request->userId, $post['avatar_base64_image_content']);
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
         }

@@ -3,7 +3,7 @@
 namespace app\desktop\controller\dictionary;
 
 use app\desktop\controller\Base;
-use app\helper\DictionaryHelper;
+use app\helper\CrudHelper;
 use app\model\DictionaryModel;
 use app\validate\DictionaryValidate;
 use app\validate\IdValidate;
@@ -58,8 +58,8 @@ class Edit extends Base
         }
 
         try{
-            $dictionaryHelper = new DictionaryHelper();
-            $dictionaryHelper->edit($post['id'], $post);
+            $dictionaryCrudHelper = new CrudHelper(DictionaryModel::class);
+            $dictionaryCrudHelper->updateById($post['id'], $post);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

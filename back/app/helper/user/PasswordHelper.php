@@ -2,6 +2,7 @@
 
 namespace app\helper\user;
 
+use app\helper\CrudHelper;
 use app\model\UserModel;
 use Exception;
 use think\db\exception\DataNotFoundException;
@@ -43,11 +44,9 @@ class PasswordHelper
      */
     public function editPassword($userId, $password)
     {
-        $userModel = UserModel::find($userId);
-        if (empty($userModel)) {
-            throw new Exception('没有找到用户记录');
-        }
-        $userModel->password = password_hash($password, PASSWORD_DEFAULT);
-        $userModel->save();
+        $password = password_hash($password, PASSWORD_DEFAULT);
+
+        $userCrudHelper = new CrudHelper(UserModel::class);
+        $userCrudHelper->updateById($userId, ['password' => $password]);
     }
 }

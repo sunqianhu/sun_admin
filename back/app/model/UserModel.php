@@ -56,7 +56,7 @@ class UserModel extends BaseModel
     public function getAvatarUrlAttr($value, $data)
     {
         $avatarHelper = SingletonFactory::getInstance(AvatarHelper::class);
-        return $avatarHelper->getAvatarUrl($data['avatar']);
+        return $avatarHelper->getUrl($data['avatar']);
     }
 
     /**
@@ -69,7 +69,7 @@ class UserModel extends BaseModel
     public function getBigAvatarUrlAttr($value, $data)
     {
         $avatarHelper = SingletonFactory::getInstance(AvatarHelper::class);
-        return $avatarHelper->getBigAvatarUrl($data['big_avatar']);
+        return $avatarHelper->getBigUrl($data['big_avatar']);
     }
 
     /**

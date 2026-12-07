@@ -2,6 +2,7 @@
 
 namespace app\helper\user;
 
+use app\helper\CrudHelper;
 use app\model\UserModel;
 use app\helper\SiteHelper;
 use Exception;
@@ -12,12 +13,12 @@ use Sunqianhu\Helper\SingletonFactory;
 class AvatarHelper
 {
     /**
-     * 得到头像url
+     * 得到url
      * @param $path
      * @return string
      * @throws Exception
      */
-    public function getAvatarUrl($path)
+    public function getUrl($path)
     {
         if ($path === '') {
             $path = 'image/avatar.png';
@@ -30,28 +31,28 @@ class AvatarHelper
     }
 
     /**
-     * 通过用户id得到头像url
+     * 通过用户id得到url
      * @param $userId
      * @return string
      * @throws Exception
      */
-    public function getAvatarUrlByUserId($userId)
+    public function getUrlByUserId($userId)
     {
         $userModel = UserModel::field('avatar')->find($userId);
         if (empty($userModel)) {
             throw new Exception('没有找到用户记录');
         }
         $path = $userModel->avatar;
-        return $this->getAvatarUrl($path);
+        return $this->getUrl($path);
     }
 
     /**
-     * 得到大头像url
+     * 得到大url
      * @param $path
      * @return string
      * @throws Exception
      */
-    public function getBigAvatarUrl($path)
+    public function getBigUrl($path)
     {
         if ($path === '') {
             $path = 'image/big_avatar.png';
@@ -64,28 +65,28 @@ class AvatarHelper
     }
 
     /**
-     * 通过用户id得到大头像url
+     * 通过用户id得到大url
      * @param $userId
      * @return string
      * @throws Exception
      */
-    public function getBigAvatarUrlByUserId($userId)
+    public function getBigUrlByUserId($userId)
     {
         $userModel = UserModel::field('big_avatar')->find($userId);
         if (empty($userModel)) {
             throw new Exception('没有找到用户记录');
         }
         $path = $userModel->big_avatar;
-        return $this->getBigAvatarUrl($path);
+        return $this->getBigUrl($path);
     }
 
     /**
-     * 通过base64内容修改头像
+     * 通过base64内容修改
      * @param $userId
      * @param $base64ImageContent
      * @throws Exception
      */
-    public function editAvatarByBase64Content($userId, $base64ImageContent)
+    public function editByBase64Content($userId, $base64ImageContent)
     {
         $image = new Image();
         $bigPath = $image->saveBase64ContentToFile('big_avatar', $base64ImageContent);
@@ -100,26 +101,24 @@ class AvatarHelper
         $fullSmallPath = $file->getFullPath($smallPath);
         $image->generateThumbnail($fullBigPath, $fullSmallPath, 100);
 
-        $this->editAvatar($userId, $smallPath, $bigPath);
+        $this->edit($userId, $smallPath, $bigPath);
     }
 
     /**
-     * 修改头像
+     * 修改
      * @param $userId
      * @param $smallPath
      * @param $bigPath
      * @return void
      * @throws Exception
      */
-    public function editAvatar($userId, $smallPath, $bigPath)
+    public function edit($userId, $smallPath, $bigPath)
     {
-        $userModel = UserModel::find($userId);
-        if (empty($userModel)) {
-            throw new Exception('没有找到用户记录');
-        }
-        $userModel->save([
+        $userCrudHelper = new CrudHelper(UserModel::class);
+        $data = [
             'avatar' => $smallPath,
             'big_avatar' => $bigPath
-        ]);
+        ];
+        $userCrudHelper->updateById($userId, $data);
     }
 }
