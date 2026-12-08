@@ -220,8 +220,7 @@ class SessionHelper
      */
     public function getUserId($id)
     {
-        $cacheKey = 'session_user_id'.$id;
-        $cacheTtl = 600;
+        $cacheKey = 'session_user_id_'.$id;
         $userId = Cache::get($cacheKey);
         if ($userId !== null) {
             return $userId;
@@ -233,7 +232,7 @@ class SessionHelper
             throw new Exception('没有找到会话记录');
         }
         $userId = $sessionModel->user_id;
-        Cache::set($cacheKey, $userId, $cacheTtl);
+        Cache::set($cacheKey, $userId, 600);
 
         return $userId;
     }

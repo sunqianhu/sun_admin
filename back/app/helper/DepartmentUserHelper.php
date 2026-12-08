@@ -57,8 +57,7 @@ class DepartmentUserHelper
      */
     public function getDepartmentId($userId)
     {
-        $cacheKey = 'department_user_department_id_get_'.$userId;
-        $cacheTtl = 600;
+        $cacheKey = 'department_user_department_id_'.$userId;
         $departmentId = Cache::get($cacheKey);
         if ($departmentId !== null) {
             return $departmentId;
@@ -69,7 +68,7 @@ class DepartmentUserHelper
             throw new Exception('没有找到用户记录');
         }
         $departmentId = $userModel->department_id;
-        Cache::set($cacheKey, $departmentId, $cacheTtl);
+        Cache::set($cacheKey, $departmentId, 600);
 
         return $departmentId;
     }
@@ -96,6 +95,6 @@ class DepartmentUserHelper
      */
     public function clearCache($userId)
     {
-        Cache::delete('department_user_department_id_get_'.$userId);
+        Cache::delete('department_user_department_id_'.$userId);
     }
 }
