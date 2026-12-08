@@ -4,7 +4,6 @@ namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
 use app\helper\CrudHelper;
-use app\model\SessionModel;
 use app\model\UserModel;
 use app\helper\SessionHelper;
 use app\validate\PaginationValidate;
@@ -76,8 +75,10 @@ class Index extends Base
             $userCrudHelper = new CrudHelper(UserModel::class);
             $userCrudHelper->updateById($post['id'], ['status' => $status]);
 
-            $sessionCrudHelper = new CrudHelper(SessionModel::class);
-            $sessionCrudHelper->delete([['user_id', $post['id']]]);
+            if($status == 0){
+                $sessionHelper = new SessionHelper();
+                $sessionHelper->deleteByUserId($post['id']);
+            }
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

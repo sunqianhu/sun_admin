@@ -6,6 +6,7 @@ use app\desktop\controller\Base;
 use app\helper\CrudHelper;
 use app\helper\department\PathHelper;
 use app\helper\department\TreeDepartmentHelper;
+use app\helper\user\DataScopeHelper;
 use app\model\DepartmentModel;
 use app\validate\DepartmentValidate;
 use app\validate\IdValidate;
@@ -63,6 +64,9 @@ class Edit extends Base
 
             $pathHelper = new PathHelper();
             $pathHelper->updatePath($post['id']);
+
+            $dataScopeHelper = new DataScopeHelper();
+            $dataScopeHelper->clearCache();
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();

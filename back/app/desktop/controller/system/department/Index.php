@@ -4,6 +4,7 @@ namespace app\desktop\controller\system\department;
 
 use app\desktop\controller\Base;
 use app\helper\DepartmentHelper;
+use app\helper\user\DataScopeHelper;
 use app\model\DepartmentModel;
 use Exception;
 use Sunqianhu\Helper\Arr;
@@ -61,6 +62,9 @@ class Index extends Base
 
         try{
             $departmentModel->delete();
+
+            $dataScopeHelper = new DataScopeHelper();
+            $dataScopeHelper->clearCache();
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }
