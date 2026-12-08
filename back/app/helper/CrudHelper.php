@@ -336,6 +336,27 @@ class CrudHelper
     }
 
     /**
+     * 查询列数据
+     * @param array $where 查询条件
+     * @param string|array $fields 查询字段
+     * @param string $key 结果数组的索引字段，空字符串代表使用数字索引
+     * @param bool $useModelAttr 是否使用模型获取器
+     * @param int $limit 记录数，0代表无限制
+     * @param string|array $order 排序
+     * @return array 列数据，无记录时返回空数组
+     */
+    public function selectColumn(array $where = [], string|array $fields = '*', string $key = '', bool $useModelAttr = false, int $limit = 0, string|array $order = 'id desc'): array
+    {
+        $modelClass = $this->modelClass;
+        $query = $modelClass::where($where);
+        if($limit !== 0){
+            $query->limit($limit);
+        }
+        $query->order($order);
+        return $query->column($fields, $key, $useModelAttr);
+    }
+
+    /**
      * 按条件查询数量
      * @param array $where 查询条件
      * @return int 记录总数
