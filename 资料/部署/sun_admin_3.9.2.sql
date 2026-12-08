@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50744
 File Encoding         : 65001
 
-Date: 2026-12-04 14:06:03
+Date: 2026-12-08 09:46:41
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -44,7 +44,7 @@ CREATE TABLE `data_scope` (
   `key` varchar(63) NOT NULL DEFAULT '' COMMENT '权限标识',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COMMENT='数据权限';
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='数据权限';
 
 -- ----------------------------
 -- Records of data_scope
@@ -64,7 +64,7 @@ CREATE TABLE `data_scope_policy` (
   `type` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '策略类型',
   `sort` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '排序',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COMMENT='策略';
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COMMENT='策略';
 
 -- ----------------------------
 -- Records of data_scope_policy
@@ -93,7 +93,7 @@ CREATE TABLE `data_scope_policy_department` (
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '规则ID',
   `department_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '部门ID',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COMMENT='策略的单位';
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COMMENT='策略的单位';
 
 -- ----------------------------
 -- Records of data_scope_policy_department
@@ -114,7 +114,7 @@ CREATE TABLE `department` (
   `sort` int(255) NOT NULL DEFAULT '0' COMMENT '排序',
   `path` varchar(255) NOT NULL DEFAULT '' COMMENT '部门路径',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COMMENT='部门';
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COMMENT='部门';
 
 -- ----------------------------
 -- Records of department
@@ -441,7 +441,7 @@ CREATE TABLE `role` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '角色id',
   `name` varchar(63) NOT NULL DEFAULT '' COMMENT '名称',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8 COMMENT='角色';
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 COMMENT='角色';
 
 -- ----------------------------
 -- Records of role
@@ -613,7 +613,7 @@ CREATE TABLE `role_policy` (
   `role_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '角色ID',
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '策略ID',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb4 COMMENT='角色与策略关系表';
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COMMENT='角色与策略关系表';
 
 -- ----------------------------
 -- Records of role_policy
@@ -683,12 +683,12 @@ CREATE TABLE `user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `account` (`account`),
   KEY `department_id` (`department_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8 COMMENT='管理用户';
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COMMENT='管理用户';
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796363837', '127.0.0.1');
+INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796608146', '127.0.0.1');
 INSERT INTO `user` VALUES ('2', '1', 'user', '$2y$10$UgRQ5ZbLVVqALwcUTvboGeSMn8OCIG7B9DCMBmm.Rlj0rbfrinR1K', '1', '李四', '15111111111', '', '', '1684992552', '1703148627', '0', '');
 
 -- ----------------------------
@@ -701,13 +701,12 @@ CREATE TABLE `user_role` (
   `role_id` int(10) unsigned NOT NULL COMMENT '角色id',
   PRIMARY KEY (`id`),
   KEY `role_id` (`user_id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=102 DEFAULT CHARSET=utf8 COMMENT='用户角色';
+) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8 COMMENT='用户角色';
 
 -- ----------------------------
 -- Records of user_role
 -- ----------------------------
 INSERT INTO `user_role` VALUES ('69', '3', '4');
 INSERT INTO `user_role` VALUES ('70', '3', '3');
-INSERT INTO `user_role` VALUES ('72', '2', '4');
 INSERT INTO `user_role` VALUES ('76', '1', '3');
 INSERT INTO `user_role` VALUES ('77', '1', '5');
