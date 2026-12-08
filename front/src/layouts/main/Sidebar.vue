@@ -163,7 +163,7 @@ onMounted(() => {
           flex-direction: column;
           margin-left: 8px;
           line-height: 1.2;
-          transition: margin-left 0.5s;
+          transition: all 0.5s;
           .name {
             font-size: var(--font-size-xl);
             font-weight: var(--font-weight-bold);
@@ -225,7 +225,6 @@ onMounted(() => {
         }
       }
       .sidebar__workspace {
-        --animate-duration: 0.4s;
         overflow-x: hidden;
         padding: var(--padding);
       }
@@ -234,7 +233,7 @@ onMounted(() => {
       .sidebar__left {
         width: 64px;
         .system-name-row {
-          padding-left: 13px;
+          padding-left: 15px;
           .system-info {
             margin-left: 50px;
           }
