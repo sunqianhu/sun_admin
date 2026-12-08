@@ -1,6 +1,6 @@
 <template>
   <div class="login">
-    <div class="main">
+    <div class="main animate__animated animate__fadeInUp">
       <div class="main__left">
         <div class="system-logo" v-if="systemLogoUrl !== ''">
           <img :src="systemLogoUrl" alt="系统Logo" />
@@ -166,6 +166,7 @@ onMounted(() => {
   background-size: 200% 200%;
   animation: login-background 8s ease-in-out infinite alternate;
   .main {
+    --animate-duration: 0.4s;
     display: flex;
     width: 840px;
     overflow: hidden;
