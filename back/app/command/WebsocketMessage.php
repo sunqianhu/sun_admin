@@ -3,7 +3,9 @@ declare (strict_types=1);
 
 namespace app\command;
 
+use app\helper\CrudHelper;
 use app\helper\SessionHelper;
+use app\model\SessionModel;
 use Exception;
 use think\console\Command;
 use think\console\Input;
@@ -100,17 +102,85 @@ class WebsocketMessage extends Command
      */
     public function handleWorkerStart($worker)
     {
-        try {
-            $this->clearConnection($worker);
-        } catch (Exception $exception) {
-            echo $exception->getMessage() . PHP_EOL;
-        }
+        $this->clearConnection($worker);
+    }
+
+    /**
+     * 清理连接
+     * @param $worker
+     * @return void
+     */
+    public function clearConnection($worker)
+    {
+        //超时清理
+        Timer::add(300, function () use ($worker) {
+            try{
+                $time = time();
+                foreach ($worker->connections as $connection) {
+                    if(empty($connection->activeTime)){
+                        $connection->activeTime = $time;
+                        continue;
+                    }
+                    if ($time - $connection->activeTime > $this->ttl) {
+                        $connection->close();
+                    }
+                }
+            }catch (Exception $exception){
+                echo '超时清理，'.$exception->getMessage() . PHP_EOL;
+            }
+        });
+
+        //会话失效清理
+        Timer::add(300, function () use ($worker) {
+            try {
+                $time = time();
+
+                //会话ID列表
+                $sessionIds = [];
+                foreach ($worker->connections as $connection) {
+                    if (!empty($connection->sessionId)) {
+                        $sessionIds[] = $connection->sessionId;
+                    }
+                }
+                if (empty($sessionIds)) {
+                    return;
+                }
+                $sessionIds = array_unique($sessionIds);
+
+                //未过期会话列表
+                $sessionCrudHelper = new CrudHelper(SessionModel::class);
+                $where = [
+                    [
+                        'id', 'in', $sessionIds,
+                        'expire_time', '>', $time
+                    ]
+                ];
+                $notExpiredSessions = $sessionCrudHelper->selectList($where, 'id');
+
+                foreach ($worker->connections as $connection) {
+                    $clearFlag = true;
+                    foreach($notExpiredSessions as $notExpiredSession){
+                        if($connection->sessionId == $notExpiredSession['id']){
+                            $clearFlag = false;
+                            break;
+                        }
+                    }
+                    if($clearFlag){
+                        $connection->close();
+                    }
+                }
+
+                unset($time, $sessionIds, $sessionCrudHelper, $where, $notExpiredSessions);
+            } catch (Exception $exception) {
+                echo '会话失效清理，' . $exception->getMessage() . PHP_EOL;
+            }
+        });
     }
 
     /**
      * 处理消息
-     * @param TcpConnection $connection
-     * @param  $data
+     * @param TcpConnection $connection 连接
+     * @param string $data 数据
      * @return void
      */
     public function handleMessage(TcpConnection $connection, $data)
@@ -139,27 +209,6 @@ class WebsocketMessage extends Command
         } catch (Exception $exception) {
             echo $exception->getMessage() . PHP_EOL;
         }
-    }
-
-    /**
-     * 清理连接
-     * @param $worker
-     * @return void
-     */
-    public function clearConnection($worker)
-    {
-        Timer::add($this->ttl, function () use ($worker) {
-            $time = time();
-            foreach ($worker->connections as $connection) {
-                if (empty($connection->activeTime)) {
-                    $connection->activeTime = $time;
-                    continue;
-                }
-                if ($time - $connection->activeTime > $this->ttl) {
-                    $connection->close();
-                }
-            }
-        });
     }
 
     /**
