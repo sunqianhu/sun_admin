@@ -10,7 +10,7 @@ Target Server Type    : MYSQL
 Target Server Version : 50744
 File Encoding         : 65001
 
-Date: 2026-12-08 09:46:41
+Date: 2026-12-08 10:55:21
 */
 
 SET FOREIGN_KEY_CHECKS=0;
@@ -92,7 +92,8 @@ CREATE TABLE `data_scope_policy_department` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '规则ID',
   `department_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '部门ID',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `policy_department` (`policy_id`,`department_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COMMENT='策略的单位';
 
 -- ----------------------------
@@ -459,40 +460,41 @@ CREATE TABLE `role_desktop_menu` (
   `role_id` int(10) unsigned NOT NULL COMMENT '角色id',
   `menu_id` int(10) unsigned NOT NULL COMMENT '菜单id',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `role_menu` (`role_id`,`menu_id`),
   KEY `role_id` (`role_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=740 DEFAULT CHARSET=utf8 COMMENT='角色桌面端菜单关系';
 
 -- ----------------------------
 -- Records of role_desktop_menu
 -- ----------------------------
+INSERT INTO `role_desktop_menu` VALUES ('702', '3', '1');
+INSERT INTO `role_desktop_menu` VALUES ('704', '3', '2');
+INSERT INTO `role_desktop_menu` VALUES ('705', '3', '3');
+INSERT INTO `role_desktop_menu` VALUES ('706', '3', '4');
+INSERT INTO `role_desktop_menu` VALUES ('710', '3', '5');
+INSERT INTO `role_desktop_menu` VALUES ('709', '3', '6');
+INSERT INTO `role_desktop_menu` VALUES ('711', '3', '7');
+INSERT INTO `role_desktop_menu` VALUES ('707', '3', '8');
+INSERT INTO `role_desktop_menu` VALUES ('712', '3', '11');
+INSERT INTO `role_desktop_menu` VALUES ('703', '3', '12');
+INSERT INTO `role_desktop_menu` VALUES ('714', '3', '13');
+INSERT INTO `role_desktop_menu` VALUES ('715', '3', '14');
+INSERT INTO `role_desktop_menu` VALUES ('697', '3', '15');
+INSERT INTO `role_desktop_menu` VALUES ('698', '3', '16');
+INSERT INTO `role_desktop_menu` VALUES ('699', '3', '17');
+INSERT INTO `role_desktop_menu` VALUES ('700', '3', '19');
+INSERT INTO `role_desktop_menu` VALUES ('708', '3', '20');
+INSERT INTO `role_desktop_menu` VALUES ('713', '3', '21');
+INSERT INTO `role_desktop_menu` VALUES ('701', '3', '22');
+INSERT INTO `role_desktop_menu` VALUES ('739', '3', '33');
+INSERT INTO `role_desktop_menu` VALUES ('718', '5', '1');
+INSERT INTO `role_desktop_menu` VALUES ('716', '5', '13');
+INSERT INTO `role_desktop_menu` VALUES ('717', '5', '14');
 INSERT INTO `role_desktop_menu` VALUES ('667', '6', '15');
 INSERT INTO `role_desktop_menu` VALUES ('668', '6', '16');
 INSERT INTO `role_desktop_menu` VALUES ('669', '6', '17');
 INSERT INTO `role_desktop_menu` VALUES ('670', '6', '19');
 INSERT INTO `role_desktop_menu` VALUES ('671', '6', '22');
-INSERT INTO `role_desktop_menu` VALUES ('697', '3', '15');
-INSERT INTO `role_desktop_menu` VALUES ('698', '3', '16');
-INSERT INTO `role_desktop_menu` VALUES ('699', '3', '17');
-INSERT INTO `role_desktop_menu` VALUES ('700', '3', '19');
-INSERT INTO `role_desktop_menu` VALUES ('701', '3', '22');
-INSERT INTO `role_desktop_menu` VALUES ('702', '3', '1');
-INSERT INTO `role_desktop_menu` VALUES ('703', '3', '12');
-INSERT INTO `role_desktop_menu` VALUES ('704', '3', '2');
-INSERT INTO `role_desktop_menu` VALUES ('705', '3', '3');
-INSERT INTO `role_desktop_menu` VALUES ('706', '3', '4');
-INSERT INTO `role_desktop_menu` VALUES ('707', '3', '8');
-INSERT INTO `role_desktop_menu` VALUES ('708', '3', '20');
-INSERT INTO `role_desktop_menu` VALUES ('709', '3', '6');
-INSERT INTO `role_desktop_menu` VALUES ('710', '3', '5');
-INSERT INTO `role_desktop_menu` VALUES ('711', '3', '7');
-INSERT INTO `role_desktop_menu` VALUES ('712', '3', '11');
-INSERT INTO `role_desktop_menu` VALUES ('713', '3', '21');
-INSERT INTO `role_desktop_menu` VALUES ('714', '3', '13');
-INSERT INTO `role_desktop_menu` VALUES ('715', '3', '14');
-INSERT INTO `role_desktop_menu` VALUES ('716', '5', '13');
-INSERT INTO `role_desktop_menu` VALUES ('717', '5', '14');
-INSERT INTO `role_desktop_menu` VALUES ('718', '5', '1');
-INSERT INTO `role_desktop_menu` VALUES ('739', '3', '33');
 
 -- ----------------------------
 -- Table structure for role_desktop_route
@@ -503,34 +505,35 @@ CREATE TABLE `role_desktop_route` (
   `role_id` int(10) unsigned NOT NULL COMMENT '角色id',
   `route_id` int(10) unsigned NOT NULL COMMENT '路由id',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `role_route` (`role_id`,`route_id`),
   KEY `role_id` (`role_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=468 DEFAULT CHARSET=utf8 COMMENT='角色桌面端路由关系';
 
 -- ----------------------------
 -- Records of role_desktop_route
 -- ----------------------------
+INSERT INTO `role_desktop_route` VALUES ('450', '3', '1');
+INSERT INTO `role_desktop_route` VALUES ('449', '3', '2');
+INSERT INTO `role_desktop_route` VALUES ('448', '3', '3');
+INSERT INTO `role_desktop_route` VALUES ('447', '3', '4');
+INSERT INTO `role_desktop_route` VALUES ('446', '3', '5');
+INSERT INTO `role_desktop_route` VALUES ('445', '3', '6');
+INSERT INTO `role_desktop_route` VALUES ('444', '3', '7');
+INSERT INTO `role_desktop_route` VALUES ('443', '3', '8');
+INSERT INTO `role_desktop_route` VALUES ('442', '3', '9');
+INSERT INTO `role_desktop_route` VALUES ('441', '3', '10');
+INSERT INTO `role_desktop_route` VALUES ('440', '3', '11');
+INSERT INTO `role_desktop_route` VALUES ('439', '3', '12');
+INSERT INTO `role_desktop_route` VALUES ('438', '3', '13');
+INSERT INTO `role_desktop_route` VALUES ('437', '3', '16');
+INSERT INTO `role_desktop_route` VALUES ('436', '3', '17');
+INSERT INTO `role_desktop_route` VALUES ('435', '3', '18');
+INSERT INTO `role_desktop_route` VALUES ('467', '3', '26');
+INSERT INTO `role_desktop_route` VALUES ('452', '5', '9');
+INSERT INTO `role_desktop_route` VALUES ('451', '5', '10');
 INSERT INTO `role_desktop_route` VALUES ('412', '6', '12');
 INSERT INTO `role_desktop_route` VALUES ('413', '6', '13');
 INSERT INTO `role_desktop_route` VALUES ('414', '6', '18');
-INSERT INTO `role_desktop_route` VALUES ('435', '3', '18');
-INSERT INTO `role_desktop_route` VALUES ('436', '3', '17');
-INSERT INTO `role_desktop_route` VALUES ('437', '3', '16');
-INSERT INTO `role_desktop_route` VALUES ('438', '3', '13');
-INSERT INTO `role_desktop_route` VALUES ('439', '3', '12');
-INSERT INTO `role_desktop_route` VALUES ('440', '3', '11');
-INSERT INTO `role_desktop_route` VALUES ('441', '3', '10');
-INSERT INTO `role_desktop_route` VALUES ('442', '3', '9');
-INSERT INTO `role_desktop_route` VALUES ('443', '3', '8');
-INSERT INTO `role_desktop_route` VALUES ('444', '3', '7');
-INSERT INTO `role_desktop_route` VALUES ('445', '3', '6');
-INSERT INTO `role_desktop_route` VALUES ('446', '3', '5');
-INSERT INTO `role_desktop_route` VALUES ('447', '3', '4');
-INSERT INTO `role_desktop_route` VALUES ('448', '3', '3');
-INSERT INTO `role_desktop_route` VALUES ('449', '3', '2');
-INSERT INTO `role_desktop_route` VALUES ('450', '3', '1');
-INSERT INTO `role_desktop_route` VALUES ('451', '5', '10');
-INSERT INTO `role_desktop_route` VALUES ('452', '5', '9');
-INSERT INTO `role_desktop_route` VALUES ('467', '3', '26');
 
 -- ----------------------------
 -- Table structure for role_permission
@@ -612,7 +615,9 @@ CREATE TABLE `role_policy` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `role_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '角色ID',
   `policy_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '策略ID',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `role_policy` (`role_id`,`policy_id`),
+  KEY `role_id` (`role_id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COMMENT='角色与策略关系表';
 
 -- ----------------------------
@@ -688,7 +693,7 @@ CREATE TABLE `user` (
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796608146', '127.0.0.1');
+INSERT INTO `user` VALUES ('1', '1', 'admin', '$2y$10$Eu3xsqx0L6N1sa265OIxi.EZ3Lfj3bRrm4CoZrd964BOZuGLzbaw2', '1', '张三', '15122222222', 'avatar/2026/11/27/c457a78ee2d4916eaff61b1fc87473a8.png', 'big_avatar/2026/11/27/8b589eca4a29c5e294f277f1f4f8574d.png', '1684989244', '1716183018', '1796694571', '127.0.0.1');
 INSERT INTO `user` VALUES ('2', '1', 'user', '$2y$10$UgRQ5ZbLVVqALwcUTvboGeSMn8OCIG7B9DCMBmm.Rlj0rbfrinR1K', '1', '李四', '15111111111', '', '', '1684992552', '1703148627', '0', '');
 
 -- ----------------------------
@@ -700,13 +705,14 @@ CREATE TABLE `user_role` (
   `user_id` int(10) unsigned NOT NULL COMMENT '用户id',
   `role_id` int(10) unsigned NOT NULL COMMENT '角色id',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `user_role` (`user_id`,`role_id`),
   KEY `role_id` (`user_id`) USING BTREE
 ) ENGINE=InnoDB AUTO_INCREMENT=78 DEFAULT CHARSET=utf8 COMMENT='用户角色';
 
 -- ----------------------------
 -- Records of user_role
 -- ----------------------------
-INSERT INTO `user_role` VALUES ('69', '3', '4');
-INSERT INTO `user_role` VALUES ('70', '3', '3');
 INSERT INTO `user_role` VALUES ('76', '1', '3');
 INSERT INTO `user_role` VALUES ('77', '1', '5');
+INSERT INTO `user_role` VALUES ('70', '3', '3');
+INSERT INTO `user_role` VALUES ('69', '3', '4');
