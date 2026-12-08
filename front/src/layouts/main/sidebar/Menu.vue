@@ -1,5 +1,7 @@
 <template>
   <el-menu
+    v-loading="initLoading"
+    element-loading-background="transparent"
     mode="vertical"
     :default-active="defaultActive"
     :collapse="sidebarStore.fold"
@@ -24,47 +26,56 @@ const sidebarStore = useSidebarStore();
 const route = useRoute();
 const defaultActive = computed(() => route.path); //默认活跃项
 const treeMenu = ref([]);
+const initLoading = ref(true);
 const themeStore = useThemeStore();
 const isDark = useDark();
 
 const menuBgColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuBgColor
-    : themeStore.sidebar_light_menuBgColor
+    : themeStore.sidebar_light_menuBgColor,
 );
 const menuTextColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuTextColor
-    : themeStore.sidebar_light_menuTextColor
+    : themeStore.sidebar_light_menuTextColor,
 );
 const menuActiveBgColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuActiveBgColor
-    : themeStore.sidebar_light_menuActiveBgColor
+    : themeStore.sidebar_light_menuActiveBgColor,
 );
 const menuActiveTextColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuActiveTextColor
-    : themeStore.sidebar_light_menuActiveTextColor
+    : themeStore.sidebar_light_menuActiveTextColor,
 );
 const menuHoverBgColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuHoverBgColor
-    : themeStore.sidebar_light_menuHoverBgColor
+    : themeStore.sidebar_light_menuHoverBgColor,
 );
 const menuHoverTextColor = computed(() =>
   isDark.value
     ? themeStore.sidebar_dark_menuHoverTextColor
-    : themeStore.sidebar_light_menuHoverTextColor
+    : themeStore.sidebar_light_menuHoverTextColor,
 );
 
 /**
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
-    "desktop/layouts.main.sidebar.Menu/getTreeMenu"
-  );
+  initLoading.value = true;
+  let response;
+  try {
+    response = await axios.get("desktop/layouts.main.sidebar.Menu/getTreeMenu");
+  } finally {
+    initLoading.value = false;
+  }
+  if (response.code != 0) {
+    ElMessage({ message: response.message, type: "error" });
+    return;
+  }
   treeMenu.value = response.data;
 };
 
@@ -81,6 +92,7 @@ onMounted(() => {
   --el-menu-hover-bg-color: v-bind(menuHoverBgColor);
   --el-menu-hover-text-color: v-bind(menuHoverTextColor);
   border-right: none;
+  min-height: 200px;
 
   :deep(.el-menu-item.is-active) {
     background-color: v-bind(menuActiveBgColor);
