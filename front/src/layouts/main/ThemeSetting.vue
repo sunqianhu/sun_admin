@@ -1,6 +1,6 @@
 <template>
   <div class="theme-setting">
-    <el-tooltip effect="dark" content="设置系统主题" placement="bottom">
+    <el-tooltip effect="dark" content="设置主题" placement="bottom">
       <el-icon class="icon" @click="openForm"><Setting /></el-icon>
     </el-tooltip>
   </div>

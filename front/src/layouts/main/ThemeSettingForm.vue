@@ -3,7 +3,7 @@
     v-model="themeSettingFormStore.openFlag"
     title="主题设置"
     direction="rtl"
-    size="310px"
+    size="350px"
     class="theme-setting-form"
     @close="close"
   >
@@ -52,6 +52,26 @@
         />
       </el-form-item>
 
+      <el-form-item label="页面切换动画" prop="mainLayout_pageEnterAnimation">
+        <el-select
+          v-model="theme.mainLayout_pageEnterAnimation"
+          :empty-values="[null, undefined]"
+          filterable
+          @change="
+            (value) => {
+              setAttribute('mainLayout_pageEnterAnimation', value);
+            }
+          "
+        >
+          <el-option
+            v-for="pageEnterAnimation in pageEnterAnimations"
+            :key="pageEnterAnimation.value"
+            :label="pageEnterAnimation.label"
+            :value="pageEnterAnimation.value"
+          />
+        </el-select>
+      </el-form-item>
+
       <el-divider content-position="center">侧边栏布局</el-divider>
       <el-form-item label="宽度" prop="sidebar_leftWidth">
         <el-input-number
@@ -87,10 +107,7 @@
           />
         </el-form-item>
 
-        <el-form-item
-          label="菜单背景颜色"
-          prop="sidebar_light_menuBgColor"
-        >
+        <el-form-item label="菜单背景颜色" prop="sidebar_light_menuBgColor">
           <el-color-picker
             v-model="theme.sidebar_light_menuBgColor"
             @change="
@@ -100,10 +117,7 @@
             "
           />
         </el-form-item>
-        <el-form-item
-          label="菜单文字颜色"
-          prop="sidebar_light_menuTextColor"
-        >
+        <el-form-item label="菜单文字颜色" prop="sidebar_light_menuTextColor">
           <el-color-picker
             v-model="theme.sidebar_light_menuTextColor"
             @change="
@@ -188,10 +202,7 @@
           />
         </el-form-item>
 
-        <el-form-item
-          label="菜单背景颜色"
-          prop="sidebar_dark_menuBgColor"
-        >
+        <el-form-item label="菜单背景颜色" prop="sidebar_dark_menuBgColor">
           <el-color-picker
             v-model="theme.sidebar_dark_menuBgColor"
             @change="
@@ -201,10 +212,7 @@
             "
           />
         </el-form-item>
-        <el-form-item
-          label="菜单文字颜色"
-          prop="sidebar_dark_menuTextColor"
-        >
+        <el-form-item label="菜单文字颜色" prop="sidebar_dark_menuTextColor">
           <el-color-picker
             v-model="theme.sidebar_dark_menuTextColor"
             @change="
@@ -304,10 +312,7 @@
             v-model="theme.topNavigation_light_menuActiveBgColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_light_menuActiveBgColor',
-                  value
-                );
+                setAttribute('topNavigation_light_menuActiveBgColor', value);
               }
             "
           />
@@ -320,10 +325,7 @@
             v-model="theme.topNavigation_light_menuActiveTextColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_light_menuActiveTextColor',
-                  value
-                );
+                setAttribute('topNavigation_light_menuActiveTextColor', value);
               }
             "
           />
@@ -336,10 +338,7 @@
             v-model="theme.topNavigation_light_menuHoverBgColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_light_menuHoverBgColor',
-                  value
-                );
+                setAttribute('topNavigation_light_menuHoverBgColor', value);
               }
             "
           />
@@ -352,10 +351,7 @@
             v-model="theme.topNavigation_light_menuHoverTextColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_light_menuHoverTextColor',
-                  value
-                );
+                setAttribute('topNavigation_light_menuHoverTextColor', value);
               }
             "
           />
@@ -396,10 +392,7 @@
             v-model="theme.topNavigation_dark_menuActiveBgColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_dark_menuActiveBgColor',
-                  value
-                );
+                setAttribute('topNavigation_dark_menuActiveBgColor', value);
               }
             "
           />
@@ -412,10 +405,7 @@
             v-model="theme.topNavigation_dark_menuActiveTextColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_dark_menuActiveTextColor',
-                  value
-                );
+                setAttribute('topNavigation_dark_menuActiveTextColor', value);
               }
             "
           />
@@ -428,10 +418,7 @@
             v-model="theme.topNavigation_dark_menuHoverBgColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_dark_menuHoverBgColor',
-                  value
-                );
+                setAttribute('topNavigation_dark_menuHoverBgColor', value);
               }
             "
           />
@@ -444,10 +431,7 @@
             v-model="theme.topNavigation_dark_menuHoverTextColor"
             @change="
               (value) => {
-                setAttribute(
-                  'topNavigation_dark_menuHoverTextColor',
-                  value
-                );
+                setAttribute('topNavigation_dark_menuHoverTextColor', value);
               }
             "
           />
@@ -455,7 +439,7 @@
       </template>
 
       <el-form-item>
-        <el-button style="width: 100%" @click="resetToDefault">
+        <el-button type="primary" style="width: 100%" @click="resetToDefault">
           恢复默认
         </el-button>
       </el-form-item>
@@ -475,6 +459,33 @@ const themeSettingFormStore = useThemeSettingFormStore();
 
 const theme = ref({ ...themeStore });
 theme.value.isDark = isDark.value;
+
+const pageEnterAnimations = [
+  { label: "无动画", value: "" },
+  { label: "淡入（fadeIn）", value: "fadeIn" },
+  { label: "从左淡入（fadeInLeft）", value: "fadeInLeft" },
+  { label: "从右淡入（fadeInRight）", value: "fadeInRight" },
+  { label: "从下淡入（fadeInUp）", value: "fadeInUp" },
+  { label: "从上淡入（fadeInDown）", value: "fadeInDown" },
+  { label: "从左滑入（slideInLeft）", value: "slideInLeft" },
+  { label: "从右滑入（slideInRight）", value: "slideInRight" },
+  { label: "从下滑入（slideInUp）", value: "slideInUp" },
+  { label: "从上滑入（slideInDown）", value: "slideInDown" },
+  { label: "缩放进入（zoomIn）", value: "zoomIn" },
+  { label: "从左缩放进入（zoomInLeft）", value: "zoomInLeft" },
+  { label: "从右缩放进入（zoomInRight）", value: "zoomInRight" },
+  { label: "从下缩放进入（zoomInUp）", value: "zoomInUp" },
+  { label: "从上缩放进入（zoomInDown）", value: "zoomInDown" },
+  { label: "弹入（bounceIn）", value: "bounceIn" },
+  { label: "从左弹入（bounceInLeft）", value: "bounceInLeft" },
+  { label: "从右弹入（bounceInRight）", value: "bounceInRight" },
+  { label: "从下弹入（bounceInUp）", value: "bounceInUp" },
+  { label: "从上弹入（bounceInDown）", value: "bounceInDown" },
+  { label: "上下翻转进入（flipInX）", value: "flipInX" },
+  { label: "左右翻转进入（flipInY）", value: "flipInY" },
+  { label: "旋转进入（rotateIn）", value: "rotateIn" },
+  { label: "快速从右进入（lightSpeedInRight）", value: "lightSpeedInRight" },
+];
 
 /**
  * 关闭

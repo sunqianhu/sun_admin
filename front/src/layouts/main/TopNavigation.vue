@@ -35,10 +35,16 @@
     ></quick-navigation>
     <el-main class="top-navigation__workspace">
       <router-view v-slot="{ Component, route }">
-        <keep-alive v-if="route.meta?.keep_alive">
-          <component :is="Component" />
-        </keep-alive>
-        <component :is="Component" v-else />
+        <transition
+          :css="!!themeStore.mainLayout_pageEnterAnimation"
+          :enter-active-class="`animate__animated animate__${themeStore.mainLayout_pageEnterAnimation}`"
+          appear
+        >
+          <keep-alive v-if="route.meta?.keep_alive">
+            <component :is="Component" :key="route.path" />
+          </keep-alive>
+          <component :is="Component" :key="route.path" v-else />
+        </transition>
       </router-view>
       <el-backtop :right="15" :bottom="15"> UP </el-backtop>
     </el-main>
@@ -139,6 +145,8 @@ onMounted(() => {
     }
   }
   .top-navigation__workspace {
+    --animate-duration: 0.4s;
+    overflow-x: hidden;
     padding: var(--padding);
   }
 }

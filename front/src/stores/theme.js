@@ -5,6 +5,7 @@ const defaultTheme = {
   //主布局
   mainLayout_layoutType: "sidebar",
   mainLayout_quickNavigation: true,
+  mainLayout_pageEnterAnimation: "",
 
   //侧边栏布局
   sidebar_leftWidth: 220,
