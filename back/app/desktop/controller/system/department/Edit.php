@@ -64,14 +64,14 @@ class Edit extends Base
 
             $pathHelper = new PathHelper();
             $pathHelper->updatePath($post['id']);
-
-            $dataScopeHelper = new DataScopeHelper();
-            $dataScopeHelper->clearCache();
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
+
+        $dataScopeHelper = new DataScopeHelper();
+        $dataScopeHelper->clearCache();
 
         return $this->getSuccessResponse('修改成功');
     }

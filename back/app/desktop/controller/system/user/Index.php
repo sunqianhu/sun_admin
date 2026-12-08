@@ -10,6 +10,7 @@ use app\validate\PaginationValidate;
 use app\validate\UserValidate;
 use Exception;
 use think\exception\ValidateException;
+use think\facade\Db;
 
 class Index extends Base
 {
@@ -71,6 +72,7 @@ class Index extends Base
         }
 
         $status = $post['status'] == 1 ? 1 : 0;
+        Db::startTrans();
         try{
             $userCrudHelper = new CrudHelper(UserModel::class);
             $userCrudHelper->updateById($post['id'], ['status' => $status]);
@@ -79,7 +81,9 @@ class Index extends Base
                 $sessionHelper = new SessionHelper();
                 $sessionHelper->deleteByUserId($post['id']);
             }
+            Db::commit();
         }catch (Exception $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 
