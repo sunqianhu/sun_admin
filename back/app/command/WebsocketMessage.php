@@ -150,10 +150,8 @@ class WebsocketMessage extends Command
                 //未过期会话列表
                 $sessionCrudHelper = new CrudHelper(SessionModel::class);
                 $where = [
-                    [
-                        'id', 'in', $sessionIds,
-                        'expire_time', '>', $time
-                    ]
+                    ['id', 'in', $sessionIds],
+                    ['expire_time', '>', $time]
                 ];
                 $notExpiredSessions = $sessionCrudHelper->selectList($where, 'id');
 
