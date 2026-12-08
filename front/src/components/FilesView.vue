@@ -1,13 +1,13 @@
 <template>
-  <div class="file-view">
-    <div class="file-view__label">附件：</div>
-    <div class="file-view__content">
+  <div class="files-view">
+    <div class="files-view__label">附件：</div>
+    <div class="files-view__content">
       <div
         v-for="file in files"
-        class="file-view__file"
+        class="files-view__file"
         v-if="files.length > 0"
       >
-        <el-icon class="file-view__icon"><Paperclip /></el-icon>
+        <el-icon class="files-view__icon"><Paperclip /></el-icon>
         <a :href="getUrl(file)" target="_blank">
           {{ file.name }}
         </a>
@@ -39,14 +39,14 @@ const getUrl = (file) => {
 </script>
 
 <style lang="scss" scoped>
-.file-view {
+.files-view {
   display: flex;
-  .file-view__label {
+  .files-view__label {
   }
-  .file-view__content {
+  .files-view__content {
     flex: 1;
-    .file-view__file {
-      .file-view__icon {
+    .files-view__file {
+      .files-view__icon {
         margin-right: 4px;
       }
     }
