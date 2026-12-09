@@ -28,6 +28,7 @@ class DesktopRouteHelper
         $routeModels = RouteModel::alias('r')
             ->join('role_desktop_route rdr', 'r.id = rdr.route_id')
             ->field('r.*')
+            ->distinct(true)
             ->where('rdr.role_id', 'in', $roleIds)
             ->order('r.sort', 'asc')
             ->select();
