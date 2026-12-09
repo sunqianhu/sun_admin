@@ -12,6 +12,30 @@ use think\facade\Cache;
 class SessionHelper
 {
     /**
+     * 终端过期时间
+     * @var array
+     */
+    private array $terminalExpireTime = [
+        0 => 60 * 60 * 8, //桌面端
+        1 => 60 * 60 * 24 * 7, //移动端
+        2 => 60 * 60 * 24 * 365 * 5 //API端
+    ];
+
+    /**
+     * 通过终端得到过期时间
+     * @param int $terminal 终端
+     * @return int 过期时间戳
+     * @throws Exception
+     */
+    public function getExpireTimeByTerminal(int $terminal): int
+    {
+        if (!isset($this->terminalExpireTime[$terminal])) {
+            throw new Exception('此终端未配置过期时间');
+        }
+        return time() + $this->terminalExpireTime[$terminal];
+    }
+
+    /**
      * 删除过期会话
      * @return bool 删除记录数
      * @throws Exception
@@ -43,12 +67,13 @@ class SessionHelper
      * @param $account
      * @param $password
      * @param string $ip
-     * @param int $expireTime 过期时间戳
      * @return int
      * @throws Exception
      */
-    public function login($terminal, $account, $password, $ip, $expireTime)
+    public function login($terminal, $account, $password, $ip)
     {
+        $expireTime = $this->getExpireTimeByTerminal($terminal);
+
         //登录次数
         $loginCountCheckerHelper = new LoginCountCheckerHelper($account);
         if (!$loginCountCheckerHelper->check()) {
@@ -88,7 +113,6 @@ class SessionHelper
             'expire_time' => $expireTime,
             'add_time'=>time()
         ];
-
         $sessionCrudHelper = new CrudHelper(SessionModel::class);
         $sessionId = $sessionCrudHelper->insert($data);
 
@@ -155,18 +179,21 @@ class SessionHelper
     /**
      * 续期
      * @param $id
-     * @param int $expireTime 新的过期时间戳
-     * @param bool $limitInterval 是否限制更新间隔，小于3分钟不更新
+     * @param int|null $expireTime 新的过期时间戳，为null时根据会话终端使用默认有效期
+     * @param bool $limitInterval 是否限制更新间隔，小于5分钟不更新
      * @return void
      * @throws Exception
      */
-    public function renewExpireTime($id, int $expireTime, bool $limitInterval = false)
+    public function renewExpireTime($id, int|null $expireTime = null, bool $limitInterval = false)
     {
         $sessionModel = SessionModel::find($id);
         if (empty($sessionModel)) {
             throw new Exception('没有找到会话记录');
         }
-        if($limitInterval && $expireTime - $sessionModel->expire_time < 60 * 3){
+        if($expireTime === null){
+            $expireTime = $this->getExpireTimeByTerminal($sessionModel->terminal);
+        }
+        if($limitInterval && $expireTime - $sessionModel->expire_time < 60 * 5){
             return;
         }
         $sessionModel->expire_time = $expireTime;

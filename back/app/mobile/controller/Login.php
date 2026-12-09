@@ -33,8 +33,7 @@ class Login extends Base
                 1,
                 $post['account'],
                 $post['password'],
-                $this->request->ip(),
-                time() + 60 * 60 * 24 * 7
+                $this->request->ip()
             );
             $token = $sessionHelper->getToken($sessionId);
         } catch (Exception $exception) {

@@ -51,8 +51,7 @@ class Login extends Base
                 0,
                 $post['account'],
                 $post['password'],
-                $this->request->ip(),
-                time() + 30 * 60
+                $this->request->ip()
             );
         } catch (Exception $exception) {
             return $this->getErrorResponse($exception->getMessage());
