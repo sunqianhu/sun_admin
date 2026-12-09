@@ -4,8 +4,8 @@ namespace app\desktop\controller\system\user;
 
 use app\desktop\controller\Base;
 use app\helper\CrudHelper;
+use app\helper\RoleUserHelper;
 use app\model\UserModel;
-use app\model\UserRoleModel;
 use Sunqianhu\Helper\IdsValidator;
 use app\validate\UserValidate;
 use Exception;
@@ -38,15 +38,8 @@ class Add extends Base
             $userCrudHelper = new CrudHelper(UserModel::class);
             $id = $userCrudHelper->insert($post);
 
-            if (!empty($post['role_ids'])) {
-                $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
-                foreach ($post['role_ids'] as $roleId){
-                    $userRoleCrudHelper->insert([
-                        'user_id' => $id,
-                        'role_id' => $roleId
-                    ]);
-                }
-            }
+            $roleUserHelper = new RoleUserHelper();
+            $roleUserHelper->updateRelateByRoleIds($id, $post['role_ids']);
 
             Db::commit();
         }catch (Exception $exception){

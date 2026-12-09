@@ -70,17 +70,11 @@ class TreeDepartmentHelper
     /**
      * 得到祖先部门ID列表
      * @param $departmentId
-     * @return array
+     * @return int[]
      */
-    public function getAncestorDepartmentIds($departmentId){
-        $pathHelper = new PathHelper();
-        $path = $pathHelper->getPath($departmentId);
-
-        $departmentIds = explode('/', $path);
-        $departmentIds = array_unique($departmentIds);
-        if(empty($departmentIds)){
-            return [];
-        }
+    public function getAncestorDepartmentIds($departmentId): array
+    {
+        $departmentIds = $this->getAncestorDepartmentIdsWithCurrentId($departmentId);
         array_pop($departmentIds);
         return $departmentIds;
     }
@@ -88,15 +82,15 @@ class TreeDepartmentHelper
     /**
      * 获取所有父部门ID列表包括当前部门ID列表
      * @param $departmentId
-     * @return array
+     * @return int[]
      */
-    public function getAncestorDepartmentIdsWithCurrentId($departmentId)
+    public function getAncestorDepartmentIdsWithCurrentId($departmentId): array
     {
         $pathHelper = new PathHelper();
         $path = $pathHelper->getPath($departmentId);
 
-        $departmentIds = explode('/', $path);
-        $departmentIds = array_unique($departmentIds);
-        return $departmentIds;
+        $departmentIds = array_filter(explode('/', $path), 'strlen');
+        $departmentIds = array_map('intval', $departmentIds);
+        return array_values(array_unique($departmentIds));
     }
 }

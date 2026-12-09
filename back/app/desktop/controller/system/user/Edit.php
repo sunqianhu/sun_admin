@@ -5,9 +5,9 @@ namespace app\desktop\controller\system\user;
 use app\desktop\controller\Base;
 use app\helper\CrudHelper;
 use app\helper\DepartmentUserHelper;
+use app\helper\RoleUserHelper;
 use app\helper\user\DataScopeHelper;
 use app\model\UserModel;
-use app\model\UserRoleModel;
 use app\validate\UserValidate;
 use Exception;
 use Sunqianhu\Helper\IdsValidator;
@@ -66,14 +66,8 @@ class Edit extends Base
             $userCrudHelper = new CrudHelper(UserModel::class);
             $userCrudHelper->updateById($id, $post);
 
-            $userRoleCrudHelper = new CrudHelper(UserRoleModel::class);
-            $userRoleCrudHelper->delete(['user_id' => $id]);
-            foreach ($post['role_ids'] as $roleId){
-                $userRoleCrudHelper->insert([
-                    'user_id' => $id,
-                    'role_id' => $roleId
-                ]);
-            }
+            $roleUserHelper = new RoleUserHelper();
+            $roleUserHelper->updateRelateByRoleIds($id, $post['role_ids']);
 
             Db::commit();
         }catch (Exception $exception){
