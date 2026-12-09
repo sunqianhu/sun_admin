@@ -9,6 +9,7 @@ use think\response\Redirect;
 class Favicon extends Base
 {
     public bool $isTokenAuth = false;
+    public bool $isApiAuth = false;
 
     /**
      * 浏览器图标

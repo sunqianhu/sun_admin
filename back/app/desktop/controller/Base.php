@@ -14,6 +14,8 @@ use think\Response;
 
 class Base extends BaseController
 {
+    public bool $isIpAuth = true;
+    public array $noIpAuthActions = [];
     public bool $isTokenAuth = true;
     public array $noTokenAuthActions = [];
     public bool $isApiAuth = true;
@@ -42,13 +44,15 @@ class Base extends BaseController
         $api = $this->request->baseUrl();
 
         //ip
-        try{
-            $ipAuthHelper = new IpAuthHelper();
-            $ipAuthHelper->ipAuth($ip);
-        } catch (Exception $exception) {
-            throw new HttpResponseException(
-                $this->getErrorResponse('IP认证失败，' . $exception->getMessage())
-            );
+        if ($this->isIpAuth && !in_array($action, $this->noIpAuthActions)) {
+            try {
+                $ipAuthHelper = new IpAuthHelper();
+                $ipAuthHelper->ipAuth($ip);
+            } catch (Exception $exception) {
+                throw new HttpResponseException(
+                    $this->getErrorResponse('IP认证失败，' . $exception->getMessage())
+                );
+            }
         }
 
         //token认证
@@ -69,7 +73,7 @@ class Base extends BaseController
         }
 
         //接口认证
-        if ($this->isTokenAuth && $this->isApiAuth && !in_array($action, $this->noApiAuthActions)) {
+        if ($this->isApiAuth && !in_array($action, $this->noApiAuthActions)) {
             try{
                 $permissionHelper = new PermissionHelper();
                 $permissionHelper->apiAuth($this->request->userId, $api);

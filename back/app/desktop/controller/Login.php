@@ -11,7 +11,9 @@ use think\Response;
 
 class Login extends Base
 {
+    public array $noIpAuthActions = ['init'];
     public bool $isTokenAuth = false;
+    public bool $isApiAuth = false;
 
     /**
      * 初始化

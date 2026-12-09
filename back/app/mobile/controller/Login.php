@@ -11,6 +11,7 @@ use think\Response;
 class Login extends Base
 {
     public bool $isTokenAuth = false;
+    public bool $isApiAuth = false;
 
     /**
      * 登录
