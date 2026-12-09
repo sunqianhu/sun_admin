@@ -8,7 +8,7 @@
     @close="close"
     class="renew"
   >
-    <el-scrollbar v-loading="initLoading" max-height="300px" class="scrollbar">
+    <el-scrollbar v-loading="initLoading" max-height="80vh" class="scrollbar">
       <el-form
         :model="session"
         :rules="rules"

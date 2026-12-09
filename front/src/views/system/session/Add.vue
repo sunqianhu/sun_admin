@@ -8,7 +8,7 @@
     class="add"
     @close="close"
   >
-    <el-scrollbar max-height="400px" class="scrollbar">
+    <el-scrollbar max-height="80vh" class="scrollbar">
       <el-form
         :model="session"
         :rules="rules"

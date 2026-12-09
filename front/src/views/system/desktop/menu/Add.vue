@@ -8,7 +8,7 @@
     class="add"
     @close="close"
   >
-    <el-scrollbar max-height="400px" v-loading="initLoading" class="scrollbar">
+    <el-scrollbar max-height="80vh" v-loading="initLoading" class="scrollbar">
       <el-form
         :model="menu"
         :rules="rules"

@@ -7,7 +7,7 @@
     class="edit"
     @close="close"
   >
-    <el-scrollbar max-height="300px" v-loading="initLoading" class="scrollbar">
+    <el-scrollbar max-height="80vh" v-loading="initLoading" class="scrollbar">
       <el-form
         :model="user"
         :rules="rules"

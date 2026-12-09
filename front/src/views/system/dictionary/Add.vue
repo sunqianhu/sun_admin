@@ -7,7 +7,7 @@
     class="add"
     @close="close"
   >
-    <el-scrollbar max-height="300px" class="scrollbar">
+    <el-scrollbar max-height="80vh" class="scrollbar">
       <el-form
         :model="dictionary"
         :rules="rules"

@@ -8,7 +8,7 @@
     class="edit"
     @close="close"
   >
-    <el-scrollbar max-height="400px" class="scrollbar" v-loading="initLoading">
+    <el-scrollbar max-height="80vh" class="scrollbar" v-loading="initLoading">
       <el-form
         :model="role"
         :rules="rules"

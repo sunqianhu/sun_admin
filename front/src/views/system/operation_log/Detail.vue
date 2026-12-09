@@ -8,7 +8,7 @@
     class="detail"
     @close="close"
   >
-    <el-scrollbar v-loading="initLoading" max-height="500" class="scrollbar">
+    <el-scrollbar v-loading="initLoading" max-height="80vh" class="scrollbar">
       <div v-if="operationLog.id">
         <attribute-list>
           <attribute label="日志ID" :span="12">
