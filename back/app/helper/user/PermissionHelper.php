@@ -56,23 +56,7 @@ class PermissionHelper
      * @throws Exception
      */
     public function apiAuth($userId, $api){
-        if (empty($userId)) {
-            throw new Exception('用户ID不能为空');
-        }
-        if ($api === '') {
-            throw new Exception('接口不能为空');
-        }
-        $apis = $this->getApis($userId);
-        if(empty($apis)){
-            return false;
-        }
-
-        $api = strtolower($api);
-        $apis = array_map('strtolower', $apis);
-        if (in_array($api, $apis, true)) {
-            return true;
-        }
-        return false;
+        return $this->hasPermissionByApi($userId, $api);
     }
 
     /**
@@ -106,6 +90,36 @@ class PermissionHelper
     public function hasPermission($userId, $key){
         $keys = $this->getKeys($userId);
         if(in_array($key, $keys)){
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * 通过api判断是否有权限
+     * @param $userId
+     * @param $api
+     * @return bool
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public function hasPermissionByApi($userId, $api)
+    {
+        if (empty($userId)) {
+            throw new Exception('用户ID不能为空');
+        }
+        if ($api === '') {
+            throw new Exception('接口不能为空');
+        }
+        $apis = $this->getApis($userId);
+        if(empty($apis)){
+            return false;
+        }
+
+        $api = strtolower($api);
+        $apis = array_map('strtolower', $apis);
+        if (in_array($api, $apis, true)) {
             return true;
         }
         return false;
