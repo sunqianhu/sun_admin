@@ -4,6 +4,7 @@ namespace app\helper\user;
 
 use app\helper\RoleUserHelper;
 use app\model\PermissionModel;
+use Exception;
 use think\db\exception\DataNotFoundException;
 use think\db\exception\DbException;
 use think\db\exception\ModelNotFoundException;
@@ -45,15 +46,22 @@ class PermissionHelper
     }
 
     /**
-     * 是否有权限
+     * API认证
      * @param $userId
      * @param $api
      * @return bool
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
+     * @throws Exception
      */
-    public function hasPermissionByApi($userId, $api){
+    public function apiAuth($userId, $api){
+        if (empty($userId)) {
+            throw new Exception('用户ID不能为空');
+        }
+        if ($api === '') {
+            throw new Exception('接口不能为空');
+        }
         $apis = $this->getApis($userId);
         if(empty($apis)){
             return false;
@@ -68,11 +76,11 @@ class PermissionHelper
     }
 
     /**
-     * 得到权限key列表
+     * 得到key列表
       * @param $userId
      * @return array
      */
-    public function getPermissionKeys($userId){
+    public function getKeys($userId){
         $roleUserHelper = new RoleUserHelper();
         $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
@@ -96,7 +104,7 @@ class PermissionHelper
      * @return bool
      */
     public function hasPermission($userId, $key){
-        $keys = $this->getPermissionKeys($userId);
+        $keys = $this->getKeys($userId);
         if(in_array($key, $keys)){
             return true;
         }

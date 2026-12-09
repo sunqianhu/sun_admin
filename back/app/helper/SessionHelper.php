@@ -2,7 +2,6 @@
 
 namespace app\helper;
 
-use app\helper\user\PermissionHelper;
 use app\model\LoginLogModel;
 use app\model\SessionModel;
 use app\model\UserModel;
@@ -198,29 +197,6 @@ class SessionHelper
         }
         $sessionModel->expire_time = $expireTime;
         $sessionModel->save();
-    }
-
-    /**
-     * 接口认证
-     * @param $userId
-     * @param string $api
-     * @return true
-     * @throws Exception
-     */
-    public function apiAuth($userId, string $api)
-    {
-        if (empty($userId)) {
-            throw new Exception('用户ID不能为空');
-        }
-        if ($api === '') {
-            throw new Exception('接口不能为空');
-        }
-        $permissionHelper = new PermissionHelper();
-        if (!$permissionHelper->hasPermissionByApi($userId, $api)) {
-            throw new Exception('无权限');
-        }
-
-        return true;
     }
 
     /**

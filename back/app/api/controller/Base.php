@@ -7,6 +7,7 @@ use app\helper\ResponseHelper;
 use app\helper\SessionHelper;
 use app\helper\IpAuthHelper;
 use app\helper\DepartmentUserHelper;
+use app\helper\user\PermissionHelper;
 use Exception;
 use think\exception\HttpResponseException;
 use think\Response;
@@ -69,7 +70,8 @@ class Base extends BaseController
         //接口认证
         if ($this->isTokenAuth && $this->isApiAuth && !in_array($action, $this->noApiAuthActions)) {
             try{
-                $sessionHelper->apiAuth($this->request->userId, $api);
+                $permissionHelper = new PermissionHelper();
+                $permissionHelper->apiAuth($this->request->userId, $api);
             } catch (Exception $exception) {
                 throw new HttpResponseException(
                     $this->getErrorResponse('接口认证失败，' . $exception->getMessage())

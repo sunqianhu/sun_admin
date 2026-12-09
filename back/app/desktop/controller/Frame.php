@@ -21,8 +21,8 @@ class Frame extends Base
     public function getPermissions()
     {
         $permissionHelper = new PermissionHelper();
-        $permissions = $permissionHelper->getPermissionKeys($this->request->userId);
-        return $this->getSuccessResponse('获取成功', $permissions);
+        $keys = $permissionHelper->getKeys($this->request->userId);
+        return $this->getSuccessResponse('获取成功', $keys);
     }
 
     /**
