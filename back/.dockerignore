@@ -1,5 +1,9 @@
 .idea/
 .git/
+vendor/
+runtime/
+public/storage/
+.phpunit.result.cache
 .env
 .env.example
 README.md
