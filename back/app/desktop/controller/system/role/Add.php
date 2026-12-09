@@ -12,7 +12,7 @@ use app\helper\desktop\RouteHelper;
 use app\helper\RoleDesktopMenuHelper;
 use app\helper\RolePermissionHelper;
 use app\helper\RoleDesktopRouteHelper;
-use app\helper\RoleRolePolicyHelper;
+use app\helper\RolePolicyHelper;
 use app\validate\RoleValidate;
 use Exception;
 use Sunqianhu\Helper\IdsValidator;
@@ -84,8 +84,8 @@ class Add extends Base
             $roleDesktopRouteHelper = new RoleDesktopRouteHelper();
             $roleDesktopRouteHelper->updateRelateByRouteIds($id, $post['desktop_route_ids']);
 
-            $roleRolePolicyHelper = new RoleRolePolicyHelper();
-            $roleRolePolicyHelper->updateRelateByPolicyIds($id, $post['policy_ids']);
+            $rolePolicyHelper = new RolePolicyHelper();
+            $rolePolicyHelper->updateRelateByPolicyIds($id, $post['policy_ids']);
 
             Db::commit();
         } catch (Exception $exception) {

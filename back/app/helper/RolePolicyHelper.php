@@ -6,7 +6,7 @@ use app\model\RolePolicyModel;
 use Exception;
 use think\facade\Db;
 
-class RoleRolePolicyHelper
+class RolePolicyHelper
 {
     /**
      * 通过策略id列表添加
