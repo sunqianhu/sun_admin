@@ -49,14 +49,17 @@ class PermissionHelper
      * API认证
      * @param $userId
      * @param $api
-     * @return bool
+     * @return true
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
      * @throws Exception
      */
     public function apiAuth($userId, $api){
-        return $this->hasPermissionByApi($userId, $api);
+        if (!$this->hasPermissionByApi($userId, $api)) {
+            throw new Exception('无权限');
+        }
+        return true;
     }
 
     /**
