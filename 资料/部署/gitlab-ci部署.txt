@@ -5,3 +5,9 @@ FRONT_MOBILE_ENV_FILE：前端移动端生产构建配置文件.env.production�
 HARBOR_REGISTRY：docker镜像仓库地址，字符串类型。
 HARBOR_USERNAME：docker镜像仓库用户名，字符串类型。
 HARBOR_PASSWORD：docker镜像仓库密码，字符串类型。
+
+git
+	提交：一次代码修改提交的记录。
+	分支：此仓库代码的不同方向，每个方向包含仓库中的提交，分支只是指向提交，不是独立拥有提交。每个分支可以独立的发展，拥有不同的提交。
+	标签：为某次提交增加标识，也是指向提交。
+git中主要原理就是提交，每次提交代表本仓库的一个时刻去全量的代码。
