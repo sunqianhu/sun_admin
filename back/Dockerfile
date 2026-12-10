@@ -1,7 +1,7 @@
 FROM composer:2.5.8 as composer
 WORKDIR /app
 COPY ./composer.json ./composer.lock .
-RUN composer install --no-interaction --ignore-platform-reqs --no-scripts
+RUN composer install --no-dev --no-interaction --ignore-platform-reqs --no-scripts
 
 #环境
 FROM sunqianhu/php_nginx:php8235nginx1319
