@@ -195,13 +195,17 @@ class Websocket extends Command
 
             //处理
             switch ($decodeData['type']) {
+                //心跳
+                case 'ping':
+                    $this->handlePing($connection, $decodeData);
+                    break;
                 //绑定
                 case 'bind':
-                    $this->bind($connection, $decodeData['token']);
+                    $this->handleBind($connection, $decodeData);
                     break;
                 //发送
                 case 'send':
-                    $this->send($decodeData);
+                    $this->handleSend($connection, $decodeData);
                     break;
             }
         } catch (Exception $exception) {
@@ -210,14 +214,26 @@ class Websocket extends Command
     }
 
     /**
-     * 绑定
+     * 处理心跳
      * @param $connection
-     * @param $token
+     * @param $decodeData
+     * @return void
+     */
+    public function handlePing(&$connection, $decodeData)
+    {
+        $connection->send(json_encode(['type' => 'pong']));
+    }
+
+    /**
+     * 处理绑定
+     * @param $connection
+     * @param $decodeData
      * @return void
      * @throws Exception
      */
-    public function bind(&$connection, $token)
+    public function handleBind(&$connection, $decodeData)
     {
+        $token = $decodeData['token'] ?? '';
         if (empty($token)) {
             throw new Exception('token不能为空');
         }
@@ -231,11 +247,12 @@ class Websocket extends Command
 
     /**
      * 发送
+     * @param $connection
      * @param $decodeData
      * @return void
      * @throws Exception
      */
-    public function send($decodeData)
+    public function handleSend(&$connection, $decodeData)
     {
         $token = Config::get('message.websocket_token', '');
         if(

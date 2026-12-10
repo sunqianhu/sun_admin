@@ -35,13 +35,14 @@ const initWebsocketClient = () => {
   websocketClient = createWebsocketClient(url);
   websocketClient.onOpen = () => {
     bind();
+    getNoReadCount();
   };
   websocketClient.onMessage = (event) => {
     const data = JSON.parse(event.data);
     if (!data) {
       throw new Error("消息格式错误，消息：" + event.data);
     }
-    if (data.type == "all_read") {
+    if (data.type == "all_read" || data.type == "read") {
       getNoReadCount();
     }
   };

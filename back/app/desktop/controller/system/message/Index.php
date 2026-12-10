@@ -8,6 +8,7 @@ use app\helper\user\MessageHelper;
 use app\validate\PaginationValidate;
 use Exception;
 use think\exception\ValidateException;
+use think\facade\Db;
 use think\Response;
 
 class Index extends Base
@@ -49,10 +50,13 @@ class Index extends Base
     public function setAllRead()
     {
         $messageHelper = new MessageHelper();
+        Db::startTrans();
         try{
             $messageHelper->setAllRead($this->request->userId);
             $messageHelper->sendAllRead($this->request->userId);
+            Db::commit();
         }catch (Exception $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 

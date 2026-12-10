@@ -137,6 +137,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   websocketClient.close();
+  messageInstances.forEach((messageInstance) => {
+    messageInstance.close();
+  });
   messageInstances = [];
 });
 </script>
