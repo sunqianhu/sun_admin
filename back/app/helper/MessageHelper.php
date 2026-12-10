@@ -35,8 +35,7 @@ class MessageHelper
             $messageCrudHelper = new CrudHelper(MessageModel::class);
             $id = $messageCrudHelper->insert($data);
 
-            $data['id'] = $id;
-            event('message_add', $data);
+            event('message_add', $id);
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();
