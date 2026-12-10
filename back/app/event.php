@@ -10,6 +10,9 @@ return [
         'HttpEnd'  => [],
         'LogLevel' => [],
         'LogWrite' => [],
+        'message_add' => [
+            \app\listener\message\add\WebsocketSendListener::class
+        ],
     ],
 
     'subscribe' => [

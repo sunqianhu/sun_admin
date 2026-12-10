@@ -4,7 +4,7 @@ namespace app\desktop\controller\system\message;
 
 use app\desktop\controller\Base;
 use app\model\MessageModel;
-use app\helper\MessageHelper;
+use app\helper\user\MessageHelper;
 use app\validate\PaginationValidate;
 use Exception;
 use think\exception\ValidateException;
@@ -51,7 +51,7 @@ class Index extends Base
         $messageHelper = new MessageHelper();
         try{
             $messageHelper->setAllRead($this->request->userId);
-            $messageHelper->sendAllReadByQueue($this->request->userId);
+            $messageHelper->sendAllRead($this->request->userId);
         }catch (Exception $exception){
             return $this->getErrorResponse($exception->getMessage());
         }

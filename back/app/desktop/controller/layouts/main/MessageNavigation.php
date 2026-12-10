@@ -3,7 +3,7 @@
 namespace app\desktop\controller\layouts\main;
 
 use app\desktop\controller\Base;
-use app\helper\MessageHelper;
+use app\helper\user\MessageHelper;
 use Exception;
 use think\Response;
 

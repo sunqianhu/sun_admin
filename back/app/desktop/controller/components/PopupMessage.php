@@ -3,10 +3,11 @@
 namespace app\desktop\controller\components;
 
 use app\desktop\controller\Base;
-use app\helper\MessageHelper;
+use app\helper\user\MessageHelper;
 use app\validate\IdValidate;
 use Exception;
 use think\exception\ValidateException;
+use think\facade\Db;
 use think\Response;
 
 class PopupMessage extends Base
@@ -28,10 +29,13 @@ class PopupMessage extends Base
         }
 
         $messageHelper = new MessageHelper();
+        Db::startTrans();
         try{
             $messageHelper->setRead($this->request->userId, $post['id']);
-            $messageHelper->sendReadByQueue($this->request->userId, $post['id']);
+            $messageHelper->sendRead($this->request->userId, $post['id']);
+            Db::commit();
         }catch (Exception $exception){
+            Db::rollback();
             return $this->getErrorResponse($exception->getMessage());
         }
 

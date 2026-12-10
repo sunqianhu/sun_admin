@@ -5,7 +5,7 @@
 return [
     // 指令定义
     'commands' => [
-        'websocket_message' => 'app\command\WebsocketMessage',
+        'message_websocket' => 'app\command\message\Websocket',
         'test' => 'app\command\Test'
     ],
 ];

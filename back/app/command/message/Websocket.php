@@ -1,7 +1,7 @@
 <?php
 declare (strict_types=1);
 
-namespace app\command;
+namespace app\command\message;
 
 use app\helper\CrudHelper;
 use app\helper\SessionHelper;
@@ -17,7 +17,7 @@ use Workerman\Connection\TcpConnection;
 use Workerman\Timer;
 use Workerman\Worker;
 
-class WebsocketMessage extends Command
+class Websocket extends Command
 {
     /**
      * 容器
@@ -36,10 +36,10 @@ class WebsocketMessage extends Command
     protected function configure()
     {
         // 指令配置
-        $this->setName('websocket_message')
+        $this->setName('message_websocket')
             ->addArgument('action', Argument::OPTIONAL, "操作参数[start|stop|reload|restart|status]", 'start')
             ->addOption('daemon', null, Option::VALUE_OPTIONAL, '以守护进程运行')
-            ->setDescription('系统消息，windows启动命令：php think websocket_message，linux启动命令：php think websocket_message start --daemon true');
+            ->setDescription('系统消息，windows启动命令：php think message_websocket，linux启动命令：php think message_websocket start --daemon true');
     }
 
     /**
@@ -64,7 +64,7 @@ class WebsocketMessage extends Command
             if (!in_array($action, $this->actions)) {
                 throw new Exception('action参数错误');
             }
-            $argv[0] = 'websocket_message';
+            $argv[0] = 'message_websocket';
             $argv[1] = $action;
             if ($input->hasOption('daemon')) {
                 $argv[2] = '-d';
@@ -85,7 +85,7 @@ class WebsocketMessage extends Command
 
         $url = 'websocket://' . $config['websocket_listen_ip'] . ':' . $config['websocket_port'];
         $this->worker = new Worker($url);
-        $this->worker->name = 'websocket_message';
+        $this->worker->name = 'message_websocket';
         $this->worker->count = 1;
 
         //事件

@@ -6,8 +6,6 @@ namespace app\command;
 use app\helper\MessageHelper;
 use think\console\Command;
 use think\console\Input;
-use think\console\input\Argument;
-use think\console\input\Option;
 use think\console\Output;
 
 class Test extends Command
@@ -21,6 +19,8 @@ class Test extends Command
 
     protected function execute(Input $input, Output $output)
     {
-        echo (new MessageHelper())->send(1, '消息标题', '消息内容', 'https://www.baidu.com');
+        $messageHelper = new MessageHelper();
+        $id = $messageHelper->send(1, '消息标题', '消息内容', 'https://www.baidu.com');
+        $output->writeln('消息已添加，ID：' . $id);
     }
 }
