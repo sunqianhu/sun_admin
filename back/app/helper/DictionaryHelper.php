@@ -12,9 +12,9 @@ use think\facade\Cache;
 class DictionaryHelper
 {
     /**
-     * @var int 有效期
+     * @var int 缓存有效期
      */
-    private int $expire = 60 * 60 * 7;
+    private int $cacheExpire = 60 * 60 * 7;
 
     /**
      * 获取字典列表
@@ -26,7 +26,7 @@ class DictionaryHelper
      */
     public function getList($type)
     {
-        $cacheKey = 'dictionary:list:' . $type;
+        $cacheKey = 'dictionary_list_' . $type;
         $list = Cache::get($cacheKey);
         if ($list !== null) {
             return $list;
@@ -37,7 +37,8 @@ class DictionaryHelper
             ->order('sort', 'asc')
             ->select();
         $list = $dictionaryModels->toArray();
-        Cache::tag('dictionary')->set($cacheKey, $list, $this->expire);
+
+        Cache::tag('dictionary')->set($cacheKey, $list, $this->cacheExpire);
 
         return $list;
     }
@@ -51,7 +52,7 @@ class DictionaryHelper
      */
     public function getValue($type, $key)
     {
-        $cacheKey = 'dictionary:value:' . $type . ':' . $key;
+        $cacheKey = 'dictionary_value_' . $type . '_' . $key;
         $value = Cache::get($cacheKey);
         if ($value !== null) {
             return $value;
@@ -66,7 +67,8 @@ class DictionaryHelper
             throw new Exception('没有找到字典记录');
         }
         $value = $dictionaryModel->value;
-        Cache::tag('dictionary')->set($cacheKey, $value, $this->expire);
+
+        Cache::tag('dictionary')->set($cacheKey, $value, $this->cacheExpire);
 
         return $value;
     }
@@ -81,7 +83,7 @@ class DictionaryHelper
     public function getValuesString($type, $keys, string $glue = '，')
     {
         $keysString = implode(',', $keys);
-        $cacheKey = 'dictionary:values:' . $type . ':' . md5(serialize([$keys, $glue]));
+        $cacheKey = 'dictionary_values_string_' . $type . '_' . implode('_', $keys);
         $valueString = Cache::get($cacheKey);
         if ($valueString !== null) {
             return $valueString;
@@ -93,7 +95,8 @@ class DictionaryHelper
             ->order('sort', 'asc')
             ->column('value');
         $valuesString = implode($glue, $values);
-        Cache::tag('dictionary')->set($cacheKey, $valuesString, $this->expire);
+
+        Cache::tag('dictionary')->set($cacheKey, $valuesString, $this->cacheExpire);
 
         return $valuesString;
     }
@@ -102,10 +105,11 @@ class DictionaryHelper
      * @throws ModelNotFoundException
      * @throws DataNotFoundException
      * @throws DbException
+     * @throws Exception
      */
     public function getKey($type, $value)
     {
-        $cacheKey = 'dictionary:key:' . $type . ':' . md5($value);
+        $cacheKey = 'dictionary_key_' . $type . '_' . md5($value);
         $key = Cache::get($cacheKey);
         if ($key !== null) {
             return $key;
@@ -120,7 +124,8 @@ class DictionaryHelper
             throw new Exception('没有找到字典记录');
         }
         $key = $dictionaryModel->key;
-        Cache::tag('dictionary')->set($cacheKey, $key, $this->expire);
+
+        Cache::tag('dictionary')->set($cacheKey, $key, $this->cacheExpire);
 
         return $key;
     }
