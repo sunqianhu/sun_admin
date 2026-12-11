@@ -10,6 +10,11 @@ class ConfigHelper
     private int $id = 1;
 
     /**
+     * @var int 缓存有效期
+     */
+    private int $cacheExpire = 60 * 60 * 24 * 7;
+
+    /**
      * 获取值
      * @return array
      * @throws Exception
@@ -29,7 +34,7 @@ class ConfigHelper
         $configModel->append(['system_logo_url', 'system_favicon_url']);
         $config = $configModel->toArray();
 
-        Cache::tag('config')->set($cacheKey, $config, 60 * 60 * 24 * 7);
+        Cache::tag('config')->set($cacheKey, $config, $this->cacheExpire);
         return $config;
     }
 
@@ -41,11 +46,7 @@ class ConfigHelper
     public function edit($data)
     {
         $configModel = ConfigModel::findOrEmpty($this->id);
-        $result = $configModel->save($data);
-        if ($result) {
-            $this->clearCache();
-        }
-        return $result;
+        return $configModel->save($data);
     }
 
     /**
@@ -67,7 +68,8 @@ class ConfigHelper
             throw new Exception('没有找到配置记录');
         }
         $value = $configModel->$field;
-        Cache::tag('config')->set($cacheKey, $value, 60 * 60 * 24 * 7);
+
+        Cache::tag('config')->set($cacheKey, $value, $this->cacheExpire);
 
         return $value;
     }
@@ -83,11 +85,7 @@ class ConfigHelper
     {
         $configModel = ConfigModel::findOrEmpty($this->id);
         $configModel->$field = $value;
-        $result = $configModel->save();
-        if ($result) {
-            $this->clearCache();
-        }
-        return $result;
+        return $configModel->save();
     }
 
     /**
@@ -97,18 +95,22 @@ class ConfigHelper
      */
     public function getDeniedIps()
     {
-        $deniedIps = Cache::get('config_denied_ips');
+        $cacheKey = 'config_denied_ips';
+        $deniedIps = Cache::get($cacheKey);
         if ($deniedIps !== null) {
             return $deniedIps;
         }
+
         $deniedIpsString = $this->getValue('denied_ips_string');
         $deniedIps = [];
         if($deniedIpsString !== ''){
             $deniedIpsString = str_replace("\r\n", "\n", $deniedIpsString);
             $deniedIps = explode("\n", $deniedIpsString);
             $deniedIps = array_filter($deniedIps);
+            $deniedIps = array_unique($deniedIps);
         }
-        Cache::tag('config')->set('config_denied_ips', $deniedIps, 60 * 60 * 24 * 7);
+
+        Cache::tag('config')->set($cacheKey, $deniedIps, $this->cacheExpire);
         return $deniedIps;
     }
 

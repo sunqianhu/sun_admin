@@ -46,6 +46,9 @@ class Index extends Base
         unset($data['id']);
         $configHelper->edit($data);
 
+        $configHelper = new ConfigHelper();
+        $configHelper->clearCache();
+
         return $this->getSuccessResponse('保存成功');
     }
 }

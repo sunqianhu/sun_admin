@@ -14,7 +14,7 @@ class DictionaryHelper
     /**
      * @var int 缓存有效期
      */
-    private int $cacheExpire = 60 * 60 * 7;
+    private int $cacheExpire = 60 * 60 * 24 * 7;
 
     /**
      * 获取字典列表

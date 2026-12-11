@@ -30,8 +30,8 @@ class DataScopeHelper
      */
     public function getAccess($userId, $dataScopeKey)
     {
+        $cacheExpire = 600;
         $cacheKey = 'user_data_scope_access_' . $userId . '_' . $dataScopeKey;
-        $cacheTtl = 600;
         $cacheAccess = Cache::get($cacheKey);
         if($cacheAccess){
             return $cacheAccess;
@@ -45,7 +45,7 @@ class DataScopeHelper
         $roleUserHelper = new RoleUserHelper();
         $roleIds = $roleUserHelper->getRoleIds($userId);
         if(empty($roleIds)){
-            Cache::tag('data_scope')->set($cacheKey, $access, $cacheTtl);
+            Cache::tag('data_scope')->set($cacheKey, $access, $cacheExpire);
             return $access;
         }
 
@@ -147,7 +147,7 @@ class DataScopeHelper
         }
         $access['rules'] = $rules;
 
-        Cache::tag('data_scope')->set($cacheKey, $access, $cacheTtl);
+        Cache::tag('data_scope')->set($cacheKey, $access, $cacheExpire);
         return $access;
     }
 
