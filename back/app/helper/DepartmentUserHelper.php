@@ -68,7 +68,7 @@ class DepartmentUserHelper
             throw new Exception('没有找到用户记录');
         }
         $departmentId = $userModel->department_id;
-        Cache::set($cacheKey, $departmentId, 600);
+        Cache::set($cacheKey, $departmentId, 60 * 60);
 
         return $departmentId;
     }

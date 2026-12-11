@@ -37,15 +37,7 @@ class DepartmentHelper
      */
     public function getName($id)
     {
-        $key = 'department_name_'.$id;
-        $name = Cache::get($key);
-        if($name !== null){
-            return $name;
-        }
-
-        $name = DepartmentModel::where('id', $id)->value('name') ?? '';
-        Cache::set($key, $name, 600);
-        return $name;
+        return DepartmentModel::where('id', $id)->value('name') ?? '';
     }
 
     /**

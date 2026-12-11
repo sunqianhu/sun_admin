@@ -30,7 +30,7 @@ class DataScopeHelper
      */
     public function getAccess($userId, $dataScopeKey)
     {
-        $cacheExpire = 600;
+        $cacheExpire = 60 * 60;
         $cacheKey = 'user_data_scope_access_' . $userId . '_' . $dataScopeKey;
         $cacheAccess = Cache::get($cacheKey);
         if($cacheAccess){

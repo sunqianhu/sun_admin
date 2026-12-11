@@ -235,7 +235,7 @@ class SessionHelper
             throw new Exception('没有找到会话记录');
         }
         $userId = $sessionModel->user_id;
-        Cache::set($cacheKey, $userId, 600);
+        Cache::set($cacheKey, $userId, 60 * 60);
 
         return $userId;
     }
