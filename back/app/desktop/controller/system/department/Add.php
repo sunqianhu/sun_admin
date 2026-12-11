@@ -32,7 +32,7 @@ class Add extends Base
             $id = $departmentCrudHelper->insert($post);
 
             $pathHelper = new PathHelper();
-            $pathHelper->updatePath($id);
+            $pathHelper->setPath($id);
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();

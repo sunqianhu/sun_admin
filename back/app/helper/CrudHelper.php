@@ -252,10 +252,10 @@ class CrudHelper
      * 通过ID查询一条记录
      * @param int $id 主键ID
      * @param string|array $fields 查询字段
-     * @return array|null 记录
+     * @return array 记录
      * @throws Exception
      */
-    public function selectById(int $id, string|array $fields = '*'): array|null
+    public function selectById(int $id, string|array $fields = '*'): array
     {
         if ($id <= 0) {
             throw new Exception('ID必须大于0');
@@ -264,7 +264,7 @@ class CrudHelper
         $modelClass = $this->modelClass;
         $model = $modelClass::field($fields)->find($id);
         if (empty($model)) {
-            return null;
+            return [];
         }
 
         return $model->toArray();
@@ -292,12 +292,12 @@ class CrudHelper
      * @param array $where 查询条件
      * @param string|array $fields 查询字段
      * @param string|array $order 排序
-     * @return array|null 记录列表
+     * @return array 记录列表
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
      */
-    public function selectOne(array $where = [], string|array $fields = '*', string|array $order = 'id desc'): array|null
+    public function selectOne(array $where = [], string|array $fields = '*', string|array $order = 'id desc'): array
     {
         $modelClass = $this->modelClass;
         $model = $modelClass::field($fields)
@@ -305,7 +305,7 @@ class CrudHelper
             ->order($order)
             ->find();
         if (empty($model)) {
-            return null;
+            return [];
         }
 
         return $model->toArray();

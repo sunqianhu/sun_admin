@@ -2,6 +2,7 @@
 
 namespace app\helper\department;
 
+use app\helper\CrudHelper;
 use app\model\DepartmentModel;
 use Exception;
 use think\db\exception\DataNotFoundException;
@@ -12,14 +13,31 @@ use think\facade\Db;
 class PathHelper
 {
     /**
-     * 更新部门路径
+     * 设置路径
      * @param $departmentId
      * @return void
      * @throws DataNotFoundException
      * @throws DbException
      * @throws ModelNotFoundException
      */
-    public function updatePath($departmentId)
+    public function setPath($departmentId)
+    {
+        $recursiveTreeDepartmentHelper = new RecursiveTreeDepartmentHelper();
+        $path = $recursiveTreeDepartmentHelper->getPath($departmentId);
+
+        $departmentCrudHelper = new CrudHelper(DepartmentModel::class);
+        $departmentCrudHelper->updateById($departmentId, ['path' => $path]);
+    }
+
+    /**
+     * 设置当前和子孙部门路径
+     * @param $departmentId
+     * @return void
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public function setCurrentAndDescendantPath($departmentId)
     {
         $recursiveTreeDepartmentHelper = new RecursiveTreeDepartmentHelper();
         $descendantDepartmentIds = $recursiveTreeDepartmentHelper->getDescendantDepartmentIdsWithCurrentId($departmentId);
@@ -27,11 +45,7 @@ class PathHelper
         Db::startTrans();
         try{
             foreach($descendantDepartmentIds as $descendantDepartmentId){
-                $path = $recursiveTreeDepartmentHelper->getPath($descendantDepartmentId);
-                $departmentModel = DepartmentModel::field('id')
-                    ->find($descendantDepartmentId);
-                $departmentModel->path = $path;
-                $departmentModel->save();
+                $this->setPath($descendantDepartmentId);
             }
             Db::commit();
         }catch (Exception $exception){

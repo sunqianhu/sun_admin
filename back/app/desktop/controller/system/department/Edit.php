@@ -51,6 +51,13 @@ class Edit extends Base
         } catch (ValidateException $exception) {
             return $this->getErrorResponse($exception->getError());
         }
+
+        $departmentCrudHelper = new CrudHelper(DepartmentModel::class);
+        $department = $departmentCrudHelper->selectById($post['department_id']);
+        if(empty($department)){
+            return $this->getErrorResponse('没有找到部门记录');
+        }
+
         $treeDepartmentHelper = new TreeDepartmentHelper();
         $descendantDepartmentIds = $treeDepartmentHelper->getDescendantDepartmentIdsWithCurrentId($post['id']);
         if (in_array($post['department_id'], $descendantDepartmentIds)) {
@@ -59,11 +66,12 @@ class Edit extends Base
 
         Db::startTrans();
         try{
-            $departmentCrudHelper = new CrudHelper(DepartmentModel::class);
             $departmentCrudHelper->updateById($post['id'], $post);
 
-            $pathHelper = new PathHelper();
-            $pathHelper->updatePath($post['id']);
+            if($post['department_id'] !== $department['department_id']){
+                $pathHelper = new PathHelper();
+                $pathHelper->setCurrentAndDescendantPath($post['id']);
+            }
             Db::commit();
         }catch (Exception $exception){
             Db::rollback();
