@@ -16,7 +16,7 @@ const themeSettingFormState = themeSettingFormStore.use();
  * 打开表单
  */
 const openForm = () => {
-  themeSettingFormState.openFlag = true;
+  themeSettingFormState.open();
 };
 </script>
 

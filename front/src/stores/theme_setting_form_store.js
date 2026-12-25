@@ -8,8 +8,7 @@ const use = defineStore("theme_setting_form", {
   },
   actions: {
     /**
-     * 设置
-     * @param {array} routes 路由数组
+     * 打开
      */
     open() {
       this.openFlag = true;
