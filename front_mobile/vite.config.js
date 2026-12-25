@@ -23,6 +23,7 @@ const viteConfig = ({ mode }) => {
         resolvers: [VantResolver()],
       }),
       Components({
+		directoryAsNamespace: true,
         resolvers: [VantResolver()],
       }),
     ],
