@@ -3,12 +3,11 @@
     <van-form
       scroll-to-error
       required
-      ref="sessionRef"
       @submit="submitForm"
       class="form"
     >
       <van-field
-        v-model="session.account"
+        v-model="loginForm.account"
         name="account"
         label="账号"
         placeholder="账号"
@@ -16,7 +15,7 @@
         clearable
       />
       <van-field
-        v-model="session.password"
+        v-model="loginForm.password"
         type="password"
         name="password"
         label="密码"
@@ -43,11 +42,9 @@
 <script setup>
 import { ref } from "vue";
 import axios from "@/helper/axios";
-import { useRouter } from "vue-router";
+import session from "@/helper/session";
 
-const router = useRouter();
-const session = ref({});
-const sessionRef = ref();
+const loginForm = ref({});
 const submitLoading = ref(false);
 
 /**
@@ -57,7 +54,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("mobile/login/login", session.value);
+    response = await axios.post("mobile/login/login", loginForm.value);
   } finally {
     submitLoading.value = false;
   }
@@ -66,8 +63,7 @@ const submitForm = async () => {
     return;
   }
 
-  localStorage.setItem("token", response.data);
-  router.push("/");
+  session.login(response.data);
 };
 </script>
 

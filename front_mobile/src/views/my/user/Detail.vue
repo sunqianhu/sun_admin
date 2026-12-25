@@ -17,6 +17,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import axios from "@/helper/axios";
+import session from "@/helper/session";
 import AvatarEdit from "./AvatarEdit.vue";
 
 const user = ref({});
@@ -50,8 +51,7 @@ const logout = async () => {
     showFailToast(response.message);
     return;
   }
-  localStorage.removeItem("token");
-  window.location.replace("/login");
+  session.logout({ reload: true });
 };
 
 onMounted(() => {

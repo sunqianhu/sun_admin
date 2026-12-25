@@ -9,7 +9,7 @@ import watermarkCache from "@/helper/watermark_cache";
  * 登录
  * @param {string} token 会话令牌
  */
-export const login = (token) => {
+const login = (token) => {
   localStorage.setItem("token", token);
   location.replace("./");
 };
@@ -17,7 +17,7 @@ export const login = (token) => {
 /**
  * 退出登录
  */
-export const logout = () => {
+const logout = () => {
   const permissionStore = usePermissionStore();
   permissionStore.clear();
 
@@ -31,4 +31,9 @@ export const logout = () => {
   watermarkCache.clear();
 
   router.replace("/login");
+};
+
+export default {
+  login,
+  logout,
 };

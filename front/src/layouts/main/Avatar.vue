@@ -72,7 +72,7 @@ import {
   Warning,
 } from "@element-plus/icons-vue";
 import axios from "@/helper/axios";
-import { logout as session_logout } from "@/helper/session";
+import session from "@/helper/session";
 import Detail from "./user/Detail.vue";
 import AvatarEdit from "./user/AvatarEdit.vue";
 import PasswordEdit from "./user/PasswordEdit.vue";
@@ -137,7 +137,7 @@ const logout = async () => {
     return;
   }
 
-  session_logout();
+  session.logout();
 };
 
 onMounted(() => {

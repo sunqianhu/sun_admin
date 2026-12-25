@@ -1,5 +1,5 @@
 import axios from "axios";
-import { logout } from "@/helper/session";
+import session from "@/helper/session";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX,
@@ -35,7 +35,7 @@ instance.interceptors.response.use(
           message: data.message,
           type: "error",
         });
-        logout();
+        session.logout();
       }
       return Promise.reject(data);
     }

@@ -1,4 +1,4 @@
-import { logout } from "@/helper/session";
+import session from "@/helper/session";
 
 /**
  * 提取流
@@ -71,7 +71,7 @@ const request = (method, path, data, options = {}) => {
             message: data.message,
             type: "error",
           });
-          logout();
+          session.logout();
         }
         throw new Error(
           data?.code != 0 && data?.message

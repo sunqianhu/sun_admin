@@ -1,5 +1,5 @@
 import axios from "axios";
-import router from "../router";
+import session from "@/helper/session";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX,
@@ -30,7 +30,7 @@ instance.interceptors.response.use(
     if (data && data.code == 2) {
       if (localStorage.getItem("token")) {
         showToast(data.message);
-        logout();
+        session.logout();
       }
       return Promise.reject(data);
     }
@@ -42,13 +42,5 @@ instance.interceptors.response.use(
     return Promise.reject(error);
   },
 );
-
-/**
- * 退出登录
- */
-const logout = () => {
-  localStorage.removeItem("token");
-  router.replace("/login");
-};
 
 export default instance;

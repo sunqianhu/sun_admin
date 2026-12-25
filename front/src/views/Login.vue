@@ -16,17 +16,17 @@
             <div class="page-header__description">请输入您的账号和密码</div>
           </div>
           <el-form
-            :model="session"
+            :model="loginForm"
             :rules="rules"
             scroll-to-error
-            ref="sessionRef"
+            ref="loginFormRef"
             label-position="top"
             class="form"
             @submit.prevent="verify"
           >
             <el-form-item label="账号" prop="account">
               <el-input
-                v-model="session.account"
+                v-model="loginForm.account"
                 :prefix-icon="User"
                 placeholder="请输入账号"
                 autocomplete="username"
@@ -36,7 +36,7 @@
             </el-form-item>
             <el-form-item label="密码" prop="password">
               <el-input
-                v-model="session.password"
+                v-model="loginForm.password"
                 type="password"
                 show-password
                 :prefix-icon="Lock"
@@ -79,14 +79,14 @@
 import { ref, onMounted } from "vue";
 import { User, Lock } from "@element-plus/icons-vue";
 import axios from "@/helper/axios";
-import { login } from "@/helper/session";
+import session from "@/helper/session";
 import Vcode from "vue3-puzzle-vcode";
 
 const systemName = ref("");
 const systemLogoUrl = ref("");
 const version = ref("");
-const session = ref({});
-const sessionRef = ref();
+const loginForm = ref({});
+const loginFormRef = ref();
 const rules = {
   account: [{ required: true, message: "请输入账号", trigger: "blur" }],
   password: [{ required: true, message: "请输入密码", trigger: "blur" }],
@@ -117,7 +117,7 @@ const init = async () => {
  * 验证
  */
 const verify = async () => {
-  await sessionRef.value.validate();
+  await loginFormRef.value.validate();
   vCodeFlag.value = true;
 };
 
@@ -128,7 +128,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/login/login", session.value);
+    response = await axios.post("desktop/login/login", loginForm.value);
   } finally {
     submitLoading.value = false;
   }
@@ -140,7 +140,7 @@ const submitForm = async () => {
     return;
   }
 
-  login(response.data);
+  session.login(response.data);
 };
 
 onMounted(() => {
