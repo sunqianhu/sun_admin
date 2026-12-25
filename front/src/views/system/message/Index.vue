@@ -82,7 +82,7 @@
 import { ref, onMounted } from "vue";
 import dayjs from "dayjs";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const queryRef = ref();
 const query = ref({
@@ -101,7 +101,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.message.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/system.message.Index/getPaginate", {
       params: query.value,
     });
   } finally {
@@ -123,7 +123,7 @@ const getPaginate = async () => {
  * 设为全部已读
  */
 const setAllRead = async (id) => {
-  await axios.get("desktop/system.message.Index/setAllRead");
+  await axiosHelper.get("desktop/system.message.Index/setAllRead");
 };
 
 /**

@@ -59,7 +59,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const emits = defineEmits(["close", "submited"]);
 
@@ -103,7 +103,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/system.user.Add/save", user.value);
+    response = await axiosHelper.post("desktop/system.user.Add/save", user.value);
   } finally {
     submitLoading.value = false;
   }

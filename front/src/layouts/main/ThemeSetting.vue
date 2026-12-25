@@ -8,15 +8,15 @@
 
 <script setup>
 import { Setting } from "@element-plus/icons-vue";
-import { useThemeSettingFormStore } from "@/stores/theme_setting_form";
+import themeSettingFormStore from "@/stores/theme_setting_form_store";
 
-const themeSettingFormStore = useThemeSettingFormStore();
+const themeSettingFormState = themeSettingFormStore.use();
 
 /**
  * 打开表单
  */
 const openForm = () => {
-  themeSettingFormStore.openFlag = true;
+  themeSettingFormState.openFlag = true;
 };
 </script>
 

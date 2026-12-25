@@ -82,7 +82,7 @@
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft, Plus } from "@element-plus/icons-vue";
 import * as icons from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 
@@ -101,7 +101,7 @@ const getTreeMenu = async () => {
   listLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/system.desktop.menu.Index/getTreeMenu",
       {
         params: query.value,
@@ -155,7 +155,7 @@ const openEdit = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post(
+  const response = await axiosHelper.post(
     "desktop/system.desktop.menu.Index/delete",
     {
       id: id,

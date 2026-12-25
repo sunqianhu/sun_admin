@@ -41,8 +41,8 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
-import session from "@/helper/session";
+import axiosHelper from "@/helper/axios_helper";
+import sessionHelper from "@/helper/session_helper";
 
 const loginForm = ref({});
 const submitLoading = ref(false);
@@ -54,7 +54,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("mobile/login/login", loginForm.value);
+    response = await axiosHelper.post("mobile/login/login", loginForm.value);
   } finally {
     submitLoading.value = false;
   }
@@ -63,7 +63,7 @@ const submitForm = async () => {
     return;
   }
 
-  session.login(response.data);
+  sessionHelper.login(response.data);
 };
 </script>
 

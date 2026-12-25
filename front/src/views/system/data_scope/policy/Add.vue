@@ -49,7 +49,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import TreeDepartmentSelect from "./TreeDepartmentSelect.vue";
 
 const props = defineProps(["dataScopeId"]);
@@ -97,7 +97,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.data_scope.policy.Add/save",
       policy.value,
     );

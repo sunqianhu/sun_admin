@@ -100,7 +100,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft, Plus } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 import PolicyIndex from "./policy/Index.vue";
@@ -125,7 +125,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.data_scope.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/system.data_scope.Index/getPaginate", {
       params: query.value,
     });
   } finally {
@@ -188,7 +188,7 @@ const openPolicyIndex = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post("desktop/system.data_scope.Index/delete", {
+  const response = await axiosHelper.post("desktop/system.data_scope.Index/delete", {
     id: id,
   });
   if (response.code != 0) {

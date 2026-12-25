@@ -47,7 +47,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const emits = defineEmits(["close", "submited"]);
 const UserPassword = ref({});
@@ -87,7 +87,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/layouts.main.user.PasswordEdit/save",
       UserPassword.value,
     );

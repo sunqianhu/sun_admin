@@ -31,13 +31,13 @@
       </el-scrollbar>
     </div>
     <quick-navigation
-      v-if="themeStore.mainLayout_quickNavigation"
+      v-if="themeState.mainLayout_quickNavigation"
     ></quick-navigation>
     <el-main class="top-navigation__workspace">
       <router-view v-slot="{ Component, route }">
         <transition
-          :css="!!themeStore.mainLayout_pageEnterAnimation"
-          :enter-active-class="`animate__animated animate__${themeStore.mainLayout_pageEnterAnimation}`"
+          :css="!!themeState.mainLayout_pageEnterAnimation"
+          :enter-active-class="`animate__animated animate__${themeState.mainLayout_pageEnterAnimation}`"
           appear
         >
           <keep-alive v-if="route.meta?.keep_alive">
@@ -53,7 +53,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import LightDark from "./LightDark.vue";
 import MessageNavigation from "./MessageNavigation.vue";
 import FullScreen from "./FullScreen.vue";
@@ -61,9 +61,9 @@ import Avatar from "./Avatar.vue";
 import ThemeSetting from "./ThemeSetting.vue";
 import Menu from "./top_navigation/Menu.vue";
 import QuickNavigation from "./QuickNavigation.vue";
-import { useThemeStore } from "@/stores/theme";
+import themeStore from "@/stores/theme_store";
 
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 const systemName = ref("");
 const systemLogoUrl = ref("");
 const version = ref("");
@@ -72,7 +72,7 @@ const version = ref("");
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("desktop/layouts.main.TopNavigation/init");
+  const response = await axiosHelper.get("desktop/layouts.main.TopNavigation/init");
   if (response.code != 0) {
     return;
   }

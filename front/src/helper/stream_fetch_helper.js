@@ -1,4 +1,4 @@
-import session from "@/helper/session";
+import sessionHelper from "@/helper/session_helper";
 
 /**
  * 提取流
@@ -71,7 +71,7 @@ const request = (method, path, data, options = {}) => {
             message: data.message,
             type: "error",
           });
-          session.logout();
+          sessionHelper.logout();
         }
         throw new Error(
           data?.code != 0 && data?.message
@@ -134,12 +134,15 @@ const request = (method, path, data, options = {}) => {
   };
 };
 
-const streamFetch = {};
-streamFetch.get = (path, options) => {
+const get = (path, options) => {
   return request("GET", path, null, options);
 };
-streamFetch.post = (path, data, options) => {
+
+const post = (path, data, options) => {
   return request("POST", path, data, options);
 };
 
-export default streamFetch;
+export default {
+  get,
+  post,
+};

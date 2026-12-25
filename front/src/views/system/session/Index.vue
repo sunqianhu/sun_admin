@@ -165,7 +165,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft, Plus } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 import Add from "./Add.vue";
 import Renew from "./Renew.vue";
@@ -198,7 +198,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.session.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/system.session.Index/getPaginate", {
       params: query.value,
     });
   } finally {
@@ -276,7 +276,7 @@ const openRenew = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post("desktop/system.session.Index/delete", {
+  const response = await axiosHelper.post("desktop/system.session.Index/delete", {
     id: id,
   });
   if (response.code != 0) {
@@ -302,7 +302,7 @@ const deleteExpired = async () => {
   deleteExpiredLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/system.session.Index/deleteExpired");
+    response = await axiosHelper.post("desktop/system.session.Index/deleteExpired");
   } finally {
     deleteExpiredLoading.value = false;
   }

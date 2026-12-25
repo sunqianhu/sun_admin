@@ -69,7 +69,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 import AttributeList from "@/components/AttributeList.vue";
 import Attribute from "@/components/Attribute.vue";
@@ -103,7 +103,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.operation_log.Detail/init", {
+    response = await axiosHelper.get("desktop/system.operation_log.Detail/init", {
       params: { id: props.id },
     });
   } finally {

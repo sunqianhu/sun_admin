@@ -45,7 +45,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import TypeSelect from "@/components/department/TypeSelect.vue";
 
 const emits = defineEmits(["close", "submited"]);
@@ -75,7 +75,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.department.Add/save",
       department.value,
     );

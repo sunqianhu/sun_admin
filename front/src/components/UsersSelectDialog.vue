@@ -112,7 +112,7 @@
 <script setup>
 import { ref, watch, onMounted, nextTick } from "vue";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps({
   modelValue: {
@@ -151,7 +151,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/components.UsersSelectDialog/getPaginate",
       {
         params: query.value,
@@ -180,7 +180,7 @@ const getSelectedUsers = async () => {
     selectedUsers.value = [];
     return;
   }
-  const response = await axios.post(
+  const response = await axiosHelper.post(
     "desktop/components.UsersSelectDialog/getSelectedUsers",
     { user_ids: userIds.value },
   );

@@ -48,7 +48,7 @@
 <script setup>
 import { ref } from "vue";
 import dayjs from "dayjs";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const emits = defineEmits(["close", "submited"]);
 const timeRangeDelete = ref({ times: [] });
@@ -102,7 +102,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.operation_log.TimeRangeDelete/save",
       { start_time: times[0], end_time: times[1] },
     );

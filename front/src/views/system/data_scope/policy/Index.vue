@@ -60,7 +60,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Plus } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 
@@ -94,7 +94,7 @@ const getPolicies = async () => {
   listLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/system.data_scope.policy.Index/getPolicies",
       {
         params: query.value,
@@ -133,7 +133,7 @@ const openEdit = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post(
+  const response = await axiosHelper.post(
     "desktop/system.data_scope.policy.Index/delete",
     {
       id: id,

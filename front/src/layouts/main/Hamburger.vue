@@ -2,7 +2,7 @@
   <div class="hamburger" @click="toggleFold">
     <el-tooltip effect="dark" content="折叠或展开侧边栏" placement="bottom">
       <component
-        :is="sidebarStore.fold ? Expand : Fold"
+        :is="sidebarState.fold ? Expand : Fold"
         class="hamburger__icon"
       ></component>
     </el-tooltip>
@@ -10,16 +10,16 @@
 </template>
 
 <script setup>
-import { useSidebarStore } from "@/stores/layout/sidebar.js";
+import sidebarStore from "@/stores/layout/sidebar_store";
 import { Fold, Expand } from "@element-plus/icons-vue";
 
-const sidebarStore = useSidebarStore();
+const sidebarState = sidebarStore.use();
 
 /**
  * 切换折叠
  */
 const toggleFold = () => {
-  sidebarStore.toggleFold();
+  sidebarState.toggleFold();
 };
 </script>
 

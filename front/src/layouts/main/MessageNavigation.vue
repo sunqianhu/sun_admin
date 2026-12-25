@@ -11,7 +11,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import { ChatDotRound } from "@element-plus/icons-vue";
 import createWebsocketClient from "sunqianhu_websocket_client";
 
@@ -53,7 +53,7 @@ const initWebsocketClient = () => {
  * 得到未读数
  */
 const getNoReadCount = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/layouts.main.MessageNavigation/getNoReadCount",
   );
   if (response.code != 0) {

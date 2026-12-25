@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export const useSidebarStore = defineStore("sidebar", {
+const use = defineStore("sidebar", {
   state: () => {
     return {
       fold: false,
@@ -27,3 +27,7 @@ export const useSidebarStore = defineStore("sidebar", {
     },
   },
 });
+
+export default {
+  use,
+};

@@ -71,8 +71,8 @@ import {
   ArrowDown,
   Warning,
 } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
-import session from "@/helper/session";
+import axiosHelper from "@/helper/axios_helper";
+import sessionHelper from "@/helper/session_helper";
 import Detail from "./user/Detail.vue";
 import AvatarEdit from "./user/AvatarEdit.vue";
 import PasswordEdit from "./user/PasswordEdit.vue";
@@ -88,7 +88,7 @@ const user = ref({});
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("desktop/layouts.main.Avatar/getUser");
+  const response = await axiosHelper.get("desktop/layouts.main.Avatar/getUser");
   if (response.code != 0) {
     return;
   }
@@ -128,7 +128,7 @@ const openAbout = () => {
  * 退出登录
  */
 const logout = async () => {
-  const response = await axios.get("desktop/layouts.main.Avatar/logout");
+  const response = await axiosHelper.get("desktop/layouts.main.Avatar/logout");
   if (response.code != 0) {
     ElMessage({
       message: response.message,
@@ -137,7 +137,7 @@ const logout = async () => {
     return;
   }
 
-  session.logout();
+  sessionHelper.logout();
 };
 
 onMounted(() => {

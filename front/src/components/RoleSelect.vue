@@ -12,7 +12,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps({
   multiple: {
@@ -29,7 +29,7 @@ const roles = ref([]);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("desktop/components.roleSelect/getRoles");
+  const response = await axiosHelper.get("desktop/components.roleSelect/getRoles");
   if (response.code != 0) {
     ElMessage({
       message: response.message,

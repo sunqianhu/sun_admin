@@ -2,7 +2,7 @@
 
 <script setup>
 import { onMounted, onBeforeUnmount } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import audioPath from "@/assets/message.mp3";
 import createWebsocketClient from "sunqianhu_websocket_client";
 import { h } from "vue";
@@ -53,7 +53,7 @@ const getWsUrl = () => {
  * 设为已读
  */
 const setRead = async (id) => {
-  await axios.post("desktop/components.PopupMessage/setRead", {
+  await axiosHelper.post("desktop/components.PopupMessage/setRead", {
     id: id,
   });
 };

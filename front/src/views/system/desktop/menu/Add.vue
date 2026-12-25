@@ -53,7 +53,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import TreeMenuSelect from "@/components/desktop/TreeMenuSelect.vue";
 
 const emits = defineEmits(["close", "submited"]);
@@ -85,7 +85,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.desktop.menu.Add/save",
       menu.value,
     );

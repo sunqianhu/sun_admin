@@ -93,7 +93,7 @@
 <script setup>
 import { computed, ref, onMounted } from "vue";
 import { Upload } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const config = ref({});
 const configRef = ref({});
@@ -140,7 +140,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.config.Index/init");
+    response = await axiosHelper.get("desktop/system.config.Index/init");
   } finally {
     initLoading.value = false;
   }
@@ -164,7 +164,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.config.Index/save",
       config.value,
     );

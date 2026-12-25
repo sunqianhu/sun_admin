@@ -78,8 +78,8 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { User, Lock } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
-import session from "@/helper/session";
+import axiosHelper from "@/helper/axios_helper";
+import sessionHelper from "@/helper/session_helper";
 import Vcode from "vue3-puzzle-vcode";
 
 const systemName = ref("");
@@ -98,7 +98,7 @@ const vCodeFlag = ref(false);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("desktop/Login/init");
+  const response = await axiosHelper.get("desktop/Login/init");
   if (response.code != 0) {
     ElMessage({
       message: response.message,
@@ -128,7 +128,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/login/login", loginForm.value);
+    response = await axiosHelper.post("desktop/login/login", loginForm.value);
   } finally {
     submitLoading.value = false;
   }
@@ -140,7 +140,7 @@ const submitForm = async () => {
     return;
   }
 
-  session.login(response.data);
+  sessionHelper.login(response.data);
 };
 
 onMounted(() => {

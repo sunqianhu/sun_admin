@@ -51,7 +51,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import TreePermissionSelect from "@/components/TreePermissionSelect.vue";
 
 const emits = defineEmits(["close", "submited"]);
@@ -82,7 +82,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.permission.Add/save",
       permission.value,
     );

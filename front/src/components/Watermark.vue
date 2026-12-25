@@ -9,8 +9,8 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
-import watermarkCache from "@/helper/watermark_cache";
+import axiosHelper from "@/helper/axios_helper";
+import watermarkCacheHelper from "@/helper/watermark_cache_helper";
 
 const data = ref({});
 const show = ref(false);
@@ -20,14 +20,14 @@ const show = ref(false);
  */
 const init = async () => {
   show.value = false;
-  let watermark = watermarkCache.get();
+  let watermark = watermarkCacheHelper.get();
   if (!watermark) {
-    const response = await axios.get("desktop/Frame/getWatermark");
+    const response = await axiosHelper.get("desktop/Frame/getWatermark");
     if (response.code != 0) {
       return;
     }
     watermark = response.data;
-    watermarkCache.set(watermark);
+    watermarkCacheHelper.set(watermark);
   }
   show.value = true;
   data.value = watermark;

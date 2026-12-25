@@ -25,14 +25,14 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
-import { useAvatarStore } from "@/stores/user/avatar";
-import axios from "@/helper/axios";
+import avatarStore from "@/stores/user/avatar_store";
+import axiosHelper from "@/helper/axios_helper";
 import Cropper from "cropperjs";
 import "cropperjs/dist/cropper.css";
 
 const router = useRouter();
-const avatarStore = useAvatarStore();
-const image = avatarStore.image;
+const avatarState = avatarStore.use();
+const image = avatarState.image;
 const imageRef = ref();
 const ready = ref(false); // 裁剪器是否准备好
 const saveLoading = ref(false);
@@ -108,7 +108,7 @@ const confirmCrop = async () => {
   let response;
   let error;
   try {
-    response = await axios.post("mobile/my.user.AvatarCrop/save", {
+    response = await axiosHelper.post("mobile/my.user.AvatarCrop/save", {
       avatar_base64_image_content: canvas.toDataURL("image/png"),
     });
   } catch (exception) {
@@ -135,7 +135,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   destroyCrop();
-  avatarStore.image = "";
+  avatarState.image = "";
 });
 </script>
 

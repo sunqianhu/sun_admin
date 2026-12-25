@@ -24,7 +24,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRoute } from "vue-router";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import CardPanel from "@/components/CardPanel.vue";
 import AttributeList from "@/components/AttributeList.vue";
 import Attribute from "@/components/Attribute.vue";
@@ -41,7 +41,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/dictionary.Detail/init", {
+    response = await axiosHelper.get("desktop/dictionary.Detail/init", {
       params: { id: route.params.id },
     });
   } finally {

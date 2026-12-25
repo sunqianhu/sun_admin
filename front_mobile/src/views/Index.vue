@@ -32,7 +32,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const router = useRouter();
 const user = ref({});
@@ -41,7 +41,7 @@ const user = ref({});
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("mobile/Index/init");
+  const response = await axiosHelper.get("mobile/Index/init");
   if (response.code != 0) {
     //showFailToast(response.message);
     return;

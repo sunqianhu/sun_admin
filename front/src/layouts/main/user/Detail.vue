@@ -35,7 +35,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 import AttributeList from "@/components/AttributeList.vue";
 import Attribute from "@/components/Attribute.vue";
@@ -51,7 +51,7 @@ const init = async () => {
   dialogLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/layouts.main.user.Detail/getUser");
+    response = await axiosHelper.get("desktop/layouts.main.user.Detail/getUser");
   } finally {
     dialogLoading.value = false;
   }

@@ -55,7 +55,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 import UserSelect from "@/components/UserSelect.vue";
 import DictionarySelect from "@/components/DictionarySelect.vue";
@@ -92,7 +92,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.session.Add/save",
       session.value,
     );

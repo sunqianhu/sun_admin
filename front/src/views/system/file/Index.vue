@@ -103,7 +103,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 
 const queryRef = ref();
@@ -127,7 +127,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.file.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/system.file.Index/getPaginate", {
       params: query.value,
     });
   } finally {

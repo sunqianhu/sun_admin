@@ -1,7 +1,11 @@
 import { defineStore } from "pinia";
 
-export const useAvatarStore = defineStore("user_avatar", {
+const use = defineStore("user_avatar", {
   state: () => ({
     image: "",
   }),
 });
+
+export default {
+  use,
+};

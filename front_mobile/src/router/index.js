@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { usePermissionStore } from "@/stores/permission";
+import permissionStore from "@/stores/permission_store";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const writeList = ["/login", "/404", "/test"];
 const staticRoutes = [
@@ -71,12 +71,12 @@ const getLoginRoutePath = () => {
  * @returns
  */
 const setPermissions = async () => {
-  const permissionStore = usePermissionStore();
-  const response = await axios.get("mobile/Frame/getPermissions");
+  const permissionState = permissionStore.use();
+  const response = await axiosHelper.get("mobile/Frame/getPermissions");
   if (response.code != 0) {
     throw new Error(response.message);
   }
-  permissionStore.set(response.data);
+  permissionState.set(response.data);
 };
 
 const router = createRouter({

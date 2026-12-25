@@ -53,7 +53,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import LayoutSelect from "@/components/desktop/route/LayoutSelect.vue";
 
 const props = defineProps(["id"]);
@@ -81,7 +81,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.desktop.route.Edit/init", {
+    response = await axiosHelper.get("desktop/system.desktop.route.Edit/init", {
       params: { id: props.id },
     });
   } finally {
@@ -117,7 +117,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.desktop.route.Edit/save",
       route.value,
     );

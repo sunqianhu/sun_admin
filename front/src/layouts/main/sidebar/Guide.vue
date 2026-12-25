@@ -4,9 +4,9 @@
 import { onMounted } from "vue";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
-import { useThemeStore } from "@/stores/theme";
+import themeStore from "@/stores/theme_store";
 
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 
 /**
  * 引导
@@ -33,7 +33,7 @@ const guide = () => {
       },
     },
   ];
-  if (themeStore.mainLayout_quickNavigation) {
+  if (themeState.mainLayout_quickNavigation) {
     steps.push({
       element: ".quick-navigation",
       popover: {

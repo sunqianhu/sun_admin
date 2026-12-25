@@ -94,19 +94,25 @@
                   >修改密码</el-dropdown-item
                 >
                 <el-dropdown-item
-                  v-if="hasPermission(['system_user_desktop_offline'])"
+                  v-if="
+                    permissionHelper.hasPermission(['system_user_desktop_offline'])
+                  "
                   @click="desktopOffline(row.id)"
                 >
                   踢桌面端下线
                 </el-dropdown-item>
                 <el-dropdown-item
-                  v-if="hasPermission(['system_user_mobile_offline'])"
+                  v-if="
+                    permissionHelper.hasPermission(['system_user_mobile_offline'])
+                  "
                   @click="mobileOffline(row.id)"
                 >
                   踢移动端下线
                 </el-dropdown-item>
                 <el-dropdown-item
-                  v-if="hasPermission(['system_user_api_offline'])"
+                  v-if="
+                    permissionHelper.hasPermission(['system_user_api_offline'])
+                  "
                   @click="apiOffline(row.id)"
                 >
                   踢API端下线
@@ -161,8 +167,8 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
-import { hasPermission } from "@/helper/permission";
+import axiosHelper from "@/helper/axios_helper";
+import permissionHelper from "@/helper/permission_helper";
 import dayjs from "dayjs";
 import { Search, RefreshLeft, ArrowDown, Plus } from "@element-plus/icons-vue";
 import Add from "./Add.vue";
@@ -191,7 +197,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.user.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/system.user.Index/getPaginate", {
       params: query.value,
     });
   } finally {
@@ -272,7 +278,7 @@ const openEdit = (id) => {
  */
 const editStatus = async (row) => {
   const status = row.status == 1 ? 0 : 1;
-  const response = await axios.post("desktop/system.user.Index/editStatus", {
+  const response = await axiosHelper.post("desktop/system.user.Index/editStatus", {
     id: row.id,
     status: status,
   });
@@ -308,7 +314,7 @@ const desktopOffline = async (id) => {
     draggable: true,
   });
 
-  const response = await axios.post(
+  const response = await axiosHelper.post(
     "desktop/system.user.Index/desktopOffline",
     { id: id },
   );
@@ -334,7 +340,7 @@ const mobileOffline = async (id) => {
     draggable: true,
   });
 
-  const response = await axios.post("desktop/system.user.Index/mobileOffline", {
+  const response = await axiosHelper.post("desktop/system.user.Index/mobileOffline", {
     id: id,
   });
   if (response.code != 0) {
@@ -359,7 +365,7 @@ const apiOffline = async (id) => {
     draggable: true,
   });
 
-  const response = await axios.post("desktop/system.user.Index/apiOffline", {
+  const response = await axiosHelper.post("desktop/system.user.Index/apiOffline", {
     id: id,
   });
   if (response.code != 0) {

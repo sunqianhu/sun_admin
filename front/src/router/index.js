@@ -1,12 +1,12 @@
 import { createRouter, createWebHistory } from "vue-router";
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
-import axios from "@/helper/axios";
-import { usePermissionStore } from "@/stores/permission";
-import { useRouteStore } from "@/stores/route";
-import routeCache from "@/helper/route_cache";
-import permissionCache from "@/helper/permission_cache";
-import { useQuickNavigationStore } from "@/stores/quick_navigation";
+import axiosHelper from "@/helper/axios_helper";
+import permissionStore from "@/stores/permission_store";
+import routeStore from "@/stores/route_store";
+import routeCacheHelper from "@/helper/route_cache_helper";
+import permissionCacheHelper from "@/helper/permission_cache_helper";
+import quickNavigationStore from "@/stores/quick_navigation_store";
 
 const writeList = ["/login", "/404", "/test"];
 const staticRoutes = [
@@ -67,20 +67,20 @@ const getLoginRoutePath = () => {
  * @returns
  */
 const setPermissions = async () => {
-  const permissionStore = usePermissionStore();
-  if (permissionStore.isSet) {
+  const permissionState = permissionStore.use();
+  if (permissionState.isSet) {
     return;
   }
-  let permissions = permissionCache.get();
+  let permissions = permissionCacheHelper.get();
   if (permissions === null) {
-    const response = await axios.get("desktop/frame/getPermissions");
+    const response = await axiosHelper.get("desktop/frame/getPermissions");
     if (response.code != 0) {
       throw new Error(response.message);
     }
     permissions = response.data;
-    permissionCache.set(permissions);
+    permissionCacheHelper.set(permissions);
   }
-  permissionStore.set(permissions);
+  permissionState.set(permissions);
 };
 
 /**
@@ -88,21 +88,21 @@ const setPermissions = async () => {
  * @returns
  */
 const setRoutes = async () => {
-  const routeStore = useRouteStore();
-  if (routeStore.isSet) {
+  const routeState = routeStore.use();
+  if (routeState.isSet) {
     return false;
   }
 
-  let childRoutes = routeCache.get();
+  let childRoutes = routeCacheHelper.get();
   if (!childRoutes) {
-    const response = await axios.get("desktop/frame/getRoutes");
+    const response = await axiosHelper.get("desktop/frame/getRoutes");
     if (response.code != 0) {
       throw new Error(response.message);
     }
     childRoutes = response.data;
-    routeCache.set(childRoutes);
+    routeCacheHelper.set(childRoutes);
   }
-  routeStore.set(childRoutes);
+  routeState.set(childRoutes);
 
   let mainRoute = staticRoutes.find((route) => route.name == "main");
   let blankRoute = staticRoutes.find((route) => route.name == "blank");
@@ -216,8 +216,7 @@ const afterHandle = (to, from) => {
   document.title = to.meta.name || "sun admin";
 
   //快速导航
-  const quickNavigationStore = useQuickNavigationStore();
-  quickNavigationStore.upsert(to);
+  quickNavigationStore.use().upsert(to);
 };
 
 //路由对象

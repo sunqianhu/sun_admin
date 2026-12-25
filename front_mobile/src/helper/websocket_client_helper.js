@@ -99,4 +99,15 @@ class WebsocketClient {
   }
 }
 
-export default WebsocketClient;
+/**
+ * 创建 WebSocket 客户端
+ * @param {string} url 服务地址
+ * @returns {WebsocketClient}
+ */
+const create = (url) => {
+  return new WebsocketClient(url);
+};
+
+export default {
+  create,
+};

@@ -17,7 +17,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const treeDepartment = ref([]);
 const ids = defineModel({
@@ -28,7 +28,7 @@ const ids = defineModel({
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/system.data_scope.policy.TreeDepartmentSelect/getTreeDepartment",
   );
   if (response.code != 0) {

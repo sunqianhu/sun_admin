@@ -89,7 +89,7 @@
 
 <script setup>
 import { ref, onMounted, watch } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import { Odometer, ChatSquare } from "@element-plus/icons-vue";
 import CardPanel from "@/components/CardPanel.vue";
 
@@ -124,7 +124,7 @@ const module2Option = ref({});
  */
 const init = async () => {
   // initLoading.value = true;
-  // const response = await axios.get("desktop/index/init");
+  // const response = await axiosHelper.get("desktop/index/init");
   // initLoading.value = false;
   // if (response.code != 0) {
   //   ElMessage({

@@ -71,7 +71,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const emits = defineEmits(["close", "confirmed"]);
 const queryRef = ref();
@@ -102,7 +102,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/components.UserSelectDialog/getPaginate",
       {
         params: query.value,

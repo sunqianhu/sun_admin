@@ -161,7 +161,7 @@
 import { ref, onMounted } from "vue";
 import dayjs from "dayjs";
 import { Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Detail from "./Detail.vue";
 import TimeRangeDelete from "./TimeRangeDelete.vue";
 import UserDetail from "@/views/system/user/Detail.vue";
@@ -194,7 +194,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/system.operation_log.Index/getPaginate",
       {
         params: query.value,

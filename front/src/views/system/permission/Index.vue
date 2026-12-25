@@ -101,7 +101,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft, Plus } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 
@@ -120,7 +120,7 @@ const getTreePermission = async () => {
   listLoading.value = true;
   let response;
   try {
-    response = await axios.get(
+    response = await axiosHelper.get(
       "desktop/system.permission.Index/getTreePermission",
       {
         params: query.value,
@@ -174,7 +174,7 @@ const openEdit = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post("desktop/system.permission.Index/delete", {
+  const response = await axiosHelper.post("desktop/system.permission.Index/delete", {
     id: id,
   });
   if (response.code != 0) {

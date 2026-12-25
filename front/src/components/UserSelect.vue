@@ -15,7 +15,7 @@
 
 <script setup>
 import { ref, watch, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import UserSelectDialog from "./UserSelectDialog.vue";
 
 const userId = defineModel({
@@ -34,7 +34,7 @@ const getUserName = async () => {
     userName.value = "";
     return;
   }
-  const response = await axios.post(
+  const response = await axiosHelper.post(
     "desktop/components.UserSelect/getUserName",
     { user_id: userId.value },
   );

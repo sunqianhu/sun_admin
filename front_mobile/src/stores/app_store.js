@@ -1,8 +1,12 @@
 import { defineStore } from "pinia";
 
-export const useAppStore = defineStore("app", {
+const use = defineStore("app", {
   state: () => {
     return {};
   },
   actions: {},
 });
+
+export default {
+  use,
+};

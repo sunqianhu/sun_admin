@@ -51,7 +51,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import TreePermissionSelect from "@/components/TreePermissionSelect.vue";
 
 const props = defineProps(["id"]);
@@ -73,7 +73,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.permission.Edit/init", {
+    response = await axiosHelper.get("desktop/system.permission.Edit/init", {
       params: { id: props.id },
     });
   } finally {
@@ -106,7 +106,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.permission.Edit/save",
       permission.value,
     );

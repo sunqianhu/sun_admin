@@ -1,7 +1,7 @@
 <template>
-  <sidebar v-if="themeStore.mainLayout_layoutType === 'sidebar'"></sidebar>
+  <sidebar v-if="themeState.mainLayout_layoutType === 'sidebar'"></sidebar>
   <top-navigation
-    v-if="themeStore.mainLayout_layoutType === 'top_navigation'"
+    v-if="themeState.mainLayout_layoutType === 'top_navigation'"
   ></top-navigation>
   <theme-setting-form></theme-setting-form>
   <watermark />
@@ -12,9 +12,9 @@
 import Sidebar from "./main/Sidebar.vue";
 import TopNavigation from "./main/TopNavigation.vue";
 import ThemeSettingForm from "./main/ThemeSettingForm.vue";
-import { useThemeStore } from "@/stores/theme";
+import themeStore from "@/stores/theme_store";
 
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 </script>
 
 <style lang="scss" scoped></style>

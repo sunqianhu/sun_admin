@@ -16,7 +16,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps({
   multiple: {
@@ -33,7 +33,7 @@ const types = ref([]);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/components.department.TypeSelect/getTypes",
   );
   if (response.code != 0) {

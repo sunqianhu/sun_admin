@@ -23,7 +23,7 @@
 
 <script setup>
 import { ref, onMounted, watch } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps({
   modelValue: {
@@ -88,7 +88,7 @@ const upload = async (file) => {
     currentFile.status = "uploading";
     let response;
     try {
-      response = await axios.post("mobile/FileUpload/upload", formData);
+      response = await axiosHelper.post("mobile/FileUpload/upload", formData);
     } catch {
       continue;
     } finally {

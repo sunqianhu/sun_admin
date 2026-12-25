@@ -4,7 +4,7 @@
     element-loading-background="transparent"
     mode="vertical"
     :default-active="defaultActive"
-    :collapse="sidebarStore.fold"
+    :collapse="sidebarState.fold"
     :unique-opened="true"
     popper-class="main-menu-popper"
     class="menu"
@@ -16,49 +16,49 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import { useRoute } from "vue-router";
-import { useSidebarStore } from "@/stores/layout/sidebar";
-import axios from "@/helper/axios";
+import sidebarStore from "@/stores/layout/sidebar_store";
+import axiosHelper from "@/helper/axios_helper";
 import MenuItem from "./MenuItem.vue";
-import { useThemeStore } from "@/stores/theme";
+import themeStore from "@/stores/theme_store";
 import { useDark } from "@vueuse/core";
 
-const sidebarStore = useSidebarStore();
+const sidebarState = sidebarStore.use();
 const route = useRoute();
 const defaultActive = computed(() => route.path); //默认活跃项
 const treeMenu = ref([]);
 const initLoading = ref(true);
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 const isDark = useDark();
 
 const menuBgColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuBgColor
-    : themeStore.sidebar_light_menuBgColor,
+    ? themeState.sidebar_dark_menuBgColor
+    : themeState.sidebar_light_menuBgColor,
 );
 const menuTextColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuTextColor
-    : themeStore.sidebar_light_menuTextColor,
+    ? themeState.sidebar_dark_menuTextColor
+    : themeState.sidebar_light_menuTextColor,
 );
 const menuActiveBgColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuActiveBgColor
-    : themeStore.sidebar_light_menuActiveBgColor,
+    ? themeState.sidebar_dark_menuActiveBgColor
+    : themeState.sidebar_light_menuActiveBgColor,
 );
 const menuActiveTextColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuActiveTextColor
-    : themeStore.sidebar_light_menuActiveTextColor,
+    ? themeState.sidebar_dark_menuActiveTextColor
+    : themeState.sidebar_light_menuActiveTextColor,
 );
 const menuHoverBgColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuHoverBgColor
-    : themeStore.sidebar_light_menuHoverBgColor,
+    ? themeState.sidebar_dark_menuHoverBgColor
+    : themeState.sidebar_light_menuHoverBgColor,
 );
 const menuHoverTextColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_menuHoverTextColor
-    : themeStore.sidebar_light_menuHoverTextColor,
+    ? themeState.sidebar_dark_menuHoverTextColor
+    : themeState.sidebar_light_menuHoverTextColor,
 );
 
 /**
@@ -68,7 +68,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/layouts.main.sidebar.Menu/getTreeMenu");
+    response = await axiosHelper.get("desktop/layouts.main.sidebar.Menu/getTreeMenu");
   } finally {
     initLoading.value = false;
   }

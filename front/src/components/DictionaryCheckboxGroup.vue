@@ -10,7 +10,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps({
   type: {
@@ -32,7 +32,7 @@ const dictionary = ref([]);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/components.DictionaryCheckboxGroup/getDictionary",
     {
       params: {

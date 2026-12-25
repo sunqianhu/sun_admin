@@ -16,8 +16,8 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
-import session from "@/helper/session";
+import axiosHelper from "@/helper/axios_helper";
+import sessionHelper from "@/helper/session_helper";
 import AvatarEdit from "./AvatarEdit.vue";
 
 const user = ref({});
@@ -27,7 +27,7 @@ const logoutLoading = ref(false);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("mobile/my.user.Detail/init");
+  const response = await axiosHelper.get("mobile/my.user.Detail/init");
   if (response.code != 0) {
     showFailToast(response.message);
     return;
@@ -43,7 +43,7 @@ const logout = async () => {
   logoutLoading.value = true;
   let response;
   try {
-    response = await axios.get("mobile/my.user.Detail/logout");
+    response = await axiosHelper.get("mobile/my.user.Detail/logout");
   } finally {
     logoutLoading.value = false;
   }
@@ -51,7 +51,7 @@ const logout = async () => {
     showFailToast(response.message);
     return;
   }
-  session.logout({ reload: true });
+  sessionHelper.logout({ reload: true });
 };
 
 onMounted(() => {

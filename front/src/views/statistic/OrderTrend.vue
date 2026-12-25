@@ -53,7 +53,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Download, Search, RefreshLeft } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import dayjs from "dayjs";
 
 const queryRef = ref();
@@ -77,7 +77,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/statistic.OrderTrend/init", {
+    response = await axiosHelper.get("desktop/statistic.OrderTrend/init", {
       params: query.value,
     });
   } finally {
@@ -161,7 +161,7 @@ const exp = async () => {
   expLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/statistic.OrderTrend/exp", {
+    response = await axiosHelper.get("desktop/statistic.OrderTrend/exp", {
       params: query.value,
     });
   } catch (error) {

@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export const useQuickNavigationStore = defineStore("quick_navigation", {
+const use = defineStore("quick_navigation", {
   state: () => ({
     quickNavigations: [],
     active: "",
@@ -61,3 +61,7 @@ export const useQuickNavigationStore = defineStore("quick_navigation", {
     },
   },
 });
+
+export default {
+  use,
+};

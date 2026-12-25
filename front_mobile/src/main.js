@@ -5,13 +5,13 @@ import { createPinia } from "pinia";
 
 import App from "./App.vue";
 import router from "./router";
-import permission from "./directive/permission";
+import permissionDirective from "./directive/permission_directive";
 
 const pinia = createPinia();
 const app = createApp(App);
 
 app.use(pinia);
 app.use(router);
-app.directive("permission", permission);
+app.directive("permission", permissionDirective);
 
 app.mount("#app");

@@ -3,6 +3,10 @@
  * @param {*} arr
  * @returns
  */
-export const isEmpty = (arr) => {
+const isEmpty = (arr) => {
   return (Array.isArray(arr) && arr.length === 0) || !arr;
+};
+
+export default {
+  isEmpty,
 };

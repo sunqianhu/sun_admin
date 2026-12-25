@@ -72,7 +72,7 @@ const saveToStorage = (theme) => {
   }
 };
 
-export const useThemeStore = defineStore("theme", {
+const use = defineStore("theme", {
   state: () => {
     return loadFromStorage();
   },
@@ -96,3 +96,7 @@ export const useThemeStore = defineStore("theme", {
     },
   },
 });
+
+export default {
+  use,
+};

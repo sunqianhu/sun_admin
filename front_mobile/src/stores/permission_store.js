@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export const usePermissionStore = defineStore("permission", {
+const use = defineStore("permission", {
   state: () => ({
     isSet: false, //是否设置权限
     permissions: [], //权限
@@ -24,3 +24,7 @@ export const usePermissionStore = defineStore("permission", {
     },
   },
 });
+
+export default {
+  use,
+};

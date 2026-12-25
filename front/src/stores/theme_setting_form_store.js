@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export const useThemeSettingFormStore = defineStore("theme_setting_form", {
+const use = defineStore("theme_setting_form", {
   state: () => {
     return {
       openFlag: false,
@@ -23,3 +23,7 @@ export const useThemeSettingFormStore = defineStore("theme_setting_form", {
     },
   },
 });
+
+export default {
+  use,
+};

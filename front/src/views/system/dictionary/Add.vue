@@ -40,7 +40,7 @@
 
 <script setup>
 import { ref } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const emits = defineEmits(["close", "submited"]);
 const dictionary = ref({
@@ -70,7 +70,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post(
+    response = await axiosHelper.post(
       "desktop/system.dictionary.Add/save",
       dictionary.value,
     );

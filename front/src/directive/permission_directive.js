@@ -1,10 +1,10 @@
-import { hasPermission } from "../helper/permission";
+import permissionHelper from "../helper/permission_helper";
 
 export default {
   //挂载完成后
   mounted(el, binding, vnode, prevVnode) {
     let keys = binding.value;
-    if (hasPermission(keys)) {
+    if (permissionHelper.hasPermission(keys)) {
       return;
     }
 
@@ -13,5 +13,5 @@ export default {
     } else {
       el.style.display = "none";
     }
-  },
+  }
 };

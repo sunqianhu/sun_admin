@@ -1,5 +1,5 @@
 import axios from "axios";
-import session from "@/helper/session";
+import sessionHelper from "@/helper/session_helper";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX,
@@ -30,7 +30,7 @@ instance.interceptors.response.use(
     if (data && data.code == 2) {
       if (localStorage.getItem("token")) {
         showToast(data.message);
-        session.logout();
+        sessionHelper.logout();
       }
       return Promise.reject(data);
     }
@@ -43,4 +43,4 @@ instance.interceptors.response.use(
   },
 );
 
-export default instance;
+export default { ...instance };

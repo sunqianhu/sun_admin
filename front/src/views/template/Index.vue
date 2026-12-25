@@ -89,7 +89,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { Search, RefreshLeft, Plus } from "@element-plus/icons-vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import Add from "./Add.vue";
 import Edit from "./Edit.vue";
 
@@ -112,7 +112,7 @@ const getPaginate = async () => {
   paginateLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/dictionary.Index/getPaginate", {
+    response = await axiosHelper.get("desktop/dictionary.Index/getPaginate", {
       params: query.value,
     });
   } finally {
@@ -166,7 +166,7 @@ const openEdit = (id) => {
  * @param {number} id
  */
 const del = async (id) => {
-  const response = await axios.post("desktop/dictionary.Index/delete", {
+  const response = await axiosHelper.post("desktop/dictionary.Index/delete", {
     id: id,
   });
   if (response.code != 0) {

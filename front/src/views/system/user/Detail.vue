@@ -124,7 +124,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import AttributeList from "@/components/AttributeList.vue";
 import Attribute from "@/components/Attribute.vue";
 import OperationLogDetail from "@/views/system/operation_log/Detail.vue";
@@ -148,7 +148,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.user.Detail/init", {
+    response = await axiosHelper.get("desktop/system.user.Detail/init", {
       params: { id: props.id ?? route.params.id },
     });
   } finally {

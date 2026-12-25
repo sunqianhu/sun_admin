@@ -1,20 +1,20 @@
 import { defineStore } from "pinia";
 
-export const useRouteStore = defineStore("route", {
+const use = defineStore("permission", {
   state: () => {
     return {
       isSet: false,
-      routes: [],
+      permissions: [], //权限
     };
   },
   actions: {
     /**
      * 设置
-     * @param {array} routes 路由数组
+     * @param {array} permissions 权限数组
      */
-    set(routes) {
+    set(permissions) {
       this.isSet = true;
-      this.routes = [...routes];
+      this.permissions = [...permissions];
     },
 
     /**
@@ -22,7 +22,11 @@ export const useRouteStore = defineStore("route", {
      */
     clear() {
       this.isSet = false;
-      this.routes = [];
+      this.permissions = [];
     },
   },
 });
+
+export default {
+  use,
+};

@@ -1,7 +1,7 @@
 <template>
   <div class="sidebar">
     <el-container
-      :class="{ 'sidebar--fold': sidebarStore.fold }"
+      :class="{ 'sidebar--fold': sidebarState.fold }"
       class="sidebar__container"
     >
       <el-aside class="sidebar__left">
@@ -26,7 +26,7 @@
           </div>
           <quick-navigation
             class="header__center quick-navigation"
-            v-if="themeStore.mainLayout_quickNavigation"
+            v-if="themeState.mainLayout_quickNavigation"
           ></quick-navigation>
           <div class="header__right">
             <message-navigation
@@ -41,8 +41,8 @@
         <el-main class="sidebar__workspace">
           <router-view v-slot="{ Component, route }">
             <transition
-              :css="!!themeStore.mainLayout_pageEnterAnimation"
-              :enter-active-class="`animate__animated animate__${themeStore.mainLayout_pageEnterAnimation}`"
+              :css="!!themeState.mainLayout_pageEnterAnimation"
+              :enter-active-class="`animate__animated animate__${themeState.mainLayout_pageEnterAnimation}`"
               appear
             >
               <keep-alive v-if="route.meta?.keep_alive">
@@ -63,9 +63,9 @@
 
 <script setup>
 import { ref, onMounted, computed } from "vue";
-import { useSidebarStore } from "@/stores/layout/sidebar";
-import axios from "@/helper/axios";
-import { useThemeStore } from "@/stores/theme";
+import sidebarStore from "@/stores/layout/sidebar_store";
+import axiosHelper from "@/helper/axios_helper";
+import themeStore from "@/stores/theme_store";
 import { useDark } from "@vueuse/core";
 import Menu from "./sidebar/Menu.vue";
 import LightDark from "./LightDark.vue";
@@ -77,29 +77,29 @@ import Guide from "./sidebar/Guide.vue";
 import ThemeSetting from "./ThemeSetting.vue";
 import QuickNavigation from "./QuickNavigation.vue";
 
-const sidebarStore = useSidebarStore();
+const sidebarState = sidebarStore.use();
 const systemName = ref("");
 const systemLogoUrl = ref("");
 const version = ref("");
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 const isDark = useDark();
 const leftBgColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_leftBgColor
-    : themeStore.sidebar_light_leftBgColor,
+    ? themeState.sidebar_dark_leftBgColor
+    : themeState.sidebar_light_leftBgColor,
 );
 const leftTextColor = computed(() =>
   isDark.value
-    ? themeStore.sidebar_dark_leftTextColor
-    : themeStore.sidebar_light_leftTextColor,
+    ? themeState.sidebar_dark_leftTextColor
+    : themeState.sidebar_light_leftTextColor,
 );
-const leftWidth = computed(() => themeStore.sidebar_leftWidth);
+const leftWidth = computed(() => themeState.sidebar_leftWidth);
 
 /**
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get("desktop/layouts.main.Sidebar/init");
+  const response = await axiosHelper.get("desktop/layouts.main.Sidebar/init");
   if (response.code != 0) {
     return;
   }
@@ -113,7 +113,7 @@ const init = async () => {
  */
 window.onresize = () => {
   if (document.body.clientWidth < 768) {
-    sidebarStore.setFold(true);
+    sidebarState.setFold(true);
   }
 };
 

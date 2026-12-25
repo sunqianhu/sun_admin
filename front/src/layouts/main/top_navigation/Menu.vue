@@ -14,53 +14,53 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import { useRoute } from "vue-router";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import MenuItem from "./MenuItem.vue";
-import { useThemeStore } from "@/stores/theme";
+import themeStore from "@/stores/theme_store";
 import { useDark } from "@vueuse/core";
 
 const route = useRoute();
 const defaultActive = computed(() => route.path); //默认活跃项
 const treeMenu = ref([]);
-const themeStore = useThemeStore();
+const themeState = themeStore.use();
 const isDark = useDark();
 
 const menuBgColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuBgColor
-    : themeStore.topNavigation_light_menuBgColor,
+    ? themeState.topNavigation_dark_menuBgColor
+    : themeState.topNavigation_light_menuBgColor,
 );
 const menuTextColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuTextColor
-    : themeStore.topNavigation_light_menuTextColor,
+    ? themeState.topNavigation_dark_menuTextColor
+    : themeState.topNavigation_light_menuTextColor,
 );
 const menuActiveBgColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuActiveBgColor
-    : themeStore.topNavigation_light_menuActiveBgColor,
+    ? themeState.topNavigation_dark_menuActiveBgColor
+    : themeState.topNavigation_light_menuActiveBgColor,
 );
 const menuActiveTextColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuActiveTextColor
-    : themeStore.topNavigation_light_menuActiveTextColor,
+    ? themeState.topNavigation_dark_menuActiveTextColor
+    : themeState.topNavigation_light_menuActiveTextColor,
 );
 const menuHoverBgColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuHoverBgColor
-    : themeStore.topNavigation_light_menuHoverBgColor,
+    ? themeState.topNavigation_dark_menuHoverBgColor
+    : themeState.topNavigation_light_menuHoverBgColor,
 );
 const menuHoverTextColor = computed(() =>
   isDark.value
-    ? themeStore.topNavigation_dark_menuHoverTextColor
-    : themeStore.topNavigation_light_menuHoverTextColor,
+    ? themeState.topNavigation_dark_menuHoverTextColor
+    : themeState.topNavigation_light_menuHoverTextColor,
 );
 
 /**
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/layouts.main.top_navigation.Menu/getTreeMenu",
   );
   treeMenu.value = response.data;

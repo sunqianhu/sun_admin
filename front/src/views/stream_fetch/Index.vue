@@ -23,7 +23,7 @@
 import "github-markdown-css/github-markdown-light.css";
 
 import { ref, computed } from "vue";
-import streamFetch from "@/helper/stream_fetch";
+import streamFetchHelper from "@/helper/stream_fetch_helper";
 import markdownit from "markdown-it";
 
 const emits = defineEmits(["close"]);
@@ -74,7 +74,7 @@ const submitFetch = async () => {
   error.value = "";
   try {
     await new Promise((resolve, reject) => {
-      streamFetch.post(
+      streamFetchHelper.post(
         "desktop/stream_fetch.Index/fetch",
         {},
         {

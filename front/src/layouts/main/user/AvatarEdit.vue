@@ -67,7 +67,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 import {
   Upload,
   ZoomOut,
@@ -89,7 +89,7 @@ const saveLoading = ref(false);
  * 初始化
  */
 const init = async () => {
-  const response = await axios.get(
+  const response = await axiosHelper.get(
     "desktop/layouts.main.user.AvatarEdit/init",
     {
       params: UserAvatar.value,
@@ -181,7 +181,7 @@ const save = () => {
     saveLoading.value = true;
     let response;
     try {
-      response = await axios.post(
+      response = await axiosHelper.post(
         "desktop/layouts.main.user.AvatarEdit/save",
         UserAvatar.value,
       );

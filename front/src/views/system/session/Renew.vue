@@ -41,7 +41,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps(["id"]);
 const emits = defineEmits(["close", "submited"]);
@@ -62,7 +62,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.session.Renew/init", {
+    response = await axiosHelper.get("desktop/system.session.Renew/init", {
       params: { id: props.id },
     });
   } finally {
@@ -91,7 +91,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/system.session.Renew/save", {
+    response = await axiosHelper.post("desktop/system.session.Renew/save", {
       id: props.id,
       expire_time: session.value.expire_time,
     });

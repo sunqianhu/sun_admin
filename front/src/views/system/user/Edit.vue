@@ -42,7 +42,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import axios from "@/helper/axios";
+import axiosHelper from "@/helper/axios_helper";
 
 const props = defineProps(["id"]);
 const emits = defineEmits(["close", "submited"]);
@@ -67,7 +67,7 @@ const init = async () => {
   initLoading.value = true;
   let response;
   try {
-    response = await axios.get("desktop/system.user.Edit/init", {
+    response = await axiosHelper.get("desktop/system.user.Edit/init", {
       params: { id: props.id },
     });
   } finally {
@@ -99,7 +99,7 @@ const submitForm = async () => {
   submitLoading.value = true;
   let response;
   try {
-    response = await axios.post("desktop/system.user.Edit/save", user.value);
+    response = await axiosHelper.post("desktop/system.user.Edit/save", user.value);
   } finally {
     submitLoading.value = false;
   }

@@ -1,16 +1,16 @@
 <template>
   <el-tabs
-    v-model="quickNavigationStore.active"
+    v-model="quickNavigationState.active"
     type="card"
     tab-position="top"
     :stretch="false"
-    :closable="quickNavigationStore.quickNavigations?.length > 1"
+    :closable="quickNavigationState.quickNavigations?.length > 1"
     class="quick-navigation"
     @update:model-value="navigation"
     @tab-remove="remove"
   >
     <el-tab-pane
-      v-for="quickNavigation in quickNavigationStore.quickNavigations"
+      v-for="quickNavigation in quickNavigationState.quickNavigations"
       :name="quickNavigation.key"
       :label="quickNavigation.label"
     />
@@ -19,18 +19,18 @@
 
 <script setup>
 import { useRoute, useRouter } from "vue-router";
-import { useQuickNavigationStore } from "../../stores/quick_navigation";
+import quickNavigationStore from "../../stores/quick_navigation_store";
 
 const route = useRoute();
 const router = useRouter();
-const quickNavigationStore = useQuickNavigationStore();
+const quickNavigationState = quickNavigationStore.use();
 
 /**
  * 导航
  * @param key
  */
 const navigation = (key) => {
-  const quickNavigation = quickNavigationStore.quickNavigations.find(
+  const quickNavigation = quickNavigationState.quickNavigations.find(
     (item) => item.key === key,
   );
   if (quickNavigation && router.currentRoute.value.name !== key) {
@@ -45,10 +45,10 @@ const navigation = (key) => {
 const remove = (key) => {
   try {
     const isCurrentRoute = router.currentRoute.value.name === key;
-    quickNavigationStore.remove(key);
+    quickNavigationState.remove(key);
     if (isCurrentRoute) {
-      const lastQuickNavigation = quickNavigationStore.quickNavigations.find(
-        (item) => item.key === quickNavigationStore.active,
+      const lastQuickNavigation = quickNavigationState.quickNavigations.find(
+        (item) => item.key === quickNavigationState.active,
       );
       if (lastQuickNavigation) {
         router.push({ path: lastQuickNavigation.path });

@@ -1,6 +1,6 @@
 <template>
   <el-drawer
-    v-model="themeSettingFormStore.openFlag"
+    v-model="themeSettingFormState.openFlag"
     title="主题设置"
     direction="rtl"
     size="350px"
@@ -450,14 +450,14 @@
 <script setup>
 import { ref } from "vue";
 import { useDark } from "@vueuse/core";
-import { useThemeStore } from "@/stores/theme";
-import { useThemeSettingFormStore } from "@/stores/theme_setting_form";
+import themeStore from "@/stores/theme_store";
+import themeSettingFormStore from "@/stores/theme_setting_form_store";
 
 const isDark = useDark();
-const themeStore = useThemeStore();
-const themeSettingFormStore = useThemeSettingFormStore();
+const themeState = themeStore.use();
+const themeSettingFormState = themeSettingFormStore.use();
 
-const theme = ref({ ...themeStore });
+const theme = ref({ ...themeState });
 theme.value.isDark = isDark.value;
 
 const pageEnterAnimations = [
@@ -491,7 +491,7 @@ const pageEnterAnimations = [
  * 关闭
  */
 const close = () => {
-  themeStore.themeSetting_formFlag = false;
+  themeSettingFormState.close();
 };
 
 /**
@@ -499,7 +499,7 @@ const close = () => {
  */
 const setAttribute = (attribute, value) => {
   try {
-    themeStore.setAttribute(attribute, value);
+    themeState.setAttribute(attribute, value);
   } catch (e) {
     ElMessage({
       message: e.message,
@@ -520,8 +520,8 @@ const selectLayoutType = (value) => {
  * 恢复默认
  */
 const resetToDefault = () => {
-  themeStore.resetToDefault();
-  theme.value = { ...themeStore };
+  themeState.resetToDefault();
+  theme.value = { ...themeState };
   ElMessage({
     message: "恢复成功",
     type: "success",

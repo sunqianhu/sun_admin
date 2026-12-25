@@ -18,7 +18,7 @@
 
 <script setup>
 import { useRouter } from "vue-router";
-import { useAvatarStore } from "@/stores/user/avatar";
+import avatarStore from "@/stores/user/avatar_store";
 
 defineProps({
   url: {
@@ -27,7 +27,7 @@ defineProps({
   },
 });
 const router = useRouter();
-const avatarStore = useAvatarStore();
+const avatarState = avatarStore.use();
 
 /**
  * 读取头像
@@ -37,7 +37,7 @@ const readAvatar = (file) => {
     showFailToast("未选择图片");
     return;
   }
-  avatarStore.image = file.content;
+  avatarState.image = file.content;
   router.push("/my/user/avatar-crop");
 };
 </script>
